@@ -1,0 +1,62 @@
+/* Compact source footer used on content slides */
+.cite {
+  position: absolute;
+  left: 3.5rem;
+  right: 3.5rem;
+  bottom: 0.9rem;
+  font-size: 0.6rem;
+  line-height: 1.2;
+  opacity: 0.6;
+}
+
+/* Evidence-honesty badges */
+.warn {
+  display: inline-block;
+  font-size: 0.62em;
+  padding: 0 0.35em;
+  margin-left: 0.25em;
+  border-radius: 0.25em;
+  background: #fff3cd;
+  color: #7a5a00;
+  border: 1px solid #e9d38a;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.6em;
+  padding: 0 0.35em;
+  border-radius: 0.25em;
+  background: #e7f0fb;
+  color: #1d4f8a;
+  border: 1px solid #b9cfe9;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Denser tables */
+.slidev-layout table {
+  font-size: 0.72rem;
+}
+.slidev-layout td,
+.slidev-layout th {
+  padding: 0.22rem 0.45rem;
+}
+
+.refs {
+  font-size: 0.6rem;
+  line-height: 1.25;
+  columns: 3;
+  column-gap: 1.4rem;
+}
+.slidev-layout .refs h4 {
+  font-weight: 700;
+  margin: 0.35rem 0 0.15rem;
+  font-size: 0.62rem;
+}
+.slidev-layout .refs p {
+  margin: 0 0 0.1rem;
+  line-height: 1.2;
+  break-inside: avoid;
+}
