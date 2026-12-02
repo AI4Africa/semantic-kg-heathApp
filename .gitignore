@@ -2,3 +2,8 @@
 node_modules/
 # Built site (output of site/build.mjs)
 /public/
+
+# Slidev local builds and exports
+slides/dist/
+slides/*-export.pdf
+slides/*-export/

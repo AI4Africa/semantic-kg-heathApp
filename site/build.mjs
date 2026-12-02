@@ -2,7 +2,9 @@
 //
 //   public/
 //     index.html                 landing page
-//     slides/                    Slidev deck (SPA, hash routing)
+//     slides/                    Slidev deck of the talk (SPA, hash routing)
+//     ontology-engineering/      Slidev deck of the ontology engineering course
+//     quiz/                      interactive quiz on that course (static, copied as is)
 //     reports/…, research-notes/…, hands-on/…
 //                                Markdown rendered to HTML, plus the raw files
 //
@@ -11,7 +13,7 @@
 //                     On GitHub Actions it comes from actions/configure-pages; on GitLab,
 //                     from $CI_PAGES_URL; otherwise "/".
 //        SITE_OUT     output directory (default: <repo>/public)
-//        SKIP_SLIDES  set to 1 to skip the Slidev build (faster local previews)
+//        SKIP_SLIDES  set to 1 to skip the Slidev builds (faster local previews)
 
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs/promises'
@@ -31,6 +33,13 @@ const SECTIONS = [
   { dir: 'research_notes', id: 'research-notes', label: 'Research notes' },
   { dir: 'hands-on', id: 'hands-on', label: 'Hands-on session' },
 ]
+// Slidev decks: entry file in slides/ → output folder.
+const DECKS = [
+  { entry: 'slides.md', out: 'slides' },
+  { entry: 'ontology-engineering.md', out: 'ontology-engineering' },
+]
+// Static folders copied as they are.
+const STATIC_DIRS = ['quiz']
 const SKIP = new Set(['.DS_Store', 'node_modules', '__pycache__', '.venv', 'venv', '.ipynb_checkpoints'])
 const BOILERPLATE_HEADINGS = new Set(['Takeaway', 'Cited Findings', 'Inferences', 'Gaps'])
 
@@ -86,7 +95,11 @@ function mapLink(href, srcRel, pageOut, sources) {
   if (!target) return href
   const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(srcRel), decodeURI(target)))
   const hash = frag ? `#${frag}` : ''
+  const deck = DECKS.find(d => resolved === `slides/${d.entry}`)
+  if (deck) return rel(pageOut, `${deck.out}/`) + '/'
   if (resolved === 'slides' || resolved.startsWith('slides/')) return rel(pageOut, 'slides/') + '/'
+  const staticDir = STATIC_DIRS.find(d => resolved === d || resolved.startsWith(`${d}/`))
+  if (staticDir) return rel(pageOut, `${staticDir}/`) + '/'
   if (/\.md$/i.test(resolved) && sources.has(resolved)) return rel(pageOut, outPath(resolved, { asHtml: true })) + hash
   const asDir = resolved.replace(/\/$/, '')
   if (sources.has(`${asDir}/README.md`)) return rel(pageOut, outPath(`${asDir}/README.md`, { asHtml: true })) + hash
@@ -113,7 +126,7 @@ function firstHeading(md) {
 const NAV = (pageOut, hasHandsOn) => {
   const h = p => rel(pageOut, p)
   return `<nav class="top"><a class="brand" href="${h('index.html')}">Semantic KGs for Health</a>
-<a href="${h('slides/')}/">Slides</a><a href="${h('index.html')}#reports">Reports</a><a href="${h('index.html')}#research-notes">Notes</a>${hasHandsOn ? `<a href="${h('hands-on/index.html')}">Hands-on</a>` : ''}</nav>`
+<a href="${h('slides/')}/">Talk</a><a href="${h('ontology-engineering/')}/">Course</a><a href="${h('quiz/')}/">Quiz</a><a href="${h('index.html')}#reports">Reports</a><a href="${h('index.html')}#research-notes">Notes</a>${hasHandsOn ? `<a href="${h('hands-on/index.html')}">Hands-on</a>` : ''}</nav>`
 }
 
 function page({ title, pageOut, body, toc = '', hasHandsOn, footer = '' }) {
@@ -188,6 +201,14 @@ async function main() {
     docs.push({ srcRel, pageOut, title, heading, section: srcRel.split('/')[0] })
   }
 
+  for (const dir of STATIC_DIRS) {
+    for (const srcRel of await walk(dir)) {
+      const dest = path.join(OUT, srcRel)
+      await fs.mkdir(path.dirname(dest), { recursive: true })
+      await fs.copyFile(path.join(ROOT, srcRel), dest)
+    }
+  }
+
   await fs.writeFile(path.join(OUT, 'index.html'), landing(docs, hasHandsOn))
   await fs.writeFile(path.join(OUT, '404.html'), page({
     title: 'Page not found', pageOut: '404.html', hasHandsOn, footer: buildInfo(),
@@ -206,10 +227,12 @@ async function buildSlides() {
   const slidesDir = path.join(ROOT, 'slides')
   const bin = path.join(slidesDir, 'node_modules', '.bin', process.platform === 'win32' ? 'slidev.cmd' : 'slidev')
   if (!await exists(bin)) throw new Error('Slidev is not installed: run `npm ci --prefix slides` first.')
-  const args = ['build', 'slides.md', '--base', `${BASE}slides/`, '--out', path.join(OUT, 'slides')]
-  console.log(`> slidev ${args.join(' ')}`)
-  const r = spawnSync(bin, args, { cwd: slidesDir, stdio: 'inherit' })
-  if (r.status !== 0) throw new Error(`Slidev build failed with exit code ${r.status}`)
+  for (const deck of DECKS) {
+    const args = ['build', deck.entry, '--base', `${BASE}${deck.out}/`, '--out', path.join(OUT, deck.out)]
+    console.log(`> slidev ${args.join(' ')}`)
+    const r = spawnSync(bin, args, { cwd: slidesDir, stdio: 'inherit' })
+    if (r.status !== 0) throw new Error(`Slidev build of ${deck.entry} failed with exit code ${r.status}`)
+  }
 }
 
 function landing(docs, hasHandsOn) {
@@ -226,6 +249,8 @@ function landing(docs, hasHandsOn) {
 
   const cards = [
     card('slides/', '30-minute talk', 'Slides', 'The talk in the browser. Use the arrow keys to move, <kbd>o</kbd> for the overview and <kbd>p</kbd> for presenter mode with speaker notes.'),
+    card('ontology-engineering/', 'Course · 36 slides', 'Introduction to Ontology Engineering', 'From data to knowledge, the Web of Data, ontologies and knowledge graphs, and the methods to build them (NeOn, LOT, SAMOD, ACIMOV), with health examples throughout.'),
+    card('quiz/', 'Interactive · 20 questions', 'Quiz: test yourself', 'Twenty questions on the ontology engineering course. Every answer is explained, with a link back to its slide.'),
     r1 && card(r1.pageOut, 'Report · October 2026, addendum December 2026', 'Healthcare semantic interoperability and knowledge graphs', 'The global state of the art and the African context: standards, terminologies, biomedical and scholarly KGs, LLMs, policy, and a research agenda for Africa.'),
     r2 && card(r2.pageOut, 'Extended edition', 'With the ARIMA and Episciences journals', 'The same report plus a full harvest of ARIMA (281 papers) and the Episciences library (8,328 records): where African semantic-health work is, and is not, published.'),
     hasHandsOn && card('hands-on/index.html', 'Half-day session', 'Hands-on: Linked Data for eHealth', 'A crash course on RDF and SPARQL with medical examples, then practical queries on open SPARQL endpoints such as Wikidata and UniProt.'),

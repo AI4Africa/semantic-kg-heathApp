@@ -1,0 +1,12 @@
+{
+  "name": "semantic-kg-healthapp",
+  "private": true,
+  "description": "Convenience scripts for the repository. Dependencies live in slides/ (Slidev) and site/ (site builder).",
+  "scripts": {
+    "postinstall": "npm install --prefix slides && npm install --prefix site",
+    "dev": "cd slides && npx slidev slides.md --open",
+    "dev:ontology": "cd slides && npx slidev ontology-engineering.md --open",
+    "build": "node site/build.mjs",
+    "preview": "python3 -m http.server -d public 8000"
+  }
+}

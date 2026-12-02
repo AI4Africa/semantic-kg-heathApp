@@ -3,9 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "slidev --open",
-    "build": "slidev build",
-    "export": "slidev export"
+    "dev": "slidev slides.md --open",
+    "dev:ontology": "slidev ontology-engineering.md --open",
+    "build": "slidev build slides.md",
+    "build:ontology": "slidev build ontology-engineering.md",
+    "export": "slidev export slides.md",
+    "export:ontology": "slidev export ontology-engineering.md"
   },
   "dependencies": {
     "@slidev/cli": "52.20.1",

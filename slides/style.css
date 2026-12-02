@@ -2,7 +2,7 @@
 .cite {
   position: absolute;
   left: 3.5rem;
-  right: 3.5rem;
+  right: 5.5rem; /* leaves room for the AI4Africa logo (global-bottom.vue) */
   bottom: 0.9rem;
   font-size: 0.6rem;
   line-height: 1.2;

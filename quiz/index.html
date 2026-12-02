@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz · Introduction to Ontology Engineering</title>
+<meta name="description" content="Twenty interactive questions on ontology engineering, Linked Data and knowledge graphs, with health examples.">
+<link rel="icon" href="ai4africa-logo.png">
+<style>
+:root {
+  --navy: #1d4f8a; --ink: #1b2430; --muted: #5b6675; --bg: #eef3f9; --card: #fff;
+  --brand: #020051; --gold: #f2a93b; --rose: #c84a64; --cyan: #4fc3f7;
+  --ok: #2e7d32; --okbg: #e8f5e9; --bad: #a12a2a; --badbg: #fdecea; --warn: #fff3cd; --line: #d5dfeb;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--navy); }
+.wrap { max-width: 820px; margin: 0 auto; width: 100%; }
+[tabindex="-1"]:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header in the AI4Africa navy, so the logo's background blends in */
+header.top { background: var(--brand); color: #fff; }
+header.top .wrap { display: flex; align-items: center; gap: 0.9rem; padding: 0.55rem 1.25rem; }
+header.top img { height: 52px; width: auto; display: block; }
+header.top .t1 { font-family: var(--serif); font-size: 1.12rem; line-height: 1.2; }
+header.top .t2 { font-size: 0.78rem; color: #c9d3f2; }
+header.top nav { margin-left: auto; display: flex; gap: 1rem; font-size: 0.85rem; flex-wrap: wrap; justify-content: flex-end; }
+header.top nav a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); }
+header.top nav a:hover { border-bottom-color: var(--gold); }
+
+main { flex: 1; padding: 1.5rem 1.25rem 2.5rem; }
+.card { background: var(--card); border-radius: 14px; box-shadow: 0 1px 2px rgba(16,40,80,0.06), 0 8px 24px rgba(16,40,80,0.08); padding: 1.5rem 1.6rem; }
+h1, h2 { font-family: var(--serif); font-weight: 600; color: var(--navy); line-height: 1.25; }
+h1 { font-size: 1.9rem; margin: 0.2rem 0 0.6rem; }
+h2.prompt { font-size: 1.3rem; margin: 0.6rem 0 0.4rem; outline: none; }
+code { font-family: var(--mono); font-size: 0.86em; background: #eef3f9; padding: 0.05rem 0.3rem; border-radius: 4px; }
+pre.code { background: #f6f8fb; border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem 1rem; overflow: auto; font: 0.84rem/1.45 var(--mono); margin: 0.6rem 0; }
+.sub { color: var(--muted); font-size: 0.88rem; margin: 0.3rem 0 0; }
+
+/* Intro */
+.kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; color: var(--rose); font-weight: 700; }
+.lead { font-size: 1.05rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; padding: 0; list-style: none; }
+.facts li { background: var(--bg); border-radius: 999px; padding: 0.25rem 0.8rem; font-size: 0.85rem; color: var(--navy); }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.6rem; margin: 1rem 0 1.2rem; }
+.parts div { border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.75rem; font-size: 0.85rem; }
+.parts b { display: block; color: var(--navy); font-family: var(--serif); font-size: 0.95rem; }
+.check { display: flex; gap: 0.5rem; align-items: center; font-size: 0.92rem; margin: 0.5rem 0; }
+.check input { accent-color: var(--navy); width: 1.05rem; height: 1.05rem; }
+.best { background: var(--warn); border-radius: 8px; padding: 0.45rem 0.75rem; font-size: 0.88rem; display: inline-block; }
+.kbd { font-size: 0.8rem; color: var(--muted); }
+kbd { font: 600 0.75rem var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 0.3rem; background: #fff; }
+
+/* Question header */
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; font-size: 0.82rem; }
+.qn { font-weight: 700; color: var(--navy); margin-right: 0.2rem; font-size: 0.95rem; }
+.qn .of { color: var(--muted); font-weight: 400; }
+.chip { background: var(--bg); color: var(--navy); border-radius: 999px; padding: 0.1rem 0.6rem; }
+.chip.part { background: #fff; border: 1px solid var(--line); color: var(--muted); }
+.score { margin-left: auto; display: flex; gap: 0.4rem; align-items: center; }
+.score .pts { font-weight: 700; color: var(--navy); }
+.streak { background: var(--gold); color: #3b2500; border-radius: 999px; padding: 0.05rem 0.55rem; font-weight: 700; animation: pop 0.35s ease-out; }
+@keyframes pop { 0% { transform: scale(0.6); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.segs { display: flex; gap: 3px; margin: 0.7rem 0 0.2rem; }
+.seg { flex: 1; height: 7px; border-radius: 4px; background: #dbe4ef; transition: background 0.3s; }
+.seg.cur { background: var(--navy); }
+.seg.ok { background: var(--ok); }
+.seg.bad { background: var(--bad); }
+
+/* Choice options */
+.opts { display: grid; gap: 0.55rem; margin: 1rem 0 0.4rem; }
+.opt { display: flex; gap: 0.7rem; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 10px; padding: 0.65rem 0.85rem; cursor: pointer; background: #fff; transition: border-color 0.15s, background 0.15s, transform 0.1s; }
+.opt:hover { border-color: var(--navy); }
+.opt:active { transform: scale(0.995); }
+.opt input { margin: 0.3rem 0 0; accent-color: var(--navy); flex: none; }
+.opt:has(input:focus-visible) { outline: 3px solid rgba(29,79,138,0.35); outline-offset: 1px; }
+.opt .txt { flex: 1; }
+.k { font: 600 0.72rem var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 0.32rem; margin-top: 0.18rem; flex: none; background: #fff; }
+.opt.sel { border-color: var(--navy); background: #f3f7fc; }
+.opt.locked { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--okbg); }
+.opt.wrong { border-color: var(--bad); background: var(--badbg); }
+.opt.missed { border-color: var(--ok); border-style: dashed; }
+.mark { font-weight: 700; flex: none; white-space: nowrap; font-size: 0.85rem; }
+.right > .mark, .mrow.right .mark { color: var(--ok); }
+.wrong > .mark, .mrow.wrong .mark { color: var(--bad); }
+.missed > .mark { color: var(--ok); }
+
+/* Ordering */
+.ord { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: 1rem 0 0.4rem; }
+.ord h3 { font: 700 0.74rem var(--sans); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.45rem; }
+.pool, ol.placed, .solution ol { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.item { width: 100%; display: flex; gap: 0.55rem; align-items: flex-start; text-align: left; font: inherit; font-size: 0.92rem; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 0.55rem 0.7rem; cursor: pointer; }
+.item:hover:not(:disabled) { border-color: var(--navy); }
+.item .txt { flex: 1; }
+.num { flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--navy); color: #fff; font: 700 0.75rem/1.4rem var(--sans); text-align: center; }
+.item.right { border-color: var(--ok); background: var(--okbg); }
+.item.right .num { background: var(--ok); }
+.item.wrong { border-color: var(--bad); background: var(--badbg); }
+.item.wrong .num { background: var(--bad); }
+.item:disabled { cursor: default; color: var(--ink); }
+.empty { color: var(--muted); font-size: 0.85rem; font-style: italic; padding: 0.4rem 0.2rem; }
+.linkbtn { background: none; border: 0; color: var(--navy); text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.85rem; padding: 0.4rem 0; }
+.linkbtn:disabled { opacity: 0.4; cursor: default; }
+.solution { margin-top: 0.8rem; border-top: 1px dashed var(--line); padding-top: 0.6rem; }
+.solution ol { counter-reset: s; }
+.solution li { counter-increment: s; font-size: 0.88rem; display: flex; gap: 0.5rem; }
+.solution li::before { content: counter(s); flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--ok); color: #fff; font: 700 0.72rem/1.3rem var(--sans); text-align: center; }
+
+/* Matching */
+.match { display: grid; gap: 0.55rem; margin: 1rem 0 0.4rem; }
+.mrow { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.3rem 0.8rem; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; padding: 0.55rem 0.75rem; }
+.mrow label { font-weight: 700; color: var(--navy); font-family: var(--serif); font-size: 1.02rem; }
+.mrow select { width: 100%; font: inherit; font-size: 0.88rem; padding: 0.4rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.mrow .mark { grid-column: 2; font-weight: 400; white-space: normal; }
+.mrow .mark:empty { display: none; }
+.mrow.right { border-color: var(--ok); background: var(--okbg); }
+.mrow.wrong { border-color: var(--bad); background: var(--badbg); }
+
+/* Feedback */
+.fb { border-radius: 10px; padding: 0.85rem 1rem; margin-top: 1rem; animation: slide 0.25s ease-out; }
+@keyframes slide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fb.ok { background: var(--okbg); border-left: 5px solid var(--ok); }
+.fb.bad { background: var(--badbg); border-left: 5px solid var(--bad); }
+.fb p { margin: 0.25rem 0; }
+.fb .h { font-weight: 700; font-size: 1.02rem; }
+.fb.ok .h { color: var(--ok); }
+.fb.bad .h { color: var(--bad); }
+.slides { font-size: 0.86rem; }
+
+/* Buttons */
+.actions { display: flex; gap: 0.75rem; justify-content: flex-end; align-items: center; margin-top: 1.2rem; flex-wrap: wrap; }
+.hint { color: var(--muted); font-size: 0.8rem; margin-right: auto; }
+.btn { font: 600 0.95rem var(--sans); border: 1.5px solid var(--navy); border-radius: 999px; padding: 0.6rem 1.3rem; cursor: pointer; background: var(--navy); color: #fff; text-decoration: none; display: inline-block; }
+.btn:hover:not(:disabled) { background: #173f70; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.ghost { background: #fff; color: var(--navy); }
+.btn.ghost:hover { background: var(--bg); }
+.btn:focus-visible, .item:focus-visible, .linkbtn:focus-visible, select:focus-visible { outline: 3px solid rgba(29,79,138,0.35); outline-offset: 2px; }
+
+/* Results */
+.res-top { display: grid; grid-template-columns: 150px 1fr; gap: 1.4rem; align-items: center; }
+.ring { width: 150px; height: 150px; }
+.ring circle { fill: none; stroke-width: 11; }
+.ring .track { stroke: #dbe4ef; }
+.ring .val { stroke: var(--navy); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 60px 60px; transition: stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1); }
+.ring text { font-family: var(--serif); fill: var(--navy); text-anchor: middle; }
+.ring .big { font-size: 30px; font-weight: 700; }
+.ring .small { font-size: 11px; fill: var(--muted); }
+.rank { font-family: var(--serif); font-size: 1.6rem; color: var(--navy); margin: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; font-size: 0.85rem; }
+.stats span { background: var(--bg); border-radius: 999px; padding: 0.15rem 0.7rem; }
+.stats .newbest { background: var(--gold); color: #3b2500; font-weight: 700; }
+.bars { display: grid; gap: 0.5rem; margin: 1.3rem 0 0.5rem; }
+.bar { display: grid; grid-template-columns: 13rem 1fr 3rem; gap: 0.7rem; align-items: center; font-size: 0.87rem; }
+.bar .tr { display: block; height: 10px; background: #dbe4ef; border-radius: 5px; overflow: hidden; }
+.bar .fill { display: block; height: 100%; background: var(--navy); border-radius: 5px; width: 0; transition: width 1s ease-out; }
+.bar .n { text-align: right; color: var(--muted); }
+.review { margin-top: 1.4rem; }
+.review h2 { font-size: 1.2rem; margin: 0 0 0.6rem; }
+.review details { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 0.5rem; background: #fff; }
+.review summary { cursor: pointer; padding: 0.6rem 0.8rem; display: flex; gap: 0.6rem; align-items: baseline; list-style: none; }
+.review summary::-webkit-details-marker { display: none; }
+.review summary .ic { flex: none; font-weight: 700; width: 1.2rem; }
+.review .okq .ic { color: var(--ok); }
+.review .badq .ic { color: var(--bad); }
+.review summary .qt { flex: 1; font-size: 0.92rem; }
+.review summary .sl { flex: none; font-size: 0.78rem; color: var(--muted); }
+.review .inner { padding: 0 0.9rem 0.8rem 2.6rem; font-size: 0.9rem; }
+.review .inner p { margin: 0.35rem 0; }
+.review .lbl { font-weight: 700; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; margin-right: 0.3rem; }
+
+footer { font-size: 0.8rem; color: var(--muted); padding: 1rem 1.25rem 1.5rem; }
+footer .wrap { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+.confetti i { position: absolute; top: -14px; width: 8px; height: 13px; border-radius: 2px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 108vh) rotate(var(--r)); } }
+
+@media (max-width: 640px) {
+  header.top .wrap { flex-wrap: wrap; row-gap: 0.3rem; }
+  header.top img { height: 40px; }
+  header.top .t1 { font-size: 1rem; }
+  header.top .t2 { display: none; }
+  header.top nav { order: 3; width: 100%; margin-left: 0; justify-content: flex-start; }
+  .card { padding: 1.1rem 1rem; }
+  h1 { font-size: 1.5rem; }
+  .ord { grid-template-columns: 1fr; }
+  .mrow { grid-template-columns: 1fr; }
+  .mrow .mark { grid-column: 1; }
+  .res-top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .stats { justify-content: center; }
+  .bar { grid-template-columns: 1fr 2.5rem; }
+  .bar .tr { grid-column: 1 / -1; grid-row: 2; }
+  .score { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="ai4africa-logo.png" alt="AI4Africa">
+    <div>
+      <div class="t1">Introduction to Ontology Engineering</div>
+      <div class="t2">Quiz · 20 questions with explanations</div>
+    </div>
+    <nav aria-label="Related pages">
+      <a href="../ontology-engineering/" target="_blank" rel="noopener">Slides ↗</a>
+      <a href="../hands-on/index.html">Hands-on</a>
+      <a href="../">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="view"></div>
+  <noscript><div class="wrap"><div class="card">This quiz needs JavaScript. The questions follow the slides of <a href="../ontology-engineering/">Introduction to Ontology Engineering</a>.</div></div></noscript>
+</main>
+
+<footer>
+  <div class="wrap">
+    Questions based on the deck <a href="../ontology-engineering/"><i>Introduction to Ontology Engineering</i></a>, adapted from courses by Catherine Roussey, Stephan Bernard and Ghislain Atemezing. Your answers stay in this browser: only your best score is saved, on this device.
+    · <a href="https://github.com/AI4Africa/semantic-kg-heathApp">Source on GitHub</a>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const DECK = '../ontology-engineering/';
+const STORE = 'ai4africa.oe-quiz.best';
+const PARTS = {
+  1: 'From data to knowledge',
+  2: 'The Web of Data',
+  3: 'Ontologies and knowledge graphs',
+  4: 'Ontology engineering'
+};
+const TYPES = { single: 'Single choice', multi: 'Select all that apply', tf: 'True or false', order: 'Put in order', match: 'Match the pairs' };
+
+/* The 20 questions. slides = slide numbers in the deck (hash routes). */
+const Q = [
+  { part: 1, slides: [3, 4], type: 'single',
+    q: 'A nurse’s tablet stores the value <code>38.9</code>, with nothing else. What is it?',
+    options: [
+      { t: 'Data', ok: true },
+      { t: 'Information' },
+      { t: 'Knowledge' },
+      { t: 'An ontology' }
+    ],
+    explain: 'On its own, <code>38.9</code> is <b>data</b>. It becomes <b>information</b> once it carries meaning: context for people (“axillary temperature of patient P-017 at 10:00”) or a type for machines (<code>xsd:decimal</code>, °C). <b>Knowledge</b> is information formalised in a language so that new knowledge can be inferred.' },
+
+  { part: 1, slides: [5], type: 'single',
+    q: 'Gruber (1993) defined an ontology as “an explicit specification of a conceptualization”. Which two words did Studer, Benjamins and Fensel add in 1998?',
+    options: [
+      { t: '<b>formal</b> and <b>shared</b>', ok: true },
+      { t: '<b>complete</b> and <b>consistent</b>' },
+      { t: '<b>open</b> and <b>linked</b>' },
+      { t: '<b>logical</b> and <b>hierarchical</b>' }
+    ],
+    explain: 'Gruber’s definition also fits a UML class diagram. Studer et al. wrote “a <b>formal</b>, explicit specification of a <b>shared</b> conceptualisation”. Formal means machine-readable, with a logical semantics; shared means agreed by a community. In health, “shared” is the hard part: a hospital’s local codes are explicit, but not shared.' },
+
+  { part: 2, slides: [7, 8], type: 'order',
+    q: 'Put these milestones in chronological order, oldest first.',
+    items: [
+      'The Web is proposed at CERN',
+      'The World Wide Web Consortium (W3C) is founded',
+      'Berners-Lee, Hendler and Lassila publish “The Semantic Web” in <i>Scientific American</i>',
+      'DBpedia republishes Wikipedia infoboxes as RDF',
+      'Google announces its Knowledge Graph: “things, not strings”'
+    ],
+    explain: '1989: the Web is proposed at CERN · 1994: W3C is founded · May 2001: the <i>Scientific American</i> article · 2007: first DBpedia release · May 2012: Google’s Knowledge Graph. Each generation of the network names a new kind of thing: machines, then documents, then the things documents talk about.' },
+
+  { part: 2, slides: [8], type: 'single',
+    q: '“malaria”, “paludisme”, “sibiru” (Wolof) and “Zazzaɓin cizon Sauro” (Hausa) name the same disease. What does “things, not strings” suggest for integrating records that use these labels?',
+    options: [
+      { t: 'Link the data to one identifier for the thing, such as <code>wd:Q12156</code>, and keep the labels as labels', ok: true },
+      { t: 'Translate every label into English before loading the data' },
+      { t: 'Join the records on the most frequent label' },
+      { t: 'Use fuzzy string matching on the labels at query time' }
+    ],
+    explain: 'Labels vary by language; the identifier does not. Linking data about the <b>thing</b>, rather than the <b>word</b>, is what makes cross-language and cross-system integration possible. The four labels are Wikidata’s labels for <code>wd:Q12156</code>.' },
+
+  { part: 2, slides: [10], type: 'single',
+    q: 'You are minting URIs for a country’s health facilities. Which one follows the advice of the deck best?',
+    options: [
+      { t: '<code>https://w3id.org/moh-example/facility/HF-0042</code>', ok: true },
+      { t: '<code>http://srv3.moh.example/cgi-bin/facility.php?id=42&amp;sid=93ab</code>' },
+      { t: '<code>http://moh.example/facility/District_Hospital_of_Garoua</code>' },
+      { t: 'A blank node per facility: <code>_:hf42</code>' }
+    ],
+    explain: '“Cool URIs don’t change.” An opaque, persistent identifier behind a redirect service such as w3id.org survives server moves and renaming. Avoid technology, session and query noise (<code>cgi-bin</code>, <code>?sid=</code>). Names in a natural language change and differ across languages. A blank node cannot be referenced from outside its graph.' },
+
+  { part: 2, slides: [11, 24], type: 'single',
+    q: 'Which of these is <b>not</b> one of Tim Berners-Lee’s four Linked Data principles (2006)?',
+    options: [
+      { t: 'Use URIs as names for things' },
+      { t: 'Use HTTP URIs so that people can look up those names' },
+      { t: 'When someone looks up a URI, provide useful information, using the standards (RDF, SPARQL)' },
+      { t: 'Include links to other URIs, so that they can discover more things' },
+      { t: 'Publish the data under an open licence', ok: true }
+    ],
+    explain: 'The open licence is the first star of the 5-star open data scheme, not a Linked Data principle. Linked Data can stay closed, for example inside a hospital network. The four principles are: names (URIs), HTTP look-up, useful information in standard formats, and links.' },
+
+  { part: 2, slides: [12], type: 'single',
+    q: 'A program sends <code>GET http://dbpedia.org/resource/Malaria</code> with the header <code>Accept: text/turtle</code>. What comes back?',
+    options: [
+      { t: '<code>303 See Other</code>, pointing to <code>http://dbpedia.org/data/Malaria.ttl</code>', ok: true },
+      { t: '<code>200 OK</code> with the HTML page about malaria' },
+      { t: '<code>404 Not Found</code>: a disease cannot be sent over HTTP' },
+      { t: '<code>301 Moved Permanently</code> to the Wikipedia article' }
+    ],
+    explain: 'The URI names the <b>thing</b>, the disease, which is not a document. A <code>303 See Other</code> says “here is a document that describes it”, and the <code>Accept</code> header picks the representation: Turtle for programs, the HTML page <code>/page/Malaria</code> for browsers. Checked on 2 December 2026.' },
+
+  { part: 2, slides: [13], type: 'multi',
+    q: 'In an RDF triple, what can appear in the <b>subject</b> position?',
+    options: [
+      { t: 'An IRI, such as <code>ex:amina</code>', ok: true },
+      { t: 'A blank node, such as <code>_:a</code>', ok: true },
+      { t: 'A literal, such as <code>"Amina"</code>' }
+    ],
+    explain: 'Subject: an IRI or a blank node. Predicate: an IRI only. Object: an IRI, a blank node or a literal. In RDF 1.1, literals such as <code>"Amina"</code> can only be objects.' },
+
+  { part: 2, slides: [14], type: 'single',
+    q: 'A system stores each malaria test result as a blank node. What is the main drawback?',
+    options: [
+      { t: 'Nobody outside can refer to a result, so it cannot be linked, corrected, cited or given provenance later', ok: true },
+      { t: 'Blank nodes cannot hold literal values such as dates or numbers' },
+      { t: 'Turtle has no syntax for blank nodes' },
+      { t: 'Reasoners ignore triples that involve blank nodes' }
+    ],
+    explain: 'A blank node reads as “there exists”: it has no URI, so it is a dead end for linking, and merging datasets duplicates it. Blank nodes suit structured values such as an address; observations deserve their own IRIs.' },
+
+  { part: 2, slides: [15], type: 'multi',
+    q: 'Given this schema and one asserted triple, which triples does RDFS entailment add?',
+    code: 'ex:Nurse       rdfs:subClassOf    ex:HealthWorker .\nex:headNurseOf rdfs:subPropertyOf ex:worksAt ;\n               rdfs:domain        ex:Nurse .\n\nex:amina       ex:headNurseOf     ex:hospital42 .',
+    options: [
+      { t: '<code>ex:amina a ex:Nurse</code>', ok: true },
+      { t: '<code>ex:amina a ex:HealthWorker</code>', ok: true },
+      { t: '<code>ex:amina ex:worksAt ex:hospital42</code>', ok: true },
+      { t: '<code>ex:hospital42 a ex:Nurse</code>' },
+      { t: 'None: <code>ex:amina</code> was never declared a nurse, so the reasoner reports an error' }
+    ],
+    explain: 'The domain of <code>headNurseOf</code> makes <code>ex:amina</code> a <code>Nurse</code>, <code>subClassOf</code> then makes it a <code>HealthWorker</code>, and <code>subPropertyOf</code> gives <code>worksAt</code>. A domain applies to the subject, never to the object. Domain and range are inference rules, not checks: RDFS never reports an error; it adds conclusions.' },
+
+  { part: 2, slides: [16], type: 'single',
+    q: 'No triple in the graph says that patient P-017 is allergic to penicillin. Under RDF and OWL semantics, is P-017 allergic?',
+    options: [
+      { t: 'Unknown', ok: true },
+      { t: 'No' },
+      { t: 'Yes' },
+      { t: 'The question makes the graph inconsistent' }
+    ],
+    explain: 'RDF and OWL assume an <b>open world</b>: the absence of a triple is not significant. A SQL database would answer “no” (closed world). In health this is a safety issue: “no known allergy” must be stated, for example with SNOMED CT <code>716186003</code>, and closed-world checks belong to SHACL.' },
+
+  { part: 2, slides: [17], type: 'tf', answer: true,
+    q: 'A Turtle file and a JSON-LD document (with <code>"@vocab": "http://schema.org/"</code>) can describe District Hospital 42 with exactly the same triples.',
+    explain: 'True. RDF is an abstract model; Turtle, N-Triples, RDF/XML, RDFa and JSON-LD are syntaxes for it, and tools convert between them without loss. On slide 17, both versions encode the same four triples. Turtle suits people, JSON-LD suits APIs, N-Triples suits dumps.' },
+
+  { part: 3, slides: [20], type: 'single',
+    q: 'According to the W3C, what separates a “vocabulary” from an “ontology”?',
+    options: [
+      { t: 'No clear line: “ontology” tends to mean a more complex, possibly quite formal collection of terms', ok: true },
+      { t: 'Vocabularies are written in SKOS and ontologies in OWL, and the two never mix' },
+      { t: 'An ontology holds the instance data; a vocabulary holds only labels' },
+      { t: 'Vocabularies are open; ontologies require a licence' }
+    ],
+    explain: 'The W3C sees a continuum. A SKOS list of indicators is a vocabulary; an OWL definition with necessary and sufficient conditions, such as <code>ex:ConfirmedMalariaCase</code> on slide 20, is ontology territory.' },
+
+  { part: 3, slides: [21], type: 'multi',
+    q: 'Which of these are jobs of an ontology, as listed in the deck (after the W3C)?',
+    options: [
+      { t: 'Normalise the terms of a domain: an identifier, a label and a meaning for each', ok: true },
+      { t: 'Integrate data from many sources', ok: true },
+      { t: 'Produce inferences', ok: true },
+      { t: 'Check that every patient record is complete' },
+      { t: 'Store the patient records themselves' }
+    ],
+    explain: 'An ontology normalises and types terms, integrates data, organises domain knowledge and produces inferences. Completeness checks are closed-world validation, a job for SHACL; the facts themselves live in the knowledge graph. “The ontology gives the meaning; the graph holds the facts.”' },
+
+  { part: 3, slides: [22], type: 'single',
+    q: 'You want to state that malaria in Wikidata (<code>wd:Q12156</code>) corresponds to MeSH <code>D008288</code>. What does the deck recommend?',
+    options: [
+      { t: '<code>skos:exactMatch</code> (or <code>closeMatch</code>), published in a mapping set with its justification (SSSOM)', ok: true },
+      { t: '<code>owl:sameAs</code>, so that the two descriptions merge' },
+      { t: '<code>rdfs:subClassOf</code> in both directions' },
+      { t: 'Nothing: matching labels are enough' }
+    ],
+    explain: '<code>owl:sameAs</code> merges <b>everything</b> said about both URIs, and two terminologies rarely share exactly the same scope (does “malaria” include congenital malaria?). For terminologies, use SKOS mapping properties and publish the mappings with their justification.' },
+
+  { part: 3, slides: [23], type: 'multi',
+    q: 'A ministry wants its health-facility registry to appear in the Linked Open Data cloud. Which conditions must the dataset meet?',
+    options: [
+      { t: 'Resolvable <code>http(s)</code> URIs that return RDF', ok: true },
+      { t: 'At least 1,000 triples', ok: true },
+      { t: 'At least 50 RDF links to a dataset already in the cloud', ok: true },
+      { t: 'Access to the whole dataset by crawling, an RDF dump or a SPARQL endpoint', ok: true },
+      { t: 'An OWL ontology with at least 50 classes' },
+      { t: 'Approval by the W3C' }
+    ],
+    explain: 'These are the entry criteria of lod-cloud.net: the Linked Data principles turned into a checklist. Neither an OWL ontology nor W3C approval is required. On 23 November 2026, the cloud listed 1,678 datasets and 17,943 links.' },
+
+  { part: 3, slides: [24], type: 'order',
+    q: 'Order these versions of a malaria surveillance bulletin from ★ to ★★★★★ open data.',
+    items: [
+      'The monthly bulletin as a PDF, under an open licence',
+      'An Excel table of cases per district',
+      'The same table as CSV',
+      'RDF in which each district, month and indicator has an IRI',
+      'Districts linked to Wikidata or GeoNames, malaria to ICD-11 and MeSH'
+    ],
+    explain: '★ on the Web under an open licence · ★★ structured data · ★★★ a non-proprietary format · ★★★★ URIs to denote things · ★★★★★ links to other data. Only aggregated surveillance data can be open; patient-level data must not be published.' },
+
+  { part: 3, slides: [25], type: 'tf', answer: false,
+    q: 'Health data must be open to be FAIR.',
+    explain: 'False. FAIR is about machine-actionability, not openness. Principle A1.2 allows authentication and authorisation where necessary, and the metadata should stay available even when the data are not. Patient data behind access control can be FAIR.' },
+
+  { part: 4, slides: [27, 32], type: 'single',
+    q: 'You model vital signs by reusing the SOSA Observation pattern (<code>madeBySensor</code>, <code>observedProperty</code>, <code>hasFeatureOfInterest</code>, <code>hasResult</code>). Which NeOn scenario is this?',
+    options: [
+      { t: 'Scenario 7: reuse ontology design patterns', ok: true },
+      { t: 'Scenario 2: reuse and re-engineer non-ontological resources' },
+      { t: 'Scenario 9: localise ontological resources' },
+      { t: 'Scenario 1: from specification to implementation, without reuse' }
+    ],
+    explain: 'SOSA’s Observation is an ontology design pattern: a small model that solves a recurring modelling problem. One pattern, many uses: a thermometer measuring body temperature, or a rain gauge measuring a district’s daily rainfall. Scenario 2 would be turning a spreadsheet into SKOS; scenario 9 adds labels in local languages.' },
+
+  { part: 4, slides: [27, 29, 30, 31], type: 'match',
+    q: 'Match each methodology to what characterises it.',
+    pairs: [
+      ['NeOn', 'Nine scenarios, with or without reuse of existing resources'],
+      ['LOT', 'Four activities in a loop: requirements, implementation, publication, maintenance'],
+      ['SAMOD', 'Iterations of modelets, each checked by model, data and query tests'],
+      ['ACIMOV', 'SAMOD extended with reference ontologies, modules and continuous integration']
+    ],
+    explain: 'NeOn offers a set of scenarios; LOT is a light, industry-oriented lifecycle from the Ontology Engineering Group (UPM); SAMOD is agile and test-driven; ACIMOV adds alignment with reference ontologies, modules and DevOps practice to SAMOD.' }
+];
+
+/* ---------- helpers ---------- */
+const view = document.getElementById('view');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function plain(html) { const d = document.createElement('div'); d.innerHTML = html; return d.textContent; }
+function slideLinks(nums) {
+  const links = nums.map(n => `<a href="${DECK}#/${n}" target="_blank" rel="noopener">slide ${n}</a>`).join(' · ');
+  return `See ${links} ↗`;
+}
+function loadBest() { try { return JSON.parse(localStorage.getItem(STORE)); } catch (e) { return null; } }
+function saveBest(b) { try { localStorage.setItem(STORE, JSON.stringify(b)); } catch (e) { /* storage unavailable */ } }
+
+let S = null; // quiz state
+
+/* ---------- intro ---------- */
+function renderIntro() {
+  S = { view: 'intro' };
+  const best = loadBest();
+  const card = el('section', 'card');
+  card.innerHTML = `
+    <div class="kicker">AI4Africa · Test yourself</div>
+    <h1 tabindex="-1">How well do you know ontology engineering?</h1>
+    <p class="lead">Twenty questions on the deck <a href="${DECK}" target="_blank" rel="noopener">Introduction to Ontology Engineering</a>, with health examples throughout. Every answer comes with an explanation and a link back to its slide.</p>
+    <ul class="facts"><li>20 questions</li><li>about 15 minutes</li><li>5 kinds of question</li><li>no account, nothing sent</li></ul>
+    <div class="parts">
+      <div><b>Part 1</b>From data to knowledge</div>
+      <div><b>Part 2</b>The Web of Data: URIs, HTTP, RDF</div>
+      <div><b>Part 3</b>Ontologies, knowledge graphs, LOD, FAIR</div>
+      <div><b>Part 4</b>NeOn, LOT, SAMOD, ACIMOV, patterns</div>
+    </div>
+    <label class="check"><input type="checkbox" id="shuf"> Shuffle the questions (otherwise they follow the slides)</label>
+    ${best ? `<p class="best">Your best score on this device: <b>${best.score} / ${best.total}</b> (${best.date}).</p>` : ''}
+    <div class="actions">
+      <span class="hint kbd">Keyboard: <kbd>1</kbd>–<kbd>6</kbd> to choose, <kbd>Enter</kbd> to check and continue.</span>
+      <button class="btn" id="go">Start the quiz →</button>
+    </div>`;
+  view.replaceChildren(card);
+  card.querySelector('#go').onclick = () => {
+    const list = Q.map((_, i) => i);
+    start(card.querySelector('#shuf').checked ? shuffle(list) : list, true);
+  };
+  card.querySelector('h1').focus();
+}
+
+function start(list, full) {
+  S = { view: 'q', list, full, i: 0, score: 0, streak: 0, bestStreak: 0, results: [] };
+  renderQ();
+}
+
+/* ---------- question builders ---------- */
+function buildChoice(q, body, onValid) {
+  const multi = q.type === 'multi';
+  const opts = q.type === 'tf'
+    ? [{ t: 'True', ok: q.answer === true }, { t: 'False', ok: q.answer === false }]
+    : shuffle(q.options.slice());
+  if (multi) body.append(el('p', 'sub', 'Select every correct answer, then check.'));
+  const list = el('div', 'opts');
+  list.setAttribute('role', multi ? 'group' : 'radiogroup');
+  list.setAttribute('aria-labelledby', 'qprompt');
+  const name = 'o' + Math.random().toString(36).slice(2);
+  const labels = [];
+  const inputs = opts.map((o, k) => {
+    const lab = el('label', 'opt');
+    const inp = document.createElement('input');
+    inp.type = multi ? 'checkbox' : 'radio'; inp.name = name; inp.value = String(k);
+    const key = el('span', 'k', String(k + 1)); key.setAttribute('aria-hidden', 'true');
+    const mark = el('span', 'mark');
+    lab.append(inp, key, el('span', 'txt', o.t), mark);
+    list.append(lab); labels.push(lab);
+    inp.addEventListener('change', () => {
+      labels.forEach((l, j) => l.classList.toggle('sel', inputs[j].checked));
+      onValid(inputs.some(i => i.checked));
+    });
+    return inp;
+  });
+  body.append(list);
+  return {
+    first() { return inputs[0]; },
+    key(n) {
+      const inp = inputs[n - 1];
+      if (!inp || inp.disabled) return;
+      inp.checked = multi ? !inp.checked : true;
+      inp.dispatchEvent(new Event('change'));
+      inp.focus();
+    },
+    grade() {
+      let ok = true;
+      inputs.forEach((inp, k) => {
+        inp.disabled = true;
+        const o = opts[k], l = labels[k], m = l.querySelector('.mark');
+        l.classList.add('locked');
+        if (o.ok && inp.checked) { l.classList.add('right'); m.textContent = '✓'; }
+        else if (o.ok) { ok = false; l.classList.add(multi ? 'missed' : 'right'); m.textContent = multi ? '✓ missed' : '✓ answer'; }
+        else if (inp.checked) { ok = false; l.classList.add('wrong'); m.textContent = '✗'; }
+      });
+      return {
+        ok,
+        given: opts.filter((o, k) => inputs[k].checked).map(o => o.t),
+        correct: opts.filter(o => o.ok).map(o => o.t)
+      };
+    }
+  };
+}
+
+function buildOrder(q, body, onValid) {
+  const n = q.items.length;
+  let pool = q.items.map((_, k) => k);
+  do { shuffle(pool); } while (pool.every((v, k) => v === k));
+  let placed = [], locked = false;
+  body.append(el('p', 'sub', 'Click the items in the right order. Click a placed item to send it back.'));
+  const wrap = el('div', 'ord');
+  const left = el('div'); left.append(el('h3', null, 'Items'));
+  const poolEl = el('div', 'pool'); left.append(poolEl);
+  const right = el('div'); right.append(el('h3', null, 'Your order'));
+  const placedEl = el('ol', 'placed'); right.append(placedEl);
+  const reset = el('button', 'linkbtn', 'Reset'); reset.type = 'button'; right.append(reset);
+  wrap.append(left, right); body.append(wrap);
+
+  function draw(focusPool) {
+    poolEl.replaceChildren(...pool.map((k, j) => {
+      const b = el('button', 'item', `<span class="k" aria-hidden="true">${j + 1}</span><span class="txt">${q.items[k]}</span>`);
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Place next: ' + plain(q.items[k]));
+      b.onclick = () => place(k);
+      return b;
+    }));
+    if (!pool.length) poolEl.append(el('p', 'empty', 'All placed. Check your order.'));
+    placedEl.replaceChildren(...placed.map((k, j) => {
+      const li = el('li');
+      const b = el('button', 'item', `<span class="num">${j + 1}</span><span class="txt">${q.items[k]}</span><span class="mark"></span>`);
+      b.type = 'button';
+      b.setAttribute('aria-label', `Position ${j + 1}: ${plain(q.items[k])}. Click to send it back.`);
+      b.onclick = () => { if (locked) return; placed.splice(placed.indexOf(k), 1); pool.push(k); draw(); };
+      li.append(b); return li;
+    }));
+    if (!placed.length) placedEl.append(el('li', 'empty', 'Nothing placed yet.'));
+    onValid(placed.length === n);
+    if (focusPool) { const f = poolEl.querySelector('button'); if (f) f.focus(); }
+  }
+  function place(k) {
+    if (locked) return;
+    pool.splice(pool.indexOf(k), 1); placed.push(k);
+    draw(true);
+  }
+  reset.onclick = () => { if (locked) return; pool = pool.concat(placed); placed = []; draw(true); };
+  draw();
+  return {
+    first() { return poolEl.querySelector('button'); },
+    key(d) { const k = pool[d - 1]; if (k != null) place(k); },
+    grade() {
+      locked = true; reset.disabled = true;
+      poolEl.querySelectorAll('button').forEach(b => { b.disabled = true; });
+      const ok = placed.every((k, j) => k === j);
+      placedEl.querySelectorAll('.item').forEach((b, j) => {
+        const good = placed[j] === j;
+        b.classList.add(good ? 'right' : 'wrong');
+        b.querySelector('.mark').textContent = good ? '✓' : '✗';
+        b.disabled = true;
+      });
+      if (!ok) {
+        const sol = el('div', 'solution');
+        sol.append(el('h3', null, 'Correct order'));
+        const ol = el('ol');
+        q.items.forEach(t => ol.append(el('li', null, `<span>${t}</span>`)));
+        sol.append(ol); right.append(sol);
+      }
+      return { ok, given: placed.map(k => q.items[k]), correct: q.items.slice(), joiner: ' → ' };
+    }
+  };
+}
+
+function buildMatch(q, body, onValid) {
+  const rights = shuffle(q.pairs.map(p => p[1]));
+  body.append(el('p', 'sub', 'Pick the description that fits each methodology.'));
+  const box = el('div', 'match');
+  const uid = Math.random().toString(36).slice(2, 7);
+  const sels = [];
+  q.pairs.forEach(([l], k) => {
+    const row = el('div', 'mrow');
+    const id = `m${uid}${k}`;
+    const lab = el('label', null, l); lab.htmlFor = id;
+    const sel = document.createElement('select'); sel.id = id;
+    sel.append(new Option('Choose…', ''));
+    rights.forEach(r => sel.append(new Option(r, r)));
+    sel.onchange = () => onValid(sels.every(s => s.value));
+    row.append(lab, sel, el('span', 'mark'));
+    box.append(row); sels.push(sel);
+  });
+  body.append(box);
+  return {
+    first() { return sels[0]; },
+    key() {},
+    grade() {
+      let ok = true;
+      sels.forEach((s, k) => {
+        s.disabled = true;
+        const good = s.value === q.pairs[k][1];
+        if (!good) ok = false;
+        const row = s.parentElement;
+        row.classList.add(good ? 'right' : 'wrong');
+        row.querySelector('.mark').textContent = good ? '✓' : '✗ Answer: ' + q.pairs[k][1];
+      });
+      return {
+        ok,
+        given: sels.map((s, k) => `<b>${q.pairs[k][0]}</b>: ${s.value}`),
+        correct: q.pairs.map(p => `<b>${p[0]}</b>: ${p[1]}`),
+        joiner: '<br>'
+      };
+    }
+  };
+}
+const BUILD = { single: buildChoice, multi: buildChoice, tf: buildChoice, order: buildOrder, match: buildMatch };
+
+/* ---------- question screen ---------- */
+function scoreHTML() {
+  return `<span class="pts">${S.score} pt${S.score === 1 ? '' : 's'}</span>` +
+    (S.streak >= 2 ? `<span class="streak" title="Correct answers in a row">${S.streak} in a row</span>` : '');
+}
+function segs() {
+  const box = el('div', 'segs');
+  box.setAttribute('role', 'progressbar');
+  box.setAttribute('aria-valuemin', '0');
+  box.setAttribute('aria-valuemax', String(S.list.length));
+  box.setAttribute('aria-valuenow', String(S.results.length));
+  box.setAttribute('aria-valuetext', `${S.results.length} of ${S.list.length} answered, ${S.score} correct`);
+  S.list.forEach((_, j) => {
+    const r = S.results[j];
+    box.append(el('span', 'seg' + (r ? (r.ok ? ' ok' : ' bad') : (j === S.i ? ' cur' : ''))));
+  });
+  return box;
+}
+
+function renderQ() {
+  S.view = 'q';
+  const q = Q[S.list[S.i]];
+  const card = el('section', 'card');
+  const meta = el('div', 'meta');
+  meta.append(
+    el('span', 'qn', `Question ${S.i + 1}<span class="of"> / ${S.list.length}</span>`),
+    el('span', 'chip', TYPES[q.type]),
+    el('span', 'chip part', `Part ${q.part} · ${PARTS[q.part]}`)
+  );
+  const score = el('span', 'score', scoreHTML());
+  score.setAttribute('aria-live', 'polite');
+  meta.append(score);
+  card.append(meta, segs());
+  const h = el('h2', 'prompt', q.q); h.id = 'qprompt'; h.tabIndex = -1;
+  card.append(h);
+  if (q.code) { const pre = el('pre', 'code'); pre.textContent = q.code; card.append(pre); }
+  const body = el('div'); card.append(body);
+  const fbwrap = el('div'); fbwrap.setAttribute('aria-live', 'polite'); card.append(fbwrap);
+  const act = el('div', 'actions');
+  const hint = el('span', 'hint', 'Choose, then <kbd>Enter</kbd> to check');
+  const btn = el('button', 'btn', 'Check'); btn.disabled = true;
+  act.append(hint, btn); card.append(act);
+  view.replaceChildren(card);
+  const cur = { q, card, fbwrap, btn, hint, score, done: false };
+  cur.ui = BUILD[q.type](q, body, valid => { if (!cur.done) btn.disabled = !valid; });
+  S.cur = cur;
+  btn.onclick = check;
+  h.focus();
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+
+const PRAISE = ['Correct!', 'Spot on.', 'Exactly.', 'Well reasoned.', 'Right.'];
+function check() {
+  const c = S.cur;
+  if (c.done || c.btn.disabled) return;
+  c.done = true;
+  const r = c.ui.grade();
+  S.results.push({ qi: S.list[S.i], ok: r.ok, given: r.given, correct: r.correct, joiner: r.joiner || '; ' });
+  if (r.ok) { S.score++; S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak); } else { S.streak = 0; }
+  c.score.innerHTML = scoreHTML();
+  c.card.querySelector('.segs').replaceWith(segs());
+  let head = r.ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : 'Not quite.';
+  if (r.ok && S.streak >= 3) head += ` ${S.streak} in a row!`;
+  const fb = el('div', 'fb ' + (r.ok ? 'ok' : 'bad'));
+  fb.append(el('p', 'h', head), el('p', null, c.q.explain), el('p', 'slides', slideLinks(c.q.slides)));
+  c.fbwrap.replaceChildren(fb);
+  const last = S.i + 1 >= S.list.length;
+  c.btn.textContent = last ? 'See my results →' : 'Next question →';
+  c.btn.disabled = false;
+  c.btn.onclick = next;
+  c.hint.innerHTML = '<kbd>Enter</kbd> to continue';
+  c.btn.focus({ preventScroll: true });
+  fb.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+function next() {
+  S.i++;
+  if (S.i < S.list.length) renderQ(); else renderResults();
+}
+
+/* ---------- results ---------- */
+function rankFor(p) {
+  if (p >= 0.9) return ['Ontology engineer', 'You could teach this deck. Next stop: the hands-on session, to put SHACL and SPARQL to work.'];
+  if (p >= 0.7) return ['Linked Data practitioner', 'A solid grasp of the Web of Data. Review the questions you missed, then try the hands-on session.'];
+  if (p >= 0.45) return ['Triple apprentice', 'Good foundations. The explanations below point to the slides worth a second look.'];
+  return ['Curious newcomer', 'A good start. Go through the review below, skim the slides it points to, then retry the questions you missed.'];
+}
+function renderResults() {
+  S.view = 'results';
+  const total = S.list.length, p = S.score / total;
+  const [rank, msg] = rankFor(p);
+  let best = loadBest(), newBest = false;
+  if (S.full && (!best || S.score > best.score)) {
+    best = { score: S.score, total, date: new Date().toISOString().slice(0, 10) };
+    saveBest(best); newBest = true;
+  }
+  const C = 2 * Math.PI * 52;
+  const card = el('section', 'card');
+  card.innerHTML = `
+    <div class="res-top">
+      <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Score: ${S.score} out of ${total}">
+        <circle class="track" cx="60" cy="60" r="52"></circle>
+        <circle class="val" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C}"></circle>
+        <text x="60" y="64" class="big">${S.score}/${total}</text>
+        <text x="60" y="82" class="small">${Math.round(p * 100)} %</text>
+      </svg>
+      <div>
+        <div class="kicker">${S.full ? 'Your result' : 'Your result on the questions you missed'}</div>
+        <h1 class="rank" tabindex="-1">${rank}</h1>
+        <p>${msg}</p>
+        <div class="stats">
+          <span>Longest streak: ${S.bestStreak}</span>
+          ${best ? `<span${newBest ? ' class="newbest"' : ''}>${newBest ? 'New best: ' : 'Best on this device: '}${best.score} / ${best.total}</span>` : ''}
+        </div>
+      </div>
+    </div>`;
+  // Score by part
+  const bars = el('div', 'bars');
+  [1, 2, 3, 4].forEach(part => {
+    const rs = S.results.filter(r => Q[r.qi].part === part);
+    if (!rs.length) return;
+    const ok = rs.filter(r => r.ok).length;
+    const b = el('div', 'bar', `<span>Part ${part} · ${PARTS[part]}</span><span class="tr"><span class="fill" data-w="${(100 * ok / rs.length).toFixed(0)}"></span></span><span class="n">${ok}/${rs.length}</span>`);
+    bars.append(b);
+  });
+  card.append(bars);
+  // Actions
+  const missed = S.results.filter(r => !r.ok).map(r => r.qi);
+  const act = el('div', 'actions');
+  if (missed.length) {
+    const b = el('button', 'btn', `Retry the ${missed.length} I missed`);
+    b.onclick = () => start(missed, false);
+    act.append(b);
+  }
+  const again = el('button', 'btn ghost', 'Start again, shuffled');
+  again.onclick = () => start(shuffle(Q.map((_, i) => i)), true);
+  const deck = el('a', 'btn ghost', 'Open the slides ↗');
+  deck.href = DECK; deck.target = '_blank'; deck.rel = 'noopener';
+  act.append(again, deck);
+  card.append(act);
+  // Review
+  const rev = el('div', 'review');
+  rev.append(el('h2', null, 'Review your answers'));
+  S.results.forEach((r, j) => {
+    const q = Q[r.qi];
+    const d = el('details', r.ok ? 'okq' : 'badq');
+    if (!r.ok) d.open = true;
+    const sum = el('summary');
+    sum.append(
+      el('span', 'ic', r.ok ? '✓' : '✗'),
+      el('span', 'qt', `${j + 1}. ${q.q}`),
+      el('span', 'sl', `slide ${q.slides.join(', ')}`)
+    );
+    sum.firstChild.setAttribute('aria-label', r.ok ? 'Correct' : 'Incorrect');
+    const inner = el('div', 'inner');
+    inner.append(el('p', null, `<span class="lbl">Your answer</span>${r.given.length ? r.given.join(r.joiner) : '<i>none</i>'}`));
+    if (!r.ok) inner.append(el('p', null, `<span class="lbl">Correct answer</span>${r.correct.join(r.joiner)}`));
+    inner.append(el('p', null, q.explain), el('p', 'slides', slideLinks(q.slides)));
+    d.append(sum, inner);
+    rev.append(d);
+  });
+  card.append(rev);
+  view.replaceChildren(card);
+  window.scrollTo({ top: 0 });
+  card.querySelector('.rank').focus({ preventScroll: true });
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    card.querySelector('.ring .val').style.strokeDashoffset = String(C * (1 - p));
+    card.querySelectorAll('.fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  }));
+  if (S.full && p >= 0.8) confetti();
+}
+
+function confetti() {
+  if (reduceMotion) return;
+  const colours = ['#1d4f8a', '#f2a93b', '#c84a64', '#4fc3f7', '#2e7d32'];
+  const box = el('div', 'confetti'); box.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 90; i++) {
+    const c = el('i');
+    c.style.left = (Math.random() * 100) + 'vw';
+    c.style.background = colours[i % colours.length];
+    c.style.animationDelay = (Math.random() * 0.7) + 's';
+    c.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+    c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+    c.style.setProperty('--dx', (Math.random() * 140 - 70) + 'px');
+    box.append(c);
+  }
+  document.body.append(box);
+  setTimeout(() => box.remove(), 4800);
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', e => {
+  if (!S || S.view !== 'q' || e.altKey || e.ctrlKey || e.metaKey) return;
+  const c = S.cur;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'select') return; // let the dropdowns use the keys
+  if (/^[1-9]$/.test(e.key) && !c.done) { c.ui.key(Number(e.key)); e.preventDefault(); return; }
+  if (e.key === 'Enter') {
+    if (tag === 'button' || tag === 'a') return; // native activation
+    if (!c.btn.disabled) { e.preventDefault(); c.btn.click(); }
+  }
+});
+
+renderIntro();
+</script>
+</body>
+</html>

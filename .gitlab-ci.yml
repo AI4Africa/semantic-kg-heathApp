@@ -1,7 +1,9 @@
-# Publishes the talk, the reports, the research notes and the hands-on material on GitLab Pages.
+# Publishes the talk, the ontology engineering course and its quiz, the reports, the research notes and the hands-on material on GitLab Pages.
 #
 #   https://<namespace>.gitlab.io/<project>/          landing page
-#   https://<namespace>.gitlab.io/<project>/slides/   Slidev deck
+#   https://<namespace>.gitlab.io/<project>/slides/   Slidev deck of the talk
+#   https://<namespace>.gitlab.io/<project>/ontology-engineering/   course deck
+#   https://<namespace>.gitlab.io/<project>/quiz/     quiz on the course
 #
 # The base path is read from $CI_PAGES_URL, so the same job works for project sites,
 # group sites and "unique domain" Pages URLs.
@@ -29,6 +31,7 @@ variables:
     - npm ci --prefix site
     - node site/build.mjs
     - test -f public/index.html && test -f public/slides/index.html
+    - test -f public/ontology-engineering/index.html && test -f public/quiz/index.html
 
 # Deploy from the default branch.
 pages:
