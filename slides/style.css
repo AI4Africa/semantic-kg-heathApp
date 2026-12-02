@@ -60,3 +60,35 @@
   line-height: 1.2;
   break-inside: avoid;
 }
+
+/* Illustrations (components/*.vue): scale with their container */
+.illus {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Part icons: outline headings, section slides, column headings */
+.part-ic {
+  display: inline-block;
+  vertical-align: -0.12em;
+  color: #1d4f8a;
+}
+.sec-icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  background: #1d4f8a;
+  color: #fff;
+  font-size: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 0.45rem #eef3f9;
+}
+.col-ic {
+  display: inline-block;
+  vertical-align: -0.15em;
+  color: #c84a64;
+}

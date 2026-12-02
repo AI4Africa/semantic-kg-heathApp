@@ -10,7 +10,7 @@ info: |
   sous forme d'ontologies", INRAE, November 2023 (slides 1–20);
   G. Atemezing, "Introduction au Web sémantique", Master 2, Université de Paris, 2021–2022
   (selected material). Figures are redrawn; examples are adapted to health.
-author: Catherine Roussey, Stephan Bernard, Ghislain Atemezing
+author: Catherine Roussey, Ghislain Atemezing
 keywords: ontology engineering, RDF, Linked Data, NeOn, LOT, SAMOD, ACIMOV, FAIR, health
 transition: slide-left
 mdc: true
@@ -24,15 +24,17 @@ background: "#eef3f9"
 class: text-center
 ---
 
+<KgMotif class="w-108 mx-auto mb-3" />
+
 # Introduction to Ontology Engineering
 
 ## Formalising knowledge as ontologies, with health examples
 
 <div class="pt-8 text-lg">
-Catherine Roussey · Stephan Bernard · Ghislain Atemezing
+Catherine Roussey · Ghislain Atemezing
 </div>
 <div class="pt-2 text-sm opacity-70">
-INRAE (UR TSCF, Clermont-Ferrand · UMR MISTEA, Montpellier) · European Union Agency for Railways
+INRAE · European Union Agency for Railways
 </div>
 <div class="pt-8 text-xs opacity-60">
 English adaptation, December 2026, of two French courses: <i>Introduction à la formalisation des connaissances sous forme d'ontologies</i> (INRAE, November 2023) and <i>Introduction au Web sémantique</i> (Master 2, Université de Paris, 2021–2022). Figures redrawn; examples adapted to health.
@@ -52,19 +54,19 @@ The original examples were agricultural or general; here they come from health, 
 <div class="grid grid-cols-2 gap-8 pt-4">
 <div>
 
-### 1 · From data to knowledge
+### <ph-stack class="part-ic" /> 1 · From data to knowledge
 Data, information, knowledge · what an ontology is
 
-### 2 · The Web of Data
+### <ph-globe class="part-ic" /> 2 · The Web of Data
 URIs and HTTP · Linked Data principles · RDF · blank nodes · the open world · syntaxes
 
 </div>
 <div>
 
-### 3 · Ontologies and knowledge graphs on the Web
+### <ph-share-network class="part-ic" /> 3 · Ontologies and knowledge graphs on the Web
 The technology stack · ontology or vocabulary? · knowledge graphs · interlinking · LOD cloud · 5-star data · FAIR
 
-### 4 · Ontology engineering
+### <ph-wrench class="part-ic" /> 4 · Ontology engineering
 NeOn · LOT · SAMOD · ACIMOV · design patterns · where to find ontologies
 
 </div>
@@ -195,6 +197,8 @@ On the Web, an ontology is simply a schema written in RDFS or OWL. Part 2 explai
 layout: section
 ---
 
+<div class="sec-icon"><ph-globe /></div>
+
 # Part 2 · The Web of Data
 
 The Semantic Web is, first of all, the Web
@@ -217,6 +221,8 @@ This part comes from the Semantic Web course. Before ontologies, we need the Web
 | **~2001 · Semantic Web** | **things**: entities, concepts | URIs / IRIs | conceptual; a logical architecture |
 
 <div class="text-xs mt-2">The Web was proposed at CERN in 1989; CERN put it in the public domain in April 1993; W3C was founded in 1994. The Semantic Web also goes by Web of Data, Linked Data, knowledge graphs or Web 3.0.</div>
+
+<IllusEras class="mt-3" />
 </div>
 <div class="col-span-2 text-sm p-3 rounded bg-[#eef3f9]">
 
@@ -263,8 +269,9 @@ Hendler's hypothesis matters in health: you do not need a full ontology of medic
 - **get the best summary**: key facts about that thing
 - **go deeper and broader**: discover connections you did not ask for
 
-<div class="mt-4 p-3 rounded bg-[#eef3f9]">
-<b>In health:</b> "malaria", "paludisme", "sibiru" (Wolof), "Zazzaɓin cizon Sauro" (Hausa): four strings, one thing, <code>wd:Q12156</code>. Linking data about the thing, not the word, is what makes cross-language and cross-system integration possible.
+<div class="mt-3 p-3 rounded bg-[#eef3f9]">
+<IllusStrings />
+<div class="text-xs mt-2"><b>In health:</b> English, French, Wolof and Hausa labels; one thing. Linking data about the thing, not the word, is what makes cross-language and cross-system integration possible.</div>
 </div>
 </div>
 </div>
@@ -382,11 +389,9 @@ The wording follows Berners-Lee's Design Issues note. Principle 4 is what makes 
 <div class="grid grid-cols-2 gap-6 text-sm">
 <div>
 
-**DBpedia names three resources for malaria**
+**DBpedia names three resources for malaria** (all under `http://dbpedia.org`)
 
-- `http://dbpedia.org/resource/Malaria`: the **thing**, the disease
-- `http://dbpedia.org/page/Malaria`: an **HTML page** about it
-- `http://dbpedia.org/data/Malaria.ttl`: an **RDF description** of it (Turtle)
+<IllusConneg class="my-3" />
 
 **HTTP chooses the representation** from the client's `Accept` header. A **303 See Other** says: "what you asked for is not a document; here is a document that describes it".
 
@@ -565,6 +570,8 @@ RDF and OWL assume an **open world**, unlike the closed world of classical datab
 
 **No unique-name assumption either:** two IRIs may denote the same patient unless the data says otherwise.
 
+<IllusWorlds class="mt-4" />
+
 </div>
 <div>
 
@@ -635,6 +642,8 @@ Recommend Turtle for people, JSON-LD for APIs, N-Triples for dumps. Avoid writin
 layout: section
 ---
 
+<div class="sec-icon"><ph-share-network /></div>
+
 # Part 3 · Ontologies and knowledge graphs on the Web
 
 <!--
@@ -692,13 +701,15 @@ Idehen places SHACL among the rules; strictly, SHACL is a constraint (validation
 
 # Ontology or vocabulary?
 
-<div class="text-sm p-3 rounded bg-[#eef3f9]">
+<div class="text-xs p-3 rounded bg-[#eef3f9]">
 "On the Semantic Web, vocabularies define the concepts and relationships (also referred to as 'terms') used to describe and represent an area of concern. […] There is no clear division between what is referred to as 'vocabularies' and 'ontologies'. The trend is to use the word 'ontology' for more complex, and possibly quite formal collection of terms, whereas 'vocabulary' is used when such strict formalism is not necessarily used or only in a very loose sense."
-<div class="text-xs opacity-70 mt-1">— W3C, Semantic Web standards, "Vocabularies" (archived page)</div>
+<span class="opacity-70">— W3C, Semantic Web standards, "Vocabularies" (archived page)</span>
 </div>
 
-<div class="grid grid-cols-2 gap-6 mt-4 text-sm">
-<div>
+<IllusSpectrum class="mt-3" />
+
+<div class="grid grid-cols-5 gap-6 mt-1">
+<div class="col-span-3 text-sm">
 
 "Ontology" signals constraints such as **necessary and/or sufficient conditions** for class membership:
 
@@ -710,10 +721,12 @@ ex:ConfirmedMalariaCase owl:equivalentClass [
       owl:someValuesFrom ex:PositiveParasitologicalTest ] ) ] .
 ```
 </div>
-<div class="text-xs italic opacity-80 p-3">
-The same W3C page chose health care as its example: "Medical professionals use them to represent knowledge about symptoms, diseases, and treatments. Pharmaceutical companies use them to represent information about drugs, dosages, and allergies. Combining this knowledge from the medical and pharmaceutical communities with patient data enables a whole range of intelligent applications such as decision support tools…"
+<div class="col-span-2 text-xs italic opacity-80 pt-1">
+The same W3C page chose health care as its example: "Medical professionals use them to represent knowledge about symptoms, diseases, and treatments. Pharmaceutical companies use them to represent information about drugs, dosages, and allergies."
 </div>
 </div>
+
+<div class="cite">Spectrum after Lassila O., McGuinness D.L. (2001) The Role of Frame-Based Representation on the Semantic Web, Stanford KSL-01-02; health examples (in italics) added</div>
 
 <!--
 Vocabulary versus ontology is a continuum, not a boundary. A SKOS list of indicators is a vocabulary; the OWL definition on the left, which lets a reasoner classify a case as confirmed, is ontology territory.
@@ -734,17 +747,19 @@ Vocabulary versus ontology is a continuum, not a boundary. A SKOS list of indica
 - **organise** domain knowledge: publish resources and their descriptive metadata on the Web (Linked Data)
 - produce **inferences**
 
+<div class="mt-4 p-3 rounded bg-[#eef3f9]">The ontology gives the meaning; the graph holds the facts; the Linked Data principles connect graphs to each other.</div>
+
 </div>
 <div>
 
 **A knowledge graph** is the set of facts described with an ontology and published on the Web.
 
-<div class="mt-3 p-3 rounded bg-[#eef3f9]">
-A broader, widely cited definition: "a graph of data intended to accumulate and convey knowledge of the real world, whose nodes represent entities of interest and whose edges represent relations between these entities."
-<div class="text-xs opacity-70 mt-1">— Hogan et al., ACM Computing Surveys, 2021</div>
-</div>
+<IllusKgLayers class="my-2" />
 
-<div class="mt-3">The ontology gives the meaning; the graph holds the facts; the Linked Data principles connect graphs to each other.</div>
+<div class="p-2 rounded bg-[#eef3f9] text-xs">
+A broader, widely cited definition: "a graph of data intended to accumulate and convey knowledge of the real world, whose nodes represent entities of interest and whose edges represent relations between these entities."
+<span class="opacity-70">— Hogan et al., ACM Computing Surveys, 2021</span>
+</div>
 </div>
 </div>
 
@@ -875,6 +890,8 @@ FAIR is about machine-actionability, not openness. That is why FAIR is the right
 ---
 layout: section
 ---
+
+<div class="sec-icon"><ph-wrench /></div>
 
 # Part 4 · Ontology engineering
 
@@ -1102,11 +1119,6 @@ ACIMOV keeps SAMOD's modelets and tests but adds what large projects need: refer
 
 # Ontology design patterns (ODPs)
 
-<style>
-table code { font-size: 0.62rem; padding: 0 0.15rem; }
-table td, table th { padding: 0.25rem 0.35rem; }
-</style>
-
 <div class="grid grid-cols-2 gap-6 text-sm">
 <div>
 
@@ -1125,16 +1137,9 @@ They go by different names and shapes:
 </div>
 <div>
 
-**The SOSA Observation pattern**
+**The SOSA Observation pattern** <span class="text-xs opacity-70">(terms in the <code>sosa:</code> namespace; example in italics)</span>
 
-| From | Property | To |
-|---|---|---|
-| `sosa:Observation` | `sosa:madeBySensor` | `sosa:Sensor` |
-| `sosa:Observation` | `sosa:observedProperty` | `sosa:ObservableProperty` |
-| `sosa:Observation` | `sosa:hasFeatureOfInterest` | `sosa:FeatureOfInterest` |
-| `sosa:Observation` | `sosa:hasResult` | `sosa:Result` |
-| `sosa:Observation` | `sosa:resultTime` | `xsd:dateTime` |
-| `sosa:Sensor` | `sosa:observes` | `sosa:ObservableProperty` |
+<IllusSosa class="mt-2" />
 
 <div class="text-xs mt-2">One pattern, many uses: a thermometer measuring a patient's body temperature, or a rain gauge measuring a district's daily rainfall (next slide).</div>
 </div>
@@ -1153,7 +1158,7 @@ Reusing a pattern is NeOn scenario 7. SOSA is small, standard and used across do
 <div class="grid grid-cols-3 gap-5 text-sm">
 <div>
 
-**Standards bodies**
+**<ph-seal-check class="col-ic" /> Standards bodies**
 - **W3C** [w3.org](https://www.w3.org/): RDF, OWL, SKOS, SHACL, SOSA/SSN, PROV-O, DCAT
 - **ETSI** [etsi.org](https://www.etsi.org/): SAREF
 - **OGC**: GeoSPARQL
@@ -1162,7 +1167,7 @@ Reusing a pattern is NeOn scenario 7. SOSA is small, standard and used across do
 </div>
 <div>
 
-**Repositories and look-up services**
+**<ph-magnifying-glass class="col-ic" /> Repositories and look-up services**
 - **LOV**, Linked Open Vocabularies [lov.linkeddata.es](https://lov.linkeddata.es/dataset/lov/vocabs): general Web vocabularies
 - **EMBL-EBI OLS** [ebi.ac.uk/ols4](https://www.ebi.ac.uk/ols4/): biomedical
 - **BioPortal** [bioportal.bioontology.org](https://bioportal.bioontology.org/): biomedical
@@ -1172,7 +1177,7 @@ Reusing a pattern is NeOn scenario 7. SOSA is small, standard and used across do
 </div>
 <div>
 
-**Communities of practice**
+**<ph-users-three class="col-ic" /> Communities of practice**
 - **OBO Foundry** [obofoundry.org](https://obofoundry.org/): shared principles for biomedical ontologies
 - **Crop Ontology** [cropontology.org](https://cropontology.org/)
 - **Basic Formal Ontology** [basic-formal-ontology.org](https://basic-formal-ontology.org/)
@@ -1275,6 +1280,7 @@ Seven takeaways, one per major idea. Then the quiz (about 15 minutes, answers ex
 <p>Auer S. et al. (2007) DBpedia: a nucleus for a Web of open data. ISWC 2007.</p>
 <p>W3C (2014) RDF 1.1 Concepts and Abstract Syntax; Turtle. W3C (2020) JSON-LD 1.1.</p>
 <p>Hogan A. et al. (2021) Knowledge Graphs. ACM Computing Surveys 54(4):71. doi:10.1145/3447772</p>
+<p>Lassila O., McGuinness D.L. (2001) The Role of Frame-Based Representation on the Semantic Web. Stanford KSL-01-02.</p>
 <p>W3C. Semantic Web standards: Vocabularies (archived page).</p>
 <p>Idehen K.U. Semantic Web Layer Cake Tweak, Explained. OpenLink Software blog.</p>
 <p>Libkin L. (2018) Semantic Web data / RDF / SPARQL. Lecture slides, Beijing.</p>
@@ -1292,6 +1298,9 @@ Seven takeaways, one per major idea. Then the quiz (about 15 minutes, answers ex
 <p>Peroni S. (2017) A Simplified Agile Methodology for Ontology Development. LNCS 10161. doi:10.1007/978-3-319-54627-8_5</p>
 <p>Hannou F.-Z. et al. (2023) The ACIMOV Methodology. MK 2023, JOWO, CEUR-WS Vol-3637, paper 25.</p>
 <p>W3C &amp; OGC (2017) Semantic Sensor Network Ontology. w3.org/TR/vocab-ssn/</p>
+
+#### Illustrations
+<p>Drawn for this deck; icons from Phosphor Icons (MIT licence), phosphoricons.com.</p>
 
 </div>
 
