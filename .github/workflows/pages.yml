@@ -1,0 +1,67 @@
+# Builds the site (landing page, rendered reports, notes and hands-on material, Slidev decks)
+# and publishes it on GitHub Pages: https://<owner>.github.io/<repo>/
+# Pull requests build the site without deploying it.
+
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            slides/package-lock.json
+            site/package-lock.json
+
+      - name: Read the Pages base path
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - run: npm ci --prefix slides
+      - run: npm ci --prefix site
+
+      - name: Build the site
+        run: node site/build.mjs
+        env:
+          # e.g. /semantic-kg-heathApp ; empty on pull requests (builds for "/")
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}
+
+      - name: Check the output
+        run: test -f public/index.html && test -f public/slides/index.html
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: public
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

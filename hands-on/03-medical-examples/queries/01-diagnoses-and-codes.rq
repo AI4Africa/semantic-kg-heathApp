@@ -1,0 +1,15 @@
+# Question: which diagnoses are recorded, and with which codes?
+# Files: patient-example.ttl
+PREFIX ex:   <https://example.org/hands-on/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?diagnosis ?text ?code ?notation ?codeLabel
+WHERE {
+  ?diagnosis a ex:Diagnosis ;
+             rdfs:label ?text ;
+             ex:code ?code .
+  OPTIONAL { ?code skos:notation ?notation }
+  OPTIONAL { ?code skos:prefLabel ?codeLabel . FILTER(LANG(?codeLabel) = "en") }
+}
+ORDER BY ?diagnosis

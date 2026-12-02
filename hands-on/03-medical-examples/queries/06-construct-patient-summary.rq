@@ -1,0 +1,18 @@
+# Question: build a small new graph that summarises each patient's lab results.
+# CONSTRUCT returns triples (a graph), not a table. Use it to reshape or export data.
+# Files: patient-example.ttl
+PREFIX ex:      <https://example.org/hands-on/vocab#>
+PREFIX summary: <https://example.org/hands-on/summary#>
+PREFIX loinc:   <https://loinc.org/>
+
+CONSTRUCT {
+  ?patient summary:latestHaemoglobin ?value ;
+           summary:latestHaemoglobinDate ?date .
+}
+WHERE {
+  ?obs ex:subject ?patient ; ex:code loinc:718-7 ; ex:value ?value ; <http://purl.org/dc/terms/date> ?date .
+  FILTER NOT EXISTS {
+    ?other ex:subject ?patient ; ex:code loinc:718-7 ; <http://purl.org/dc/terms/date> ?laterDate .
+    FILTER(?laterDate > ?date)
+  }
+}

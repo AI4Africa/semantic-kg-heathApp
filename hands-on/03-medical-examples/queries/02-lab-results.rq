@@ -1,0 +1,16 @@
+# Question: what lab results exist, in date order, with their units?
+# Files: patient-example.ttl
+PREFIX ex:      <https://example.org/hands-on/vocab#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?date ?test ?value ?unit
+WHERE {
+  ?obs a ex:LabObservation ;
+       ex:code ?code ;
+       ex:value ?value ;
+       ex:unit ?unit ;
+       dcterms:date ?date .
+  ?code skos:prefLabel ?test .
+}
+ORDER BY ?date

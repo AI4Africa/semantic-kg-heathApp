@@ -1,0 +1,267 @@
+// Builds the static site published on GitHub Pages (or GitLab Pages).
+//
+//   public/
+//     index.html                 landing page
+//     slides/                    Slidev deck (SPA, hash routing)
+//     reports/…, research-notes/…, hands-on/…
+//                                Markdown rendered to HTML, plus the raw files
+//
+// Usage: node site/build.mjs            (from the repository root or anywhere)
+// Env:   SITE_BASE    URL path the site is served under, e.g. /semantic-kg-heathApp/.
+//                     On GitHub Actions it comes from actions/configure-pages; on GitLab,
+//                     from $CI_PAGES_URL; otherwise "/".
+//        SITE_OUT     output directory (default: <repo>/public)
+//        SKIP_SLIDES  set to 1 to skip the Slidev build (faster local previews)
+
+import { spawnSync } from 'node:child_process'
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { Marked } from 'marked'
+import { gfmHeadingId, getHeadingList } from 'marked-gfm-heading-id'
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(HERE, '..')
+const OUT = path.resolve(process.env.SITE_OUT || path.join(ROOT, 'public'))
+const BASE = siteBase()
+
+// Folders published as documents, in landing-page order.
+const SECTIONS = [
+  { dir: 'reports', id: 'reports', label: 'Reports' },
+  { dir: 'research_notes', id: 'research-notes', label: 'Research notes' },
+  { dir: 'hands-on', id: 'hands-on', label: 'Hands-on session' },
+]
+const SKIP = new Set(['.DS_Store', 'node_modules', '__pycache__', '.venv', 'venv', '.ipynb_checkpoints'])
+const BOILERPLATE_HEADINGS = new Set(['Takeaway', 'Cited Findings', 'Inferences', 'Gaps'])
+
+function siteBase() {
+  let b = process.env.SITE_BASE
+  if (!b && process.env.CI_PAGES_URL) b = new URL(process.env.CI_PAGES_URL).pathname
+  b = b || '/'
+  if (!b.startsWith('/')) b = `/${b}`
+  if (!b.endsWith('/')) b += '/'
+  return b
+}
+
+// Path segments with spaces or capitals become kebab-case; README.md becomes index.html.
+function slugSegment(seg) {
+  if (/^[a-z0-9._-]+$/.test(seg)) return seg
+  return seg.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9._]+/g, '-').replace(/^-+|-+$/g, '')
+}
+function outPath(srcRel, { asHtml = false } = {}) {
+  const parts = srcRel.split('/').map(slugSegment)
+  if (asHtml) {
+    const last = parts.pop()
+    parts.push(/^readme\.md$/i.test(last) ? 'index.html' : last.replace(/\.md$/i, '.html'))
+  }
+  return parts.join('/')
+}
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const rel = (fromFile, toFile) => {
+  const r = path.posix.relative(path.posix.dirname(fromFile), toFile)
+  return r === '' ? path.posix.basename(toFile) : r
+}
+
+async function walk(dir) {
+  const out = []
+  let entries
+  try { entries = await fs.readdir(path.join(ROOT, dir), { withFileTypes: true }) } catch { return out }
+  for (const e of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+    if (SKIP.has(e.name)) continue
+    const p = `${dir}/${e.name}`
+    if (e.isDirectory()) out.push(...await walk(p))
+    else out.push(p)
+  }
+  return out
+}
+
+async function exists(p) { try { await fs.access(p); return true } catch { return false } }
+
+// Map a relative link found in srcRel to its location in the built site.
+function mapLink(href, srcRel, pageOut, sources) {
+  if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(href)) return href
+  const [target, frag] = href.split('#')
+  if (!target) return href
+  const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(srcRel), decodeURI(target)))
+  const hash = frag ? `#${frag}` : ''
+  if (resolved === 'slides' || resolved.startsWith('slides/')) return rel(pageOut, 'slides/') + '/'
+  if (/\.md$/i.test(resolved) && sources.has(resolved)) return rel(pageOut, outPath(resolved, { asHtml: true })) + hash
+  const asDir = resolved.replace(/\/$/, '')
+  if (sources.has(`${asDir}/README.md`)) return rel(pageOut, outPath(`${asDir}/README.md`, { asHtml: true })) + hash
+  const section = SECTIONS.find(s => asDir === s.dir)
+  if (section) return rel(pageOut, 'index.html') + `#${section.id}`
+  if (sources.has(resolved)) return rel(pageOut, outPath(resolved)) + hash
+  return href
+}
+
+// Evidence-confidence tags become badges, as in the slides.
+function badges(html) {
+  return html
+    .replace(/\[((?:not re-verified|secondary|vendor|unverified|conflict|self-reported)[^\]<\n]{0,80})\]/g,
+      '<span class="ev ev-warn">$1</span>')
+    .replace(/\[((?:Research|Pilot|Production|Draft standard|Prototype|Theoretical|Preliminary)[^\]<\n]{0,40})\]/g,
+      '<span class="ev ev-info">$1</span>')
+}
+
+function firstHeading(md) {
+  const m = md.match(/^#\s+(.+)$/m)
+  return m ? m[1].replace(/[*_`]/g, '').trim() : null
+}
+
+const NAV = (pageOut, hasHandsOn) => {
+  const h = p => rel(pageOut, p)
+  return `<nav class="top"><a class="brand" href="${h('index.html')}">Semantic KGs for Health</a>
+<a href="${h('slides/')}/">Slides</a><a href="${h('index.html')}#reports">Reports</a><a href="${h('index.html')}#research-notes">Notes</a>${hasHandsOn ? `<a href="${h('hands-on/index.html')}">Hands-on</a>` : ''}</nav>`
+}
+
+function page({ title, pageOut, body, toc = '', hasHandsOn, footer = '' }) {
+  const css = rel(pageOut, 'assets/site.css')
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<link rel="stylesheet" href="${css}">
+</head>
+<body>
+<header>${NAV(pageOut, hasHandsOn)}</header>
+<div class="layout${toc ? ' with-toc' : ''}">
+${toc ? `<aside class="toc"><div class="toc-inner"><p class="toc-title">On this page</p>${toc}</div></aside>` : ''}
+<main>${body}</main>
+</div>
+<footer>${footer}</footer>
+</body>
+</html>
+`
+}
+
+function buildToc(headings) {
+  const items = headings
+    .filter((h, i) => h.level <= 3 && !(i === 0 && h.level === 1) && !BOILERPLATE_HEADINGS.has(h.raw.trim()))
+    .map(h => `<li class="l${h.level}"><a href="#${h.id}">${h.text}</a></li>`)
+  return items.length > 2 ? `<ul>${items.join('')}</ul>` : ''
+}
+
+function buildInfo() {
+  const sha = process.env.CI_COMMIT_SHORT_SHA
+  const when = (process.env.CI_COMMIT_TIMESTAMP || new Date().toISOString()).slice(0, 10)
+  return `Built ${when}${sha ? ` from commit <code>${esc(sha)}</code>` : ''}.`
+}
+
+async function main() {
+  await fs.rm(OUT, { recursive: true, force: true })
+  await fs.mkdir(path.join(OUT, 'assets'), { recursive: true })
+  await fs.copyFile(path.join(HERE, 'site.css'), path.join(OUT, 'assets', 'site.css'))
+
+  const files = (await Promise.all(SECTIONS.map(s => walk(s.dir)))).flat()
+  const sources = new Set(files)
+  const hasHandsOn = sources.has('hands-on/README.md')
+  const docs = []
+
+  for (const srcRel of files) {
+    // Raw copy of every file (Markdown sources, Turtle, SPARQL, scripts, CSV snapshots).
+    const raw = path.join(OUT, outPath(srcRel))
+    await fs.mkdir(path.dirname(raw), { recursive: true })
+    await fs.copyFile(path.join(ROOT, srcRel), raw)
+    if (!/\.md$/i.test(srcRel)) continue
+
+    const md = await fs.readFile(path.join(ROOT, srcRel), 'utf8')
+    const pageOut = outPath(srcRel, { asHtml: true })
+    const marked = new Marked({ gfm: true })
+    marked.use(gfmHeadingId(), {
+      walkTokens(tok) {
+        if ((tok.type === 'link' || tok.type === 'image') && tok.href) tok.href = mapLink(tok.href, srcRel, pageOut, sources)
+      },
+    })
+    const html = badges(marked.parse(md))
+      .replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')
+    const heading = firstHeading(md)
+    const name = path.posix.basename(srcRel, '.md')
+    const title = /^readme$/i.test(name) ? (heading || srcRel) : name
+    const toc = buildToc(getHeadingList())
+    const srcLink = rel(pageOut, outPath(srcRel))
+    const footer = `Source: <code>${esc(srcRel)}</code> · <a href="${srcLink}">Markdown</a> · ${buildInfo()}`
+    await fs.writeFile(path.join(OUT, pageOut), page({ title, pageOut, body: `<article class="doc">${html}</article>`, toc, hasHandsOn, footer }))
+    docs.push({ srcRel, pageOut, title, heading, section: srcRel.split('/')[0] })
+  }
+
+  await fs.writeFile(path.join(OUT, 'index.html'), landing(docs, hasHandsOn))
+  await fs.writeFile(path.join(OUT, '404.html'), page({
+    title: 'Page not found', pageOut: '404.html', hasHandsOn, footer: buildInfo(),
+    body: `<article class="doc"><h1>Page not found</h1><p>Go to the <a href="${BASE}">home page</a>.</p></article>`,
+  }))
+
+  if (process.env.SKIP_SLIDES === '1') {
+    console.log('Skipping the Slidev build (SKIP_SLIDES=1).')
+  } else {
+    await buildSlides()
+  }
+  console.log(`Site written to ${OUT} (base ${BASE}); ${docs.length} documents rendered.`)
+}
+
+async function buildSlides() {
+  const slidesDir = path.join(ROOT, 'slides')
+  const bin = path.join(slidesDir, 'node_modules', '.bin', process.platform === 'win32' ? 'slidev.cmd' : 'slidev')
+  if (!await exists(bin)) throw new Error('Slidev is not installed: run `npm ci --prefix slides` first.')
+  const args = ['build', 'slides.md', '--base', `${BASE}slides/`, '--out', path.join(OUT, 'slides')]
+  console.log(`> slidev ${args.join(' ')}`)
+  const r = spawnSync(bin, args, { cwd: slidesDir, stdio: 'inherit' })
+  if (r.status !== 0) throw new Error(`Slidev build failed with exit code ${r.status}`)
+}
+
+function landing(docs, hasHandsOn) {
+  const pageOut = 'index.html'
+  const bySection = s => docs.filter(d => d.section === s)
+  const reports = bySection('reports')
+  const notes = bySection('research_notes')
+  const handsOn = bySection('hands-on')
+  const r1 = reports.find(d => /interoperability and KGs/i.test(d.srcRel))
+  const r2 = reports.find(d => /ARIMA/i.test(d.srcRel))
+
+  const card = (href, kicker, title, text) =>
+    `<a class="card" href="${href}"><span class="kicker">${kicker}</span><span class="card-title">${title}</span><span class="card-text">${text}</span></a>`
+
+  const cards = [
+    card('slides/', '30-minute talk', 'Slides', 'The talk in the browser. Use the arrow keys to move, <kbd>o</kbd> for the overview and <kbd>p</kbd> for presenter mode with speaker notes.'),
+    r1 && card(r1.pageOut, 'Report · October 2026, addendum December 2026', 'Healthcare semantic interoperability and knowledge graphs', 'The global state of the art and the African context: standards, terminologies, biomedical and scholarly KGs, LLMs, policy, and a research agenda for Africa.'),
+    r2 && card(r2.pageOut, 'Extended edition', 'With the ARIMA and Episciences journals', 'The same report plus a full harvest of ARIMA (281 papers) and the Episciences library (8,328 records): where African semantic-health work is, and is not, published.'),
+    hasHandsOn && card('hands-on/index.html', 'Half-day session', 'Hands-on: Linked Data for eHealth', 'A crash course on RDF and SPARQL with medical examples, then practical queries on open SPARQL endpoints such as Wikidata and UniProt.'),
+  ].filter(Boolean).join('\n')
+
+  const groupNotes = () => {
+    const groups = new Map()
+    for (const d of notes) {
+      const g = d.srcRel.split('/')[1]
+      if (!groups.has(g)) groups.set(g, [])
+      groups.get(g).push(d)
+    }
+    return [...groups].map(([g, ds]) => `<h3>${esc(g)}</h3><ul class="doclist">${ds.map(d =>
+      `<li><a href="${d.pageOut}">${esc(d.heading || d.title)}</a> <span class="muted">${esc(path.posix.basename(d.srcRel))}</span></li>`).join('')}</ul>`).join('\n')
+  }
+
+  const handsOnList = handsOn.length
+    ? `<section id="hands-on"><h2>Hands-on session</h2><ul class="doclist">${handsOn.map(d =>
+      `<li><a href="${d.pageOut}">${esc(d.heading || d.title)}</a> <span class="muted">${esc(d.srcRel.replace(/^hands-on\//, ''))}</span></li>`).join('')}</ul></section>`
+    : ''
+
+  const body = `<section class="hero">
+<p class="eyebrow">State of the art · Africa · 2026</p>
+<h1>Semantic Interoperability &amp; Knowledge Graphs for Healthcare</h1>
+<p class="lede">How health data standards, terminologies and knowledge graphs fit together in 2026, what this means for Africa, and how to start working with Linked Data on open medical sources.</p>
+<p class="byline">Ghislain Atemezing</p>
+</section>
+<section class="cards">${cards}</section>
+<section id="reports"><h2>Reports</h2><ul class="doclist">${reports.map(d =>
+    `<li><a href="${d.pageOut}">${esc(d.title)}</a> <span class="muted">${esc(d.heading || '')}</span> · <a class="muted" href="${outPath(d.srcRel)}">Markdown</a></li>`).join('')}</ul></section>
+<section id="research-notes"><h2>Research notes</h2><p>The cited notes behind the reports. Each one separates cited findings, the researchers' inferences and the gaps.</p>${groupNotes()}</section>
+${handsOnList}
+<section id="evidence"><h2>How to read the evidence tags</h2>
+<p>Untagged claims were checked against the cited source on the research date. <span class="ev ev-warn">conflict</span> means the sources disagree and both values are given; <span class="ev ev-warn">secondary</span>, <span class="ev ev-warn">vendor</span> and <span class="ev ev-warn">unverified</span> mark claims that do not come from a primary source; <span class="ev ev-warn">not re-verified</span> marks background figures that were not re-checked. Maturity labels such as <span class="ev ev-info">Pilot</span> or <span class="ev ev-info">Production</span> describe African initiatives.</p></section>`
+
+  return page({ title: 'Semantic Interoperability & Knowledge Graphs for Healthcare', pageOut, body, hasHandsOn, footer: buildInfo() })
+}
+
+main().catch(err => { console.error(err); process.exit(1) })

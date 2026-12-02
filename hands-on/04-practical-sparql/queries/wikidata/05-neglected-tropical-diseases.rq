@@ -1,0 +1,12 @@
+# title: Neglected tropical diseases that have an ICD-11 code
+# endpoint: https://query.wikidata.org/sparql
+# shows: Diseases that are a subclass of "neglected tropical disease" (Q929451), that also have an ICD-11 MMS code (P7329).
+# expected rows: about 18
+# date tested: 2026-12-02
+SELECT ?disease ?diseaseLabel ?icd11mms WHERE {
+  ?disease wdt:P279 wd:Q929451 .            # subclass of: neglected tropical disease
+  ?disease wdt:P7329 ?icd11mms .           # keep only items with an ICD-11 code (drops non-disease items)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+ORDER BY ?diseaseLabel
+LIMIT 200

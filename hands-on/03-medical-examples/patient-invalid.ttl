@@ -1,0 +1,23 @@
+# DELIBERATELY INVALID records, for the SHACL exercise. FICTITIOUS data.
+# Load it together with patient-example.ttl and shapes.ttl and read the validation report.
+
+@prefix ex:      <https://example.org/hands-on/vocab#> .
+@prefix pat:     <https://example.org/hands-on/patient/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+pat:p900 a ex:Patient ;
+    rdfs:label "Patient 900 (fictitious, invalid record)"@en .
+
+# Problems: the code is not a LOINC IRI; the value is text, not a number; there is no unit.
+pat:obs900 a ex:LabObservation ;
+    ex:subject pat:p900 ;
+    ex:code <https://example.org/hands-on/local-dictionary/HB> ;
+    ex:value "low" ;
+    dcterms:date "2026-04-01"^^xsd:date .
+
+# Problem: a diagnosis with no code at all.
+pat:dx900 a ex:Diagnosis ;
+    ex:subject pat:p900 ;
+    rdfs:label "Tuberculosis (no code recorded)"@en .

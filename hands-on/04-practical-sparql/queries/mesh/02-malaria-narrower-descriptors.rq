@@ -1,0 +1,15 @@
+# title: MeSH - descriptors directly narrower than malaria
+# endpoint: https://id.nlm.nih.gov/mesh/sparql
+# shows: meshv:broaderDescriptor gives one step down the hierarchy. Compare with the Wikidata crosswalk
+#        (query wikidata/02): D016778 (falciparum) and D016779 (cerebral malaria) appear here too.
+# expected rows: 4
+# date tested: 2026-12-02
+PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>
+PREFIX mesh:  <http://id.nlm.nih.gov/mesh/>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?descriptor ?label WHERE {
+  ?descriptor meshv:broaderDescriptor mesh:D008288 ;
+              rdfs:label ?label .
+}
+ORDER BY ?label
+LIMIT 50

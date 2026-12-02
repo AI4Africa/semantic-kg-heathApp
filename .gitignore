@@ -1,1 +1,4 @@
 .DS_Store
+node_modules/
+# Built site (output of site/build.mjs)
+/public/

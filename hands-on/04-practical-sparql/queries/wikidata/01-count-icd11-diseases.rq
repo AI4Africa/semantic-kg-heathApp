@@ -1,0 +1,8 @@
+# title: How many items have an ICD-11 (MMS) code?
+# endpoint: https://query.wikidata.org/sparql
+# shows: A simple aggregate with COUNT. No joins, so it is a good first query.
+# expected rows: 1 (one number, tens of thousands)
+# date tested: 2026-12-02
+SELECT (COUNT(?disease) AS ?withIcd11) WHERE {
+  ?disease wdt:P7329 ?icd11mms .   # P7329 = ICD-11 ID (MMS)
+}

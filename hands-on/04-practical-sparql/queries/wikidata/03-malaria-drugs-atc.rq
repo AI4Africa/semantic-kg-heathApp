@@ -1,0 +1,12 @@
+# title: Drugs used to treat malaria, with ATC codes
+# endpoint: https://query.wikidata.org/sparql
+# shows: P2176 (drug or therapy used for treatment) on malaria, plus the ATC code (P267) when present.
+# expected rows: about 20-60
+# date tested: 2026-12-02
+SELECT ?drug ?drugLabel ?atc WHERE {
+  wd:Q12156 wdt:P2176 ?drug .          # malaria -> treated with
+  OPTIONAL { ?drug wdt:P267 ?atc }     # ATC code
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+ORDER BY ?atc ?drugLabel
+LIMIT 100

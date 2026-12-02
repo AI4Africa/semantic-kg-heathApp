@@ -1,0 +1,30 @@
+# curie_map:
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   semapv: https://w3id.org/semapv/vocab/
+#   wikidata: http://www.wikidata.org/entity/
+#   LOCAL: https://example.org/hands-on/local-dictionary/
+#   ICD10: https://icd.who.int/browse10/2019/en#/
+#   ICD11F: http://id.who.int/icd/entity/
+#   MESH: http://id.nlm.nih.gov/mesh/
+#   SNOMEDCT: http://snomed.info/id/
+# mapping_set_id: https://example.org/hands-on/mapping-set/set1
+# mapping_set_title: Hands-on terminology mappings (training material, fictitious local code)
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_date: 2026-12-02
+# comment: Real codes read from Wikidata on 2026-12-02. LOCAL:MAL-F is invented. No CIEL codes (OCL API needs a login).
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_source	object_source	confidence	comment	mapping_provider
+LOCAL:MAL-F	Malaria, falciparum (clinic dictionary)	skos:closeMatch	ICD11F:579583286	Plasmodium falciparum malaria [MMS 1F40]	semapv:ManualMappingCuration	LOCAL	ICD11	0.8	Invented local code. Mapping written by hand for this exercise.	
+ICD11F:579583286	Plasmodium falciparum malaria [MMS 1F40]	skos:exactMatch	MESH:D016778	Malaria, Falciparum	semapv:UnspecifiedMatching	ICD11	MESH	0.9	Both codes are listed on Wikidata item Q18554672; not independently reviewed.	wikidata:Q18554672
+ICD11F:579583286	Plasmodium falciparum malaria [MMS 1F40]	skos:broadMatch	MESH:D008288	Malaria	semapv:UnspecifiedMatching	ICD11	MESH	0.8	Falciparum malaria is narrower than Malaria. MeSH confirms D016778 is directly under D008288.	wikidata:Q18554672
+ICD11F:1439886552	Malaria (ICD-11 Foundation entity)	skos:exactMatch	MESH:D008288	Malaria	semapv:UnspecifiedMatching	ICD11	MESH	0.9	Both codes are listed on Wikidata item Q12156. No ICD-10 or SNOMED CT ID on that item.	wikidata:Q12156
+ICD10:B50.0	Cerebral malaria (ICD-10 code as listed in Wikidata)	skos:closeMatch	ICD11F:1143114898	Cerebral malaria [MMS 1F40.0]	semapv:UnspecifiedMatching	ICD10	ICD11	0.7	ICD-10 and ICD-11 are built differently, so closeMatch not exactMatch. Both on Wikidata item Q2822915.	wikidata:Q2822915
+ICD11F:1143114898	Cerebral malaria [MMS 1F40.0]	skos:exactMatch	MESH:D016779	Malaria, Cerebral	semapv:UnspecifiedMatching	ICD11	MESH	0.9	Both codes are listed on Wikidata item Q2822915.	wikidata:Q2822915
+ICD10:A15-A19	Tuberculosis (ICD-10 block A15-A19)	skos:closeMatch	MESH:D014376	Tuberculosis	semapv:UnspecifiedMatching	ICD10	MESH	0.7	The ICD-10 value is a block of codes, not one code. Wikidata item Q12204.	wikidata:Q12204
+ICD11F:2072728114	Tuberculosis (ICD-11 Foundation entity)	skos:exactMatch	MESH:D014376	Tuberculosis	semapv:UnspecifiedMatching	ICD11	MESH	0.9	Both codes are listed on Wikidata item Q12204.	wikidata:Q12204
+ICD11F:882244568	Pulmonary tuberculosis (as listed in Wikidata) [MMS 1B10]	skos:closeMatch	MESH:D014397	Tuberculosis, Pulmonary	semapv:UnspecifiedMatching	ICD11	MESH	0.6	Wikidata item Q13046587 lists MMS 1B10. Check in the WHO browser whether 1B10 is the whole tuberculosis category or only the lung form before using it as exact.	wikidata:Q13046587
+ICD11F:975559344	Sickle cell disease [MMS 3A51]	skos:exactMatch	MESH:D000755	Anemia, Sickle Cell	semapv:UnspecifiedMatching	ICD11	MESH	0.9	Both codes are listed on Wikidata item Q185034. No ICD-10 or SNOMED CT ID on that item.	wikidata:Q185034
+ICD10:D57.0	Vaso-occlusive crisis (ICD-10 code as listed in Wikidata)	skos:closeMatch	ICD11F:55071409	Vaso-occlusive crisis [MMS 3A51.2]	semapv:UnspecifiedMatching	ICD10	ICD11	0.6	Scope may differ between ICD-10 D57.0 and ICD-11 3A51.2, so closeMatch. Both on Wikidata item Q7916864.	wikidata:Q7916864
+ICD11F:55071409	Vaso-occlusive crisis [MMS 3A51.2]	skos:exactMatch	MESH:D000098644	Vaso-Occlusive Crises	semapv:UnspecifiedMatching	ICD11	MESH	0.9	Both codes are listed on Wikidata item Q7916864.	wikidata:Q7916864
+ICD11F:55071409	Vaso-occlusive crisis [MMS 3A51.2]	skos:broadMatch	ICD11F:975559344	Sickle cell disease [MMS 3A51]	semapv:UnspecifiedMatching	ICD11	ICD11	0.8	3A51.2 is a child code of 3A51 in the MMS code structure.	wikidata:Q7916864
+SNOMEDCT:62479008	HIV/AIDS (SNOMED CT identifier; label from Wikidata)	skos:closeMatch	MESH:D000163	Acquired Immunodeficiency Syndrome	semapv:UnspecifiedMatching	SNOMEDCT	MESH	0.8	Both codes are listed on Wikidata item Q12199. The ICD-11 and ICD-10 values on that item were left out: they looked unreliable.	wikidata:Q12199
+SNOMEDCT:86406008	HIV infection (SNOMED CT identifier; label from Wikidata)	skos:closeMatch	MESH:D015658	HIV Infections	semapv:UnspecifiedMatching	SNOMEDCT	MESH	0.8	Both codes are listed on Wikidata item Q18556697.	wikidata:Q18556697

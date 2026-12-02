@@ -1,0 +1,14 @@
+# title: Cross-references from HBB to OMIM and MIM-linked databases
+# endpoint: https://sparql.uniprot.org/sparql
+# shows: rdfs:seeAlso links from a protein to other databases, with the database name. Filter to OMIM-related ones.
+# expected rows: a few (1-10)
+# date tested: 2026-12-02
+PREFIX up:   <http://purl.uniprot.org/core/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?xref ?database WHERE {
+  <http://purl.uniprot.org/uniprot/P68871> rdfs:seeAlso ?xref .
+  ?xref up:database ?db .
+  BIND(STRAFTER(STR(?db), "http://purl.uniprot.org/database/") AS ?database)
+  FILTER(?database IN ("MIM", "OMIM"))
+}
+LIMIT 20

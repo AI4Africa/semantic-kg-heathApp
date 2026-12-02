@@ -1,0 +1,14 @@
+# title: ORKG - papers about malaria (by title)
+# endpoint: https://orkg.org/triplestore/sparql
+# shows: The Open Research Knowledge Graph stores papers as RDF. A simple title search with CONTAINS.
+#        This is a text match, not a semantic search, so expect some noise.
+# expected rows: 10
+# date tested: 2026-12-02
+PREFIX orkgc: <http://orkg.org/orkg/class/>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?paper ?title WHERE {
+  ?paper a orkgc:Paper ;
+         rdfs:label ?title .
+  FILTER(CONTAINS(LCASE(?title), "malaria"))
+}
+LIMIT 10

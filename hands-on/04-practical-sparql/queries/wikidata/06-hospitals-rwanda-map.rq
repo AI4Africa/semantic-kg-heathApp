@@ -1,0 +1,13 @@
+# title: Hospitals in Rwanda with coordinates (map view)
+# endpoint: https://query.wikidata.org/sparql
+# shows: Hospitals (Q16917 or subclasses) in Rwanda (Q1037) with coordinates. In the Wikidata UI the map view shows them.
+# expected rows: dozens
+# date tested: 2026-12-02
+#defaultView:Map
+SELECT ?hospital ?hospitalLabel ?coord WHERE {
+  ?hospital wdt:P31/wdt:P279* wd:Q16917 ;   # instance of hospital (or a subclass)
+            wdt:P17 wd:Q1037 ;              # country: Rwanda
+            wdt:P625 ?coord .               # coordinates
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,fr". }
+}
+LIMIT 200

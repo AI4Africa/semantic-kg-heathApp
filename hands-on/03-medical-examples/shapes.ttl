@@ -1,0 +1,52 @@
+# SHACL shapes for the teaching vocabulary (ex:).
+#
+# SHACL is for VALIDATION: it checks that data has the shape an application needs.
+# It works on the data you give it ("closed world"): a missing value is a violation.
+# OWL / RDFS say what things MEAN. They do not report missing data as an error.
+# So rules such as "every lab observation has exactly one unit" belong here, not in OWL.
+
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <https://example.org/hands-on/vocab#> .
+@prefix shape: <https://example.org/hands-on/shapes#> .
+
+shape:LabObservationShape a sh:NodeShape ;
+    sh:targetClass ex:LabObservation ;
+    sh:property [
+        sh:path ex:code ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;                         # exactly one code
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://loinc\\.org/" ;    # the code must be a LOINC code
+        sh:message "A lab observation needs exactly one code, and it must be a LOINC IRI (https://loinc.org/...)."
+    ] ;
+    sh:property [
+        sh:path ex:value ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;               # numeric value
+        sh:message "A lab observation needs exactly one numeric (xsd:decimal) value."
+    ] ;
+    sh:property [
+        sh:path ex:unit ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A lab observation needs exactly one unit (a UCUM string such as g/dL)."
+    ] .
+
+shape:DiagnosisShape a sh:NodeShape ;
+    sh:targetClass ex:Diagnosis ;
+    sh:property [
+        sh:path ex:code ;
+        sh:minCount 1 ;                         # at least one code (more than one is allowed)
+        sh:nodeKind sh:IRI ;
+        sh:message "A diagnosis needs at least one code."
+    ] ;
+    sh:property [
+        sh:path ex:subject ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class ex:Patient ;
+        sh:message "A diagnosis needs exactly one subject, and it must be a patient."
+    ] .

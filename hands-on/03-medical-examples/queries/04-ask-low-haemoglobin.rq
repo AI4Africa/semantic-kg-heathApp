@@ -1,0 +1,12 @@
+# Question (yes/no): is there any haemoglobin result below 8 g/dL?
+# ASK returns true or false. The cut-off here is only for the exercise, not clinical guidance.
+# Files: patient-example.ttl
+PREFIX ex:    <https://example.org/hands-on/vocab#>
+PREFIX loinc: <https://loinc.org/>
+
+ASK {
+  ?obs ex:code loinc:718-7 ;
+       ex:value ?v ;
+       ex:unit "g/dL" .
+  FILTER(?v < 8)
+}

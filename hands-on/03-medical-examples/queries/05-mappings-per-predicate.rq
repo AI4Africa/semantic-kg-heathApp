@@ -1,0 +1,12 @@
+# Question: how many mappings of each kind do we have?
+# Shows: GROUP BY with COUNT. A mapping set with few exactMatch and many closeMatch needs caution.
+# Files: terminology-mappings.ttl
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?kind (COUNT(*) AS ?mappings)
+WHERE {
+  ?from ?kind ?to .
+  VALUES ?kind { skos:exactMatch skos:closeMatch skos:broadMatch skos:narrowMatch skos:relatedMatch }
+}
+GROUP BY ?kind
+ORDER BY DESC(?mappings)

@@ -1,0 +1,16 @@
+# title: Human HBB (haemoglobin subunit beta) and its disease annotations
+# endpoint: https://sparql.uniprot.org/sparql
+# shows: Protein P68871, then each disease it is linked to, with the comment text.
+# expected rows: several (5-15)
+# date tested: 2026-12-02
+PREFIX up:   <http://purl.uniprot.org/core/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?disease ?diseaseName ?comment WHERE {
+  <http://purl.uniprot.org/uniprot/P68871> up:annotation ?ann .
+  ?ann a up:Disease_Annotation ;
+       up:disease ?disease .
+  ?disease skos:prefLabel ?diseaseName .
+  OPTIONAL { ?ann rdfs:comment ?comment }
+}
+LIMIT 20

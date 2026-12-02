@@ -1,0 +1,20 @@
+# title: Human reviewed proteins whose disease annotation mentions sickle cell
+# endpoint: https://sparql.uniprot.org/sparql
+# shows: How to filter by organism (taxon 9606), reviewed status, and a text match on the disease name.
+# expected rows: 1-5
+# date tested: 2026-12-02
+PREFIX up:   <http://purl.uniprot.org/core/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX taxon: <http://purl.uniprot.org/taxonomy/>
+SELECT ?protein ?mnemonic ?diseaseName WHERE {
+  ?protein a up:Protein ;
+           up:reviewed true ;
+           up:organism taxon:9606 ;
+           up:mnemonic ?mnemonic ;
+           up:annotation ?ann .
+  ?ann a up:Disease_Annotation ;
+       up:disease ?disease .
+  ?disease skos:prefLabel ?diseaseName .
+  FILTER(CONTAINS(LCASE(?diseaseName), "sickle"))
+}
+LIMIT 20

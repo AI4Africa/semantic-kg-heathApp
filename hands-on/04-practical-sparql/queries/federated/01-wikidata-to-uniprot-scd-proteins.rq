@@ -1,0 +1,19 @@
+# title: Federated query - sickle cell disease genes in Wikidata, protein names in UniProt
+# endpoint: https://query.wikidata.org/sparql
+# shows: SERVICE federation. Wikidata finds the genes linked to sickle cell disease and the UniProt ID
+#        of the protein each gene encodes. Then SERVICE calls the UniProt endpoint for the recommended name
+#        and the number of disease annotations. Wikidata only allows SERVICE calls to a whitelist of endpoints;
+#        UniProt is on it.
+# expected rows: 1-3
+# date tested: 2026-12-02
+PREFIX up: <http://purl.uniprot.org/core/>
+SELECT ?geneLabel ?uniprotId ?fullName WHERE {
+  wd:Q185034 wdt:P2293 ?gene .                 # sickle cell disease -> genetic association
+  ?gene wdt:P688 ?protein .                    # gene encodes protein
+  ?protein wdt:P352 ?uniprotId .               # UniProt protein ID
+  BIND(IRI(CONCAT("http://purl.uniprot.org/uniprot/", ?uniprotId)) AS ?uniprotIri)
+  SERVICE <https://sparql.uniprot.org/sparql> {
+    ?uniprotIri up:recommendedName/up:fullName ?fullName .
+  }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}

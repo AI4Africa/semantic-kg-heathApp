@@ -1,0 +1,101 @@
+# Simplified, illustrative clinical record. ALL DATA IS FICTITIOUS.
+# It uses a small teaching vocabulary (ex:), NOT FHIR RDF, to keep the triples easy to read.
+# Codes: ICD-11 and LOINC and ATC codes are real; the local malaria code is invented (see README).
+
+@prefix ex:      <https://example.org/hands-on/vocab#> .
+@prefix pat:     <https://example.org/hands-on/patient/> .
+@prefix loc:     <https://example.org/hands-on/local-dictionary/> .
+@prefix icd11:   <http://id.who.int/icd/entity/> .
+@prefix loinc:   <https://loinc.org/> .
+@prefix atc:     <https://atcddd.fhi.no/atc_ddd_index/?code=> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# ---------- Teaching vocabulary (a few lines of RDFS) ----------
+ex:Patient         a rdfs:Class ; rdfs:label "Patient"@en .
+ex:Encounter       a rdfs:Class ; rdfs:label "Encounter"@en .
+ex:Diagnosis       a rdfs:Class ; rdfs:label "Diagnosis"@en .
+ex:LabObservation  a rdfs:Class ; rdfs:label "Lab observation"@en .
+ex:MedicationRequest a rdfs:Class ; rdfs:label "Medication request"@en .
+ex:code     a rdf:Property ; rdfs:label "code"@en ; rdfs:comment "Points to a SKOS concept from a code system."@en .
+
+# ---------- The people and places (fictitious) ----------
+pat:clinicA a prov:Organization ;
+    rdfs:label "Fictitious Community Health Centre A"@en .
+
+pat:p001 a ex:Patient ;
+    rdfs:label "Patient 001 (fictitious)"@en ;
+    ex:birthYear 2019 ;
+    ex:sex "female" .
+
+pat:enc001 a ex:Encounter ;
+    ex:subject pat:p001 ;
+    ex:facility pat:clinicA ;
+    dcterms:date "2026-03-14"^^xsd:date .
+
+# ---------- Diagnoses ----------
+# dx001 uses only the clinic's LOCAL code. A mapping (terminology-mappings.ttl) links it to ICD-11.
+pat:dx001 a ex:Diagnosis ;
+    ex:subject pat:p001 ;
+    ex:encounter pat:enc001 ;
+    ex:code loc:MAL-F ;
+    rdfs:label "Falciparum malaria"@en ;
+    prov:wasAttributedTo pat:clinicA ;
+    prov:generatedAtTime "2026-03-14T09:30:00Z"^^xsd:dateTime .
+
+# dx002 is coded directly with ICD-11 (Foundation entity 975559344 = sickle-cell disease, MMS 3A51).
+pat:dx002 a ex:Diagnosis ;
+    ex:subject pat:p001 ;
+    ex:encounter pat:enc001 ;
+    ex:code icd11:975559344 ;
+    rdfs:label "Sickle cell disease"@en ;
+    prov:wasAttributedTo pat:clinicA ;
+    prov:generatedAtTime "2026-03-14T09:40:00Z"^^xsd:dateTime .
+
+# ---------- Lab observations: LOINC 718-7 = Hemoglobin [Mass/volume] in Blood ----------
+pat:obs001 a ex:LabObservation ;
+    ex:subject pat:p001 ;
+    ex:encounter pat:enc001 ;
+    ex:code loinc:718-7 ;
+    ex:value 7.2 ;                       # xsd:decimal
+    ex:unit "g/dL" ;                     # UCUM unit code
+    dcterms:date "2026-03-14"^^xsd:date .
+
+pat:obs002 a ex:LabObservation ;
+    ex:subject pat:p001 ;
+    ex:code loinc:718-7 ;
+    ex:value 10.8 ;
+    ex:unit "g/dL" ;
+    dcterms:date "2026-03-28"^^xsd:date .
+
+# ---------- Medication: ATC P01BF01 = artemether and lumefantrine ----------
+pat:med001 a ex:MedicationRequest ;
+    ex:subject pat:p001 ;
+    ex:medication atc:P01BF01 ;
+    ex:reason pat:dx001 ;
+    dcterms:date "2026-03-14"^^xsd:date ;
+    rdfs:comment "Dose and schedule left out on purpose. This is not clinical guidance."@en .
+
+# ---------- Concepts used above (so the file is self-describing) ----------
+loc:MAL-F a skos:Concept ;
+    skos:notation "MAL-F" ;
+    skos:prefLabel "Malaria, falciparum (clinic dictionary)"@en ;
+    skos:prefLabel "Paludisme à P. falciparum (dictionnaire du centre)"@fr ;
+    skos:note "Invented local code for teaching. Not a CIEL or any real dictionary ID."@en .
+
+icd11:975559344 a skos:Concept ;
+    skos:notation "3A51" ;
+    skos:prefLabel "Sickle cell disease"@en ;
+    rdfs:comment "ICD-11 MMS code 3A51; Foundation ID 975559344."@en .
+
+loinc:718-7 a skos:Concept ;
+    skos:notation "718-7" ;
+    skos:prefLabel "Hemoglobin [Mass/volume] in Blood"@en .
+
+atc:P01BF01 a skos:Concept ;
+    skos:notation "P01BF01" ;
+    skos:prefLabel "artemether and lumefantrine"@en .

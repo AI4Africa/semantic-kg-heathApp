@@ -1,0 +1,13 @@
+{
+  "name": "semantic-kg-health-site",
+  "private": true,
+  "type": "module",
+  "description": "Builds the static site (landing page, rendered reports and notes, Slidev deck) published on GitHub Pages.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "marked": "18.4.0",
+    "marked-gfm-heading-id": "4.1.4"
+  }
+}

@@ -1,0 +1,19 @@
+# Question: for each diagnosis code, which MeSH descriptors does it reach through the mappings?
+# Shows: a property path with + (one or more steps) that follows exactMatch and closeMatch in both
+# directions, and a FILTER on the IRI of the target code system.
+# Files: patient-example.ttl + terminology-mappings.ttl
+PREFIX ex:   <https://example.org/hands-on/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?diagnosisText ?recordedCode ?meshId ?meshLabel
+WHERE {
+  ?diagnosis a ex:Diagnosis ;
+             rdfs:label ?diagnosisText ;
+             ex:code ?recordedCode .
+  ?recordedCode (skos:exactMatch|skos:closeMatch|^skos:exactMatch|^skos:closeMatch)+ ?target .
+  FILTER(STRSTARTS(STR(?target), "http://id.nlm.nih.gov/mesh/"))
+  ?target skos:notation ?meshId ;
+          skos:prefLabel ?meshLabel .
+}
+ORDER BY ?diagnosisText ?meshId

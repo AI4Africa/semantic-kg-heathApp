@@ -1,0 +1,119 @@
+# Mappings between concepts in different code systems, as SKOS mapping properties.
+# Every real code below was read from Wikidata on 2026-12-02 (see README for properties and items),
+# and every MeSH ID and label was checked in the NLM MeSH SPARQL endpoint the same day.
+# The local clinic code (loc:MAL-F) is INVENTED. No CIEL code is included: the OCL API
+# refused anonymous access, so CIEL codes could not be verified.
+#
+# Reminder:
+#   skos:exactMatch  - same meaning, safe to use interchangeably in most queries
+#   skos:closeMatch  - nearly the same, check before you use them interchangeably
+#   skos:broadMatch  - the object is a wider concept than the subject
+# The same facts are listed in SSSOM form in terminology-mappings.sssom.tsv.
+
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix loc:   <https://example.org/hands-on/local-dictionary/> .
+@prefix icd10: <https://icd.who.int/browse10/2019/en#/> .
+@prefix icd11: <http://id.who.int/icd/entity/> .
+@prefix mesh:  <http://id.nlm.nih.gov/mesh/> .
+@prefix sct:   <http://snomed.info/id/> .
+@prefix wd:    <http://www.wikidata.org/entity/> .
+@prefix map:   <https://example.org/hands-on/mapping-set/> .
+
+map:set1 a skos:Collection ;                      # a plain label for the set of mappings
+    dcterms:title "Hands-on terminology mappings (malaria, sickle cell disease, tuberculosis, HIV)"@en ;
+    dcterms:created "2026-12-02"^^xsd:date ;
+    dcterms:source wd:Q2822915, wd:Q18554672, wd:Q12156, wd:Q12204, wd:Q13046587, wd:Q185034, wd:Q7916864, wd:Q12199, wd:Q18556697 ;
+    prov:wasDerivedFrom <https://www.wikidata.org/> ;
+    skos:member loc:MAL-F, icd10:B50.0, icd11:1143114898, mesh:D016779, icd11:579583286, mesh:D016778,
+                mesh:D008288, icd11:1439886552, icd10:A15-A19, mesh:D014376, icd11:2072728114,
+                icd11:882244568, mesh:D014397, icd11:975559344, mesh:D000755, icd10:D57.0,
+                icd11:55071409, mesh:D000098644, sct:62479008, mesh:D000163, sct:86406008, mesh:D015658 .
+
+# ---------- Malaria ----------
+loc:MAL-F a skos:Concept ;
+    skos:prefLabel "Malaria, falciparum (clinic dictionary)"@en ;
+    skos:closeMatch icd11:579583286 .             # curated by hand for this exercise
+
+icd11:579583286 a skos:Concept ;
+    skos:notation "1F40" ;                        # ICD-11 MMS code
+    skos:prefLabel "Plasmodium falciparum malaria"@en ;
+    skos:broadMatch mesh:D008288 ;                # falciparum malaria is narrower than "Malaria" in MeSH
+    skos:exactMatch mesh:D016778 .
+
+mesh:D016778 a skos:Concept ; skos:notation "D016778" ; skos:prefLabel "Malaria, Falciparum"@en .
+mesh:D008288 a skos:Concept ; skos:notation "D008288" ; skos:prefLabel "Malaria"@en .
+
+icd11:1439886552 a skos:Concept ;
+    skos:prefLabel "Malaria (ICD-11 Foundation entity)"@en ;
+    skos:exactMatch mesh:D008288 .
+
+icd10:B50.0 a skos:Concept ;
+    skos:notation "B50.0" ;
+    skos:prefLabel "Cerebral malaria (ICD-10 code as listed in Wikidata)"@en ;
+    skos:closeMatch icd11:1143114898 .            # ICD-10 and ICD-11 differ in structure, so closeMatch
+
+icd11:1143114898 a skos:Concept ;
+    skos:notation "1F40.0" ;
+    skos:prefLabel "Cerebral malaria"@en ;
+    skos:exactMatch mesh:D016779 .
+
+mesh:D016779 a skos:Concept ; skos:notation "D016779" ; skos:prefLabel "Malaria, Cerebral"@en .
+
+# ---------- Tuberculosis ----------
+icd10:A15-A19 a skos:Concept ;
+    skos:notation "A15-A19" ;                     # a BLOCK of codes, not a single code
+    skos:prefLabel "Tuberculosis (ICD-10 block A15-A19)"@en ;
+    skos:closeMatch mesh:D014376 .
+
+icd11:2072728114 a skos:Concept ;
+    skos:prefLabel "Tuberculosis (ICD-11 Foundation entity)"@en ;
+    skos:exactMatch mesh:D014376 .
+
+mesh:D014376 a skos:Concept ; skos:notation "D014376" ; skos:prefLabel "Tuberculosis"@en .
+
+icd11:882244568 a skos:Concept ;
+    skos:notation "1B10" ;
+    skos:prefLabel "Pulmonary tuberculosis (as listed in Wikidata)"@en ;
+    skos:closeMatch mesh:D014397 .                # flagged for review: see README
+
+mesh:D014397 a skos:Concept ; skos:notation "D014397" ; skos:prefLabel "Tuberculosis, Pulmonary"@en .
+
+# ---------- Sickle cell disease ----------
+icd11:975559344 a skos:Concept ;
+    skos:notation "3A51" ;
+    skos:prefLabel "Sickle cell disease"@en ;
+    skos:exactMatch mesh:D000755 .
+
+mesh:D000755 a skos:Concept ; skos:notation "D000755" ; skos:prefLabel "Anemia, Sickle Cell"@en .
+
+icd10:D57.0 a skos:Concept ;
+    skos:notation "D57.0" ;
+    skos:prefLabel "Vaso-occlusive crisis (ICD-10 code as listed in Wikidata)"@en ;
+    skos:closeMatch icd11:55071409 .
+
+icd11:55071409 a skos:Concept ;
+    skos:notation "3A51.2" ;
+    skos:prefLabel "Vaso-occlusive crisis"@en ;
+    skos:exactMatch mesh:D000098644 ;
+    skos:broadMatch icd11:975559344 .             # a crisis is a kind of sickle cell disease event
+
+mesh:D000098644 a skos:Concept ; skos:notation "D000098644" ; skos:prefLabel "Vaso-Occlusive Crises"@en .
+
+# ---------- HIV ----------
+sct:62479008 a skos:Concept ;
+    skos:notation "62479008" ;
+    skos:prefLabel "HIV/AIDS (SNOMED CT identifier; label from Wikidata, not from SNOMED)"@en ;
+    skos:closeMatch mesh:D000163 .
+
+mesh:D000163 a skos:Concept ; skos:notation "D000163" ; skos:prefLabel "Acquired Immunodeficiency Syndrome"@en .
+
+sct:86406008 a skos:Concept ;
+    skos:notation "86406008" ;
+    skos:prefLabel "HIV infection (SNOMED CT identifier; label from Wikidata, not from SNOMED)"@en ;
+    skos:closeMatch mesh:D015658 .
+
+mesh:D015658 a skos:Concept ; skos:notation "D015658" ; skos:prefLabel "HIV Infections"@en .

@@ -7,11 +7,14 @@ info: |
 
   Ghislain Atemezing, 2026.
   Content sources: "Healthcare semantic interoperability and KGs" research report (October 2026);
-  ARIMA and Episciences journal harvest (research notes, 28 October 2026).
+  ARIMA and Episciences journal harvest (research notes, 28 October 2026);
+  ORKG and UniProt addendum (2 December 2026).
 author: Ghislain Atemezing
 keywords: semantic interoperability, knowledge graphs, FHIR, SNOMED CT, Africa, digital health
 transition: slide-left
 mdc: true
+# Hash URLs (/#/5) so deep links work on static hosting such as GitHub Pages.
+routerMode: hash
 colorSchema: light
 highlighter: shiki
 lineNumbers: false
@@ -32,7 +35,7 @@ Ghislain Atemezing<br/>
 <!--
 [0:30 | running 0:30 — Intro budget 3 min]
 Welcome. 30 minutes: global state of the art, then Africa, then a research and action agenda.
-All facts come from an October 2026 research report, plus a harvest of the ARIMA and Episciences journals for the African-venues slides. When a figure is contested or comes from a secondary or vendor source, the slide says so (yellow badge).
+All facts come from an October 2026 research report, plus a harvest of the ARIMA and Episciences journals for the African-venues slides and a December 2026 addendum on ORKG and UniProt. When a figure is contested or comes from a secondary or vendor source, the slide says so (yellow badge).
 -->
 
 ---
@@ -75,6 +78,7 @@ Five ideas frame the talk.
 - Semantic Web in production
 - Policy (EHDS, TEFCA)
 - Biomedical KGs
+- Scholarly & protein KGs
 - LLM + KG
 
 </div>
@@ -214,8 +218,8 @@ Validation split: HL7 uses ShEx; EU metadata profiles (DCAT-AP, HealthDCAT-AP) u
 
 - **SNOMED CT**: stated logic as OWL 2 EL axioms †; ECL for queries
 - **Global Patient Set** (CC-BY 4.0): IDs + terms, **no IS-A or attribute relationships**, so no subsumption for non-members
-- **LOINC Ontology** (SNOMED × Regenstrief): v1.0 Mar 2025 (35k+ concepts), v2.0 Sep 2025, **royalty-free**
-- **ICD-11** in force since 2022 <span class="warn">⚠ figures vary</span>: 132 states "at various stages" · 72 started + 60 piloting · ≈14 in active use (May 2024)
+- **LOINC Ontology** (SNOMED × Regenstrief): v1.0 Mar 2025 (35k+ concepts), v2.0 Sep 2025, further release Mar 2026; **royalty-free**
+- **ICD-11** in force since 2022 <span class="warn">⚠ figures vary</span>: 132 states "at various stages" (Jul 2025) · 72 started + 60 piloting · ≈14 in active use (May 2024)
 - Free scientific backbone: OBO, MONDO (SSSOM mappings), HPO / Phenopackets †
 
 <div class="cite">SNOMED GPS docs; BfArM affiliate licence; SNOMED/Regenstrief 2025; loinc.org; WHO ICD-11 deck (UZIS 2025); Wikipedia ICD-11 (secondary); OBO Foundry †.</div>
@@ -236,7 +240,7 @@ SNOMED membership in 2026: South Africa (May), Latvia, Costa Rica.
 <div class="grid grid-cols-2 gap-8">
 <div>
 
-### Marfoglia et al. 2026 (JBI, in press)
+### Marfoglia et al. 2026 (JBI, in press) <span class="warn">secondary</span>
 - 99 studies, 2021–2024
 - **OMOP 57% · FHIR 39% · openEHR 8%**
 - 87% in research settings
@@ -286,7 +290,7 @@ Runtime terminology work goes through **FHIR terminology servers, not SPARQL**. 
 <div class="cite">build.fhir.org/rdf.html; Matentzoglu et al. 2022 (SSSOM); HL7 terminology service †; Amar, April &amp; Abran, JMIR 2024.</div>
 
 <!--
-[0:45 | running 8:00]
+[0:30 | running 7:45]
 The reference stack below is the researchers' synthesis, not a published blueprint: FHIR resources to FHIR RDF, validated with ShEx or SHACL; SNOMED OWL loaded and classified; cross-system mappings as SSSOM with PROV-O provenance; dataset metadata in DCAT-AP.
 Amar et al. reviewed 68 FHIR studies and found many semantic-interoperability solutions to be ontology- or RDF-based.
 -->
@@ -323,7 +327,7 @@ Amar et al. reviewed 68 FHIR studies and found many semantic-interoperability so
 <div class="cite">European Commission; EP OEIL; Frontiers 2025; EC @ IHE EU 2026; Becker's 2026; RCE/Sequoia; international-patient-summary.net; HL7 IPS IG.</div>
 
 <!--
-[0:45 | running 8:45]
+[0:45 | running 8:30]
 EHDS: one law-firm note says 25 March. Official sources say 26 March, which I use.
 TEFCA: 8 designated QHINs according to secondary sources.
 IPS 2.0 adds "Patient Story" and "Alerts" to the existing 14 sections. HL7 says ISO 27269 2.0 was "not finalized" when IG 2.0 was released and calls its ISO mappings "preliminary". So IPS 2.0 status depends on whether you mean HL7 or ISO.
@@ -355,7 +359,7 @@ IPS is the natural target for any demonstrator, including an African one; I come
 <div class="cite">eLife 2017; Sci Data 2023; Bioinformatics 2023; Nat Biotechnol 2022; BMC Bioinf 2022; Every Cure; arXiv 2509.18050; Nat Mach Intell 2025; NAR 2024; NLM; Zenodo.</div>
 
 <!--
-[1:00 | running 9:45]
+[0:45 | running 9:15]
 Main point: always cite the version and build. Node counts for the same KG vary several-fold between sources.
 Not shown: DRKG (97,238 entities, 5.87M triples †) and Bio2RDF R2 (≈11B triples, 2013 †).
 Licence inheritance (UMLS, DrugBank, OMIM) is why the redistributable "open" builds are smaller than the research builds.
@@ -389,7 +393,7 @@ Licence inheritance (UMLS, DrugBank, OMIM) is why the redistributable "open" bui
 <div class="cite">Biolink Model (arXiv 2203.13906); KG-Hub; Every Cure docs; FHIR-Ontop-OMOP (PMC9561043); Chytas et al., MIE 2024; ARCH (PubMed 39863245).</div>
 
 <!--
-[0:45 | running 10:30]
+[0:30 | running 9:45]
 Translator's infores identifiers and edge-level knowledge_source attributes do the job PROV-O and nanopublications do on the Semantic Web side.
 FHIR-Ontop-OMOP: over 100 mappings, and SPARQL counts match SQL counts on MIMIC. This is an important pattern for sovereignty later: a virtual graph, so the data does not move.
 Chytas et al. (MIE 2024): no actively maintained full OMOP-to-RDF mapping existed.
@@ -424,7 +428,7 @@ ARCH: 60,000+ concepts, AUC 0.81–0.93 against curated concept pairs.
 <div class="cite">TxGNN, Nat Med 2024 †; Translator, Clin Transl Sci 2025; Shang et al., JMIR 2024; PrimeKG-CL 2026; CEUR Text2KG.</div>
 
 <!--
-[0:45 | running 11:15]
+[0:45 | running 10:30]
 Deliberately not on the slide: TxGNN's +49.2% / +35.1% figures come from a secondary review that was not checked against the primary paper. About one-third of iKraph's early COVID predictions were later supported, but that claim is also secondary.
 Translator: 4 of 6 suggested drugs affected a CAMSAP1 model-organism phenotype.
 Clinical examples: ARCH Alzheimer's subgroups; Montefiore PALM (2018) predicting prolonged ventilation.
@@ -434,11 +438,50 @@ OWL reasoning tends to happen upstream, in terminology closure, not inside multi
 
 ---
 
+# Scholarly and protein KGs: ORKG and UniProt
+
+<div class="grid grid-cols-2 gap-8 text-sm">
+<div>
+
+### ORKG (TIB): papers as data
+- **70,395 papers · 4,325 comparisons** (API, 2 Dec 2026)
+- REST API, Python client, SPARQL endpoint, RDF dump
+- **ORKG Ask** (LLM search, ≈80M OA papers <span class="warn">secondary</span>); SciQA
+- Health: TIB's COVID-19 observatory is a *demo* (31 papers)
+- **Health Information Engineering**, Univ. Yaoundé I: **802 papers, 122 comparisons**
+- No PICO or risk-of-bias fields; no SNOMED/MONDO links found
+
+</div>
+<div>
+
+### UniProt: the protein hub
+- Release 2026_04: **154.2M entries, 576K reviewed** (Swiss-Prot)
+- TrEMBL now limited to reference proteomes: **always cite the release**
+- SPARQL on QLever: **265.9B triples**, CC BY 4.0 <span class="warn">⚠ 190B on an undated page</span>
+- **85,164 curated human variants**, 33,390 (likely) pathogenic
+- SIB text-to-SPARQL: retrieval + VoID validation, F1 0.91 on 13 questions <span class="tag">Preliminary</span>
+
+</div>
+</div>
+
+<div class="cite">orkg.org/api, retrieved 2 Dec 2026; Oelen, Jaradeh &amp; Auer, arXiv 2512.16425; Auer et al., Sci Rep 2023 (SciQA); UniProt release notes &amp; humsavar 2026_04; sparql.uniprot.org VoID; UniProt Consortium, NAR 2025; Emonet et al., arXiv 2410.06062; Smeros et al., arXiv 2512.14277.</div>
+
+<!--
+[1:00 | running 11:30]
+Added in December 2026, after the rest of the talk was researched; every figure on this slide was checked on 2 December 2026.
+ORKG describes what papers contribute, not just that they exist. Its recent work is LLM-centred: ORKG Ask (a neuro-symbolic search system; the 80M corpus figure comes from the Ask about page and a 2024 announcement), SciQA (about 2,565 question-SPARQL pairs) and "reborn" machine-readable articles.
+Health use is thin. TIB's own COVID-19 observatory is labelled a demonstration. The interesting finding is African: the Health Information Engineering observatory is registered to the Department of Computer Science at Yaoundé I, with 802 papers. I did not check who curates it or how its comparisons are built. The University of Uyo co-runs a Semantic Web observatory too.
+UniProt: the entry count fell by about 50M between releases 2026_01 and 2026_04, which matches the announced plan to cut TrEMBL back to reference proteomes (the release notes do not state the cause). A UniProt size without a release number is therefore meaningless. The endpoint's own VoID page names QLever and gives 265.9B triples in 21 graphs, 219B of them UniParc. Cross-references from UniProt's disease vocabulary to OMIM or MONDO were not confirmed.
+SIB's assistant is the "propose, constrain, check" pattern we will see again on the coding slide. SPARQL-LLM, its follow-up, reports up to 59% higher F1 than the runner-up at under $0.01 per question.
+-->
+
+---
+
 # LLM + KG: grounding helps, especially weaker models
 
 - **MedRAG / MIRAGE** (7,663 Qs): up to +18% over CoT; GPT-4 73.4% → 80.0% <span class="warn">range 1–18%</span>
 - **KG-RAG over SPOKE**: Llama-2-13b +71% on MCQ, over 50% fewer tokens, provenance attached
-- **KGARevion** (ICLR 2025): LLM proposes triples, KG reviews; +5.2% over 15 models; tested on AfriMed-QA
+- **KGARevion** (ICLR 2025): LLM proposes triples, KG reviews; >5.2% over 15 models; tested on AfriMed-QA
 - MedGraphRAG (ACL 2025): links answers to controlled vocabularies
 - ⚠ **Gains shrink with frontier models**: the value shifts to *provenance and auditability*
 - ⚠ Hallucination reduction is mostly **claimed, not measured**
@@ -446,7 +489,7 @@ OWL reasoning tends to happen upstream, in terminology closure, not inside multi
 <div class="cite">MedRAG, arXiv 2402.13178; Soman et al., Bioinformatics 2024; KGARevion, arXiv 2410.04660; MedGraphRAG, ACL 2025; GraphRAG, arXiv 2404.16130 †.</div>
 
 <!--
-[1:00 | running 12:15]
+[1:00 | running 12:30]
 MedRAG: six LLMs improved by up to 18%. One summary gives the range as 1–18%.
 KGARevion: +10.4% on new datasets. It was tested zero-shot on AfriMed-QA, which links to Part II.
 MedGraphRAG claims state-of-the-art results across 9 QA benchmarks; the per-benchmark figures were not retrieved.
@@ -493,7 +536,7 @@ flowchart LR
 <div class="cite">Soroush et al., NEJM AI 2024; Kwan, arXiv 2407.12849; JAMIA Open 2025; arXiv 2508.08500; FHIR Workbench, JMIR 2025; EHRSQL 2024.</div>
 
 <!--
-[1:15 | running 13:30]
+[1:15 | running 13:45]
 This is the most practical lesson in Part I.
 Soroush: 45.9% on ICD-9-CM and 49.8% on CPT; GPT-4 frequently invented codes that do not exist.
 Kwan's rebuttal used tool-based retrieve-and-rank: 100% versus 6%, but on 100 single-term conditions, not real clinical notes.
@@ -531,7 +574,7 @@ EHRSQL 2024 made abstention a first-class metric, hence the "abstain" branch in 
 <div class="cite">arXiv 2509.03828; arXiv 2506.13800; arXiv 2608.00150; SPIRES (PMC10924283); DRAGON-AI, JBMS 2024; MedTech Dive; Orrick 2025; Xu et al., KDD 2025.</div>
 
 <!--
-[0:45 | running 14:15]
+[0:30 | running 14:15]
 MedAgentBench: a FHIR virtual EHR with about 300 tasks; the best model reached roughly 70% †.
 DRAGON-AI: relationship precision slightly below logic-based reasoning, definitions below human ones. A 2025 review warns of "spurious relations without ontology constraints".
 On the AI Act omnibus, I give the date as reported by secondary sources; the regulation number was not verified against the Official Journal.
@@ -604,7 +647,7 @@ layout: section
 
 ### Still draft
 - **AU HIE Policy & Standards**: no dated adoption decision found
-- **Continental Health Data Governance Framework**: validation Sep 2026, adoption targeted at the **2027 AU Summit**
+- **Continental Health Data Governance Framework**: validation slated Sep 2026 (outcome not confirmed), adoption targeted at the **2027 AU Summit**
 - ⇒ **No AU-mandated terminology or FHIR profile set yet**
 
 </div>
@@ -716,7 +759,7 @@ If asked: Burkina's One Health platform covers 60+ diseases; Senegal's DPI is in
 SMART Guidelines are the main route by which computable clinical semantics reach African programmes.
 EmCare was also piloted in Iraq.
 Gap: other African SMART pilots (immunization or HIV DAKs, ANC in Malawi or Kenya) were not verified, so I don't claim them.
-The DAK data dictionaries could serve as a shared vocabulary, which is item 4 of the agenda.
+The DAK data dictionaries could serve as a shared vocabulary, which is item 3 of the agenda.
 -->
 
 ---
@@ -763,7 +806,7 @@ The missing LOINC evidence is notable, because the LOINC Ontology is now free.
 ### What survived
 - National **DHIS2 instances stayed online** with local staff
 - Partner-hosted systems went dark; PEPFAR DATIM "turned off overnight"
-- **Kenya** lost its national EMR and registries (Mar 2025); repatriated data from Jun 2025
+- **Kenya** lost its national EMR and registries (Mar 2025); began repatriating data (Jun 2025)
 
 </div>
 <div>
@@ -854,7 +897,7 @@ IDOSCHISTO is an IDO-Core extension for schistosomiasis from the Senegalese infe
 <div>
 
 ### Language
-- **UlizaLlama** (Jacaranda PROMPTS, Kenya): ≈30% self-estimated error, humans take over when needed
+- **UlizaLlama** (Jacaranda PROMPTS, Kenya): ≈30% self-estimated error, humans take over when needed <span class="tag">LLM component early</span>
 - isiZulu part-whole relations challenge transitivity, so **naive label translation can break ontology semantics**
 - Amharic/Tigrinya MT errors cluster on medical terms
 - **No SNOMED/UMLS linking study found** for African-language clinical text
@@ -897,7 +940,7 @@ Not covered: post-2022 activity of AfriGen-D, and whether H3Africa metadata are 
 | 2012 | Survey of RDF storage approaches | UGB · Paris-Est |
 | 2016 | Ontology-guided frequent-pattern mining (UniProt) | Burkina · UGB |
 | 2022 | Semantic measure for **KG outlier detection** (DBpedia) | UGB · Tours |
-| 2022 | Ontology + multi-agent adaptive e-learning (OWL API) | Nouakchott · Paris 8 |
+| 2022/23 | Ontology + multi-agent adaptive e-learning (OWL API) | Nouakchott · Paris 8 |
 | 2025 | **Mediev'Enl** heritage ontology (OWL-DL, SWRL, SPARQL) | Bamako · Bourgogne |
 
 </div>
@@ -918,7 +961,7 @@ Not covered: post-2022 activity of AfriGen-D, and whether H3Africa metadata are 
 Where does African research on these topics get published? I looked at ARIMA, the African journal of computer science and applied mathematics, now diamond open access on Episciences. I screened all 281 records by title and abstract and read five full texts.
 ARIMA is mainly an applied-mathematics venue. Health is well represented, but as mathematical epidemiology: malaria, HIV, HBV, bilharzia, arboviruses.
 EPICAM: Univ. Yaoundé I and Univ. Alioune Diop de Bambey, with the NTCP, Centre Pasteur du Cameroun and MEDES. Built on the Imogene MDA platform (Eclipse EMF/Ecore). Its Ecore metamodel is an obvious candidate for an Ecore-to-OWL/SHACL transformation; that is my inference, not something the paper does. Current deployment scale was not verified.
-UGB Saint-Louis is the most persistent contributor on semantics, 2006 to 2025. Almost every semantic paper has a French co-author.
+UGB Saint-Louis is the most persistent contributor on semantics, 2006 to 2025. Six of the eight semantic papers have a French co-author institution.
 The 2022 Vol. 35 special issue (Data Intelligibility, Business Intelligence and Semantic Web) listed healthcare and bioinformatics among its applications but published one semantic paper, the KG-outlier one. Disclosure: I was one of its guest editors, with Gaoussou Camara, Idrissa Sarr and Bruce Watson.
 The modelling community and the ontology community don't meet in this journal. The African traditional-medicine ontology lineage from the previous slides has no ARIMA paper either.
 Not covered: CARI conference proceedings, theses, and legacy-only papers.
@@ -956,7 +999,7 @@ Full harvest: **41 journals, 8,328 records**. Outside ARIMA, **no paper on FHIR,
 
 <div class="mt-4 p-3 rounded" style="background:#e7f0fb;border:1px solid #b9cfe9">
 
-**The gap is an opportunity.** No diamond-OA Episciences journal publishes African health semantics yet. ARIMA is the only Episciences journal that combines African informatics with semantic or health scope.
+**Inference: the gap is an opportunity.** No diamond-OA Episciences journal publishes African health semantics yet. ARIMA is the only Episciences journal that combines African informatics with semantic or health scope.
 
 </div>
 </div>
@@ -1009,7 +1052,7 @@ layout: center
 
 <div><b>1 · Compose, don't choose.</b> FHIR, openEHR, OMOP + terminologies; bridges are formal but lossy</div>
 <div><b>2 · Licences limit reasoning.</b> GPS has no hierarchy, so free ICD-11, LOINC Ontology and OBO are strategic</div>
-<div><b>3 · KG = mapping & provenance hub.</b> Cite KG versions; repurposing is proven, bedside CDS is not</div>
+<div><b>3 · KG = mapping & provenance hub.</b> Cite KG versions; repurposing is the most validated use, bedside CDS is unproven</div>
 <div><b>4 · With LLMs, the graph checks.</b> Select via tools, verify with the KG, keep provenance</div>
 <div><b>5 · Africa: build on the stack.</b> DHIS2 · O3 · OpenHIE · OCL/CIEL · SMART; 2026 is a terminology turning point</div>
 <div><b>6 · Sovereignty & language</b> are design requirements: data visiting, virtual KGs, multilingual lexical layers</div>
@@ -1021,11 +1064,11 @@ layout: center
 [1:30 | running 27:30 — Close budget 4 min]
 These six condense the ten messages in the report.
 1. Only 27% of studies report coverage.
-2. RDF has a normative home in FHIR R6, but OWL EL in SNOMED/LOINC, terminology servers and SSSOM do most of the semantic work.
+2. Without SNOMED membership the GPS has no hierarchy, so the ICD-11 Foundation, the LOINC Ontology and OBO are what open KGs can reason over.
 3. Node counts vary several-fold across sources for the same KG.
 4. 33.9% from memory versus near-perfect with tools on simple tasks. Regulators want this provenance.
 5. South Africa joined SNOMED, Kenya has a statute-backed HIE, Nigeria's NDHA is being built. Continental HIE standards and the governance framework are still drafts.
-6. African precedents (VODAN, SCDO, H3Africa, ATM ontologies, AfriMed-QA) mostly stalled at pilot stage. Sustaining them after funding ends is the unsolved problem.
+6. MoH-hosted systems survived 2025; data visiting and virtual KGs are the technical response. Language is the largest gap: isiZulu shows that label translation can break ontology semantics. African precedents (VODAN, SCDO, H3Africa, ATM ontologies, AfriMed-QA) mostly stalled at pilot stage.
 -->
 
 ---
@@ -1045,16 +1088,16 @@ These six condense the ten messages in the report.
 | 5 | **African IPS demonstrator** | Cross-border IPS 2.0 (e.g., EAC) bound to free code systems + CIEL |
 | 6 | **Ontologies & multilingual labels** | Extend the SCDO model to HIV, TB, NTDs, MNCH; OntoLex-Lemon / SKOS-XL labels validated by linguists |
 | 7 | **LLMs only with tools, evaluated in Africa** | MCP access to OCL/FHIR `$lookup`/`$translate`; multilingual AfriMed-QA; abstention metrics |
-| 8 | **Evidence & workforce** | Terminology-level interop evaluations; release centres beyond South Africa; FHIR/RDF curricula; publish in African diamond-OA venues (ARIMA) |
+| 8 | **Evidence & workforce** | Terminology-level interop evaluations; ORKG evidence tables (Yaoundé I observatory); release centres beyond South Africa; FHIR/RDF curricula; publish in African diamond-OA venues (ARIMA) |
 
 </div>
 
 <!--
 [1:30 | running 29:00]
-Emphasise that this is my synthesis of the report's inferences, not an official roadmap. The report's 11 actions are merged into 8 here.
+Emphasise that this is my synthesis of the report's inferences, not an official roadmap. The report's 11 actions (14 in the extended edition) are merged into 8 here; the Ecore-to-OWL and epidemic-model/KG ideas are left for Q&A.
 Item 8 now also reflects the ARIMA/Episciences finding: African health-semantics work is missing from African diamond-OA venues.
 Each item builds on something that exists: OCL/CIEL and South Africa's mapping service, LOINC Ontology 2.0, the Kenya, Nigeria and Uganda IGs, the five-country DAK study, VODAN data visiting and FHIR-Ontop-OMOP, IPS as the global convergence point, SCDO and IDOMAL, isiZulu findings and Mafoko, KGARevion and EHRSQL.
-Four questions that would most change this agenda:
+Four of the report's open questions that would most change this agenda:
 (1) Is any other African country in SNOMED membership talks?
 (2) Do the VODAN FDPs still run in 2026?
 (3) Will the AU HIE Policy & Standards name specific terminologies and FHIR profiles?
@@ -1072,7 +1115,7 @@ Four questions that would most change this agenda:
 <p>Prud'hommeaux et al. FHIR RDF. JBI 2021, doi:10.1016/j.jbi.2021.103755 †</p>
 <p>HL7 IPS IG 2.0.1; ISO 27269 2.0</p>
 <p>SNOMED Intl. Global Patient Set; South Africa membership (May 2026)</p>
-<p>SNOMED/Regenstrief. LOINC Ontology 2.0 (Sep 2025)</p>
+<p>SNOMED/Regenstrief. LOINC Ontology 2.0 (Sep 2025; Mar 2026 release)</p>
 <p>WHO. ICD-11 implementation (UZIS deck 2025); ICD API</p>
 <p>Matentzoglu et al. SSSOM. arXiv 2112.07051</p>
 
@@ -1092,6 +1135,9 @@ Four questions that would most change this agenda:
 <p>Translator public release. Clin Transl Sci 2025</p>
 <p>FHIR-Ontop-OMOP, PMC9561043; ARCH, PubMed 39863245</p>
 <p>Cui et al. Healthcare KG review, arXiv 2306.04802</p>
+<p>Oelen, Jaradeh &amp; Auer. ORKG Ask, arXiv 2512.16425</p>
+<p>UniProt Consortium. NAR 2025, doi:10.1093/nar/gkae1010</p>
+<p>Emonet et al. Federated text-to-SPARQL, arXiv 2410.06062</p>
 
 #### LLM + KG
 <p>MedRAG/MIRAGE, arXiv 2402.13178</p>

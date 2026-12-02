@@ -1,0 +1,19 @@
+drug,drugLabel,atc
+http://www.wikidata.org/entity/Q412713,cinchonidine,
+http://www.wikidata.org/entity/Q27279400,primaquine phosphate,
+http://www.wikidata.org/entity/Q422442,doxycycline,A01AB22
+http://www.wikidata.org/entity/Q412496,quinidine,C01BA01
+http://www.wikidata.org/entity/Q422273,clindamycin,D10AF01
+http://www.wikidata.org/entity/Q422273,clindamycin,G01AA10
+http://www.wikidata.org/entity/Q422442,doxycycline,J01AA02
+http://www.wikidata.org/entity/Q2555060,sulfadiazine,J01EC02
+http://www.wikidata.org/entity/Q422273,clindamycin,J01FF01
+http://www.wikidata.org/entity/Q418179,atovaquone,P01AX06
+http://www.wikidata.org/entity/Q422438,chloroquine,P01BA01
+http://www.wikidata.org/entity/Q421094,hydroxychloroquine,P01BA02
+http://www.wikidata.org/entity/Q419834,(RS)-primaquine,P01BA03
+http://www.wikidata.org/entity/Q189522,quinine,P01BC01
+http://www.wikidata.org/entity/Q736270,mefloquine,P01BC02
+http://www.wikidata.org/entity/Q421072,pyrimethamine,P01BD01
+http://www.wikidata.org/entity/Q426921,artemisinin,P01BE01
+http://www.wikidata.org/entity/Q4797577,artesunate/amodiaquine,P01BF03

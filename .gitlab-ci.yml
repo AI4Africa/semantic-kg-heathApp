@@ -1,0 +1,55 @@
+# Publishes the talk, the reports, the research notes and the hands-on material on GitLab Pages.
+#
+#   https://<namespace>.gitlab.io/<project>/          landing page
+#   https://<namespace>.gitlab.io/<project>/slides/   Slidev deck
+#
+# The base path is read from $CI_PAGES_URL, so the same job works for project sites,
+# group sites and "unique domain" Pages URLs.
+
+default:
+  image: node:24-bookworm
+  interruptible: true
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  npm_config_audit: "false"
+  npm_config_fund: "false"
+
+.build-site:
+  stage: build
+  cache:
+    key:
+      files:
+        - slides/package-lock.json
+        - site/package-lock.json
+    paths:
+      - .npm/
+  script:
+    - npm ci --prefix slides
+    - npm ci --prefix site
+    - node site/build.mjs
+    - test -f public/index.html && test -f public/slides/index.html
+
+# Deploy from the default branch.
+pages:
+  extends: .build-site
+  stage: deploy
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Check that merge requests still build, without deploying.
+build-check:
+  extends: .build-site
+  artifacts:
+    paths:
+      - public
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+stages:
+  - build
+  - deploy

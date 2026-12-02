@@ -1,0 +1,19 @@
+# title: Count of human reviewed proteins per disease (top 15)
+# endpoint: https://sparql.uniprot.org/sparql
+# shows: GROUP BY, COUNT and ORDER BY on disease annotations. Keep LIMIT small: this scans many proteins.
+# expected rows: 15
+# date tested: 2026-12-02
+PREFIX up:   <http://purl.uniprot.org/core/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX taxon: <http://purl.uniprot.org/taxonomy/>
+SELECT ?diseaseName (COUNT(DISTINCT ?protein) AS ?proteins) WHERE {
+  ?protein up:reviewed true ;
+           up:organism taxon:9606 ;
+           up:annotation ?ann .
+  ?ann a up:Disease_Annotation ;
+       up:disease ?disease .
+  ?disease skos:prefLabel ?diseaseName .
+}
+GROUP BY ?diseaseName
+ORDER BY DESC(?proteins)
+LIMIT 15

@@ -1,0 +1,30 @@
+# title: Identifier crosswalk for malaria, TB, sickle cell disease and HIV
+# endpoint: https://query.wikidata.org/sparql
+# shows: One row per disease, with ICD-10, ICD-11 (MMS), SNOMED CT and MeSH codes side by side.
+#        Empty cells are real gaps in Wikidata. They are part of the lesson.
+# expected rows: 8 (one per disease; GROUP_CONCAT joins several codes)
+# date tested: 2026-12-02
+SELECT ?disease ?diseaseLabel
+       (GROUP_CONCAT(DISTINCT ?icd10;   separator=", ") AS ?icd10s)
+       (GROUP_CONCAT(DISTINCT ?icd11mms; separator=", ") AS ?icd11mmsCodes)
+       (GROUP_CONCAT(DISTINCT ?snomedct; separator=", ") AS ?snomedctIds)
+       (GROUP_CONCAT(DISTINCT ?mesh;    separator=", ") AS ?meshIds)
+WHERE {
+  VALUES ?disease {
+    wd:Q12156     # malaria
+    wd:Q18554672  # Plasmodium falciparum malaria
+    wd:Q2822915   # cerebral malaria
+    wd:Q12204     # tuberculosis
+    wd:Q13046587  # pulmonary tuberculosis
+    wd:Q185034    # sickle-cell disease
+    wd:Q7916864   # vaso-occlusive crisis
+    wd:Q12199     # HIV/AIDS
+  }
+  OPTIONAL { ?disease wdt:P494  ?icd10 }      # ICD-10
+  OPTIONAL { ?disease wdt:P7329 ?icd11mms }   # ICD-11 MMS
+  OPTIONAL { ?disease wdt:P5806 ?snomedct }   # SNOMED CT ID
+  OPTIONAL { ?disease wdt:P486  ?mesh }       # MeSH descriptor ID
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+GROUP BY ?disease ?diseaseLabel
+ORDER BY ?diseaseLabel

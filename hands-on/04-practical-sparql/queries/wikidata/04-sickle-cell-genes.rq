@@ -1,0 +1,10 @@
+# title: Genes genetically associated with sickle cell disease
+# endpoint: https://query.wikidata.org/sparql
+# shows: P2293 (genetic association) from the disease item to genes, with the HGNC symbol (P353).
+# expected rows: a few (1-10)
+# date tested: 2026-12-02
+SELECT ?gene ?geneLabel ?hgnc WHERE {
+  wd:Q185034 wdt:P2293 ?gene .
+  OPTIONAL { ?gene wdt:P353 ?hgnc }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}

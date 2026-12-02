@@ -1,0 +1,17 @@
+# title: Federated query - UniProt enzyme annotations joined to Rhea reactions
+# endpoint: https://sparql.uniprot.org/sparql
+# shows: SERVICE from UniProt to the Rhea reaction database. Malaria angle: the Plasmodium falciparum
+#        enzyme DRTS (dihydrofolate reductase-thymidylate synthase, UniProt P13922) is a drug target.
+#        UniProt lists the reactions it catalyses; Rhea gives the reaction equations.
+# expected rows: 2
+# date tested: 2026-12-02
+PREFIX up:   <http://purl.uniprot.org/core/>
+PREFIX rhea: <http://rdf.rhea-db.org/>
+SELECT ?protein ?reaction ?equation WHERE {
+  BIND(<http://purl.uniprot.org/uniprot/P13922> AS ?protein)
+  ?protein up:annotation ?ann .
+  ?ann up:catalyticActivity/up:catalyzedReaction ?reaction .
+  SERVICE <https://sparql.rhea-db.org/sparql> {
+    ?reaction rhea:equation ?equation .
+  }
+}

@@ -1,0 +1,9 @@
+disease,diseaseLabel,icd10s,icd11mmsCodes,snomedctIds,meshIds
+http://www.wikidata.org/entity/Q12199,HIV/AIDS,B2424.,"1C62.3, 1C62.3Z",62479008,D000163
+http://www.wikidata.org/entity/Q18554672,Plasmodium falciparum malaria,,1F40,,D016778
+http://www.wikidata.org/entity/Q2822915,cerebral malaria,B50.0,1F40.0,,D016779
+http://www.wikidata.org/entity/Q12156,malaria,,,,D008288
+http://www.wikidata.org/entity/Q13046587,pulmonary tuberculosis,,1B10,,D014397
+http://www.wikidata.org/entity/Q185034,sickle-cell disease,,3A51,,D000755
+http://www.wikidata.org/entity/Q12204,tuberculosis,A15-A19,,,D014376
+http://www.wikidata.org/entity/Q7916864,vaso-occlusive crisis,D57.0,3A51.2,,D000098644
