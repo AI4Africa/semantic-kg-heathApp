@@ -6,4 +6,5 @@ node_modules/
 # Slidev local builds and exports
 slides/dist/
 slides/*-export.pdf
+slides/*-export.pptx
 slides/*-export/

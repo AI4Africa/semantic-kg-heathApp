@@ -23,11 +23,13 @@ background: "#eef3f9"
 class: text-center
 ---
 
+<KgMotif class="w-96 mx-auto mb-2" />
+
 # Semantic Interoperability & Knowledge Graphs for Healthcare
 
 ## State of the Art and the African Context
 
-<div class="pt-10 text-lg">
+<div class="pt-6 text-lg">
 Ghislain Atemezing<br/>
 <span class="opacity-70">Semantic Web &amp; ontology engineering · 2026</span>
 </div>
@@ -52,6 +54,8 @@ All facts come from an October 2026 research report, plus a harvest of the ARIMA
 
 </v-clicks>
 
+<IllusCompose class="mt-6" />
+
 <div class="cite">Report synthesis (Oct 2026). Coding figure: Soroush et al., NEJM AI 2024.</div>
 
 <!--
@@ -71,7 +75,7 @@ Five ideas frame the talk.
 <div class="grid grid-cols-3 gap-6 pt-6">
 <div>
 
-### Part I · Global
+### <ph-globe class="part-ic" /> Part I · Global
 - Interoperability layers
 - Standards & terminologies
 - Data models
@@ -84,7 +88,7 @@ Five ideas frame the talk.
 </div>
 <div>
 
-### Part II · Africa
+### <ph-globe-hemisphere-east class="part-ic" /> Part II · Africa
 - Continental policy
 - Open-source stack & OpenHIE
 - Country snapshot
@@ -97,7 +101,7 @@ Five ideas frame the talk.
 </div>
 <div>
 
-### Closing
+### <ph-flag-checkered class="part-ic" /> Closing
 - Take-home messages
 - Research & action agenda
 - References · Q&A
@@ -119,6 +123,8 @@ Explain the badge legend once: yellow means conflicting, secondary or vendor fig
 layout: section
 ---
 
+<div class="sec-icon"><ph-globe /></div>
+
 # Part I
 ## The global state of the art
 
@@ -133,19 +139,7 @@ layout: section
 <div class="gap-6 items-center" style="display:grid;grid-template-columns:3fr 2fr">
 <div>
 
-```mermaid {scale: 0.55}
-flowchart TB
-  O["<b>Organizational</b><br/>governance · law · policy<br/>EHDS · TEFCA · national acts"]
-  S["<b>Semantic</b><br/>shared meaning<br/>SNOMED CT · LOINC · ICD-11 · mappings"]
-  St["<b>Structural</b><br/>syntax<br/>FHIR · openEHR · OMOP"]
-  F["<b>Foundational</b><br/>connectivity"]
-  O --- S --- St --- F
-  KG(["Knowledge graph<br/>mappings · provenance · validation"]) -.-> S
-  classDef sem fill:#e7f0fb,stroke:#1d4f8a,stroke-width:2px;
-  classDef kg fill:#fff3cd,stroke:#b38b00;
-  class S sem;
-  class KG kg;
-```
+<IllusInteropStack />
 
 </div>
 <div>
@@ -216,11 +210,21 @@ Validation split: HL7 uses ShEx; EU metadata profiles (DCAT-AP, HealthDCAT-AP) u
 
 # Terminologies split the world into licensed and unlicensed reasoning
 
+<div class="tight">
+
 - **SNOMED CT**: stated logic as OWL 2 EL axioms †; ECL for queries
 - **Global Patient Set** (CC-BY 4.0): IDs + terms, **no IS-A or attribute relationships**, so no subsumption for non-members
 - **LOINC Ontology** (SNOMED × Regenstrief): v1.0 Mar 2025 (35k+ concepts), v2.0 Sep 2025, further release Mar 2026; **royalty-free**
 - **ICD-11** in force since 2022 <span class="warn">⚠ figures vary</span>: 132 states "at various stages" (Jul 2025) · 72 started + 60 piloting · ≈14 in active use (May 2024)
 - Free scientific backbone: OBO, MONDO (SSSOM mappings), HPO / Phenopackets †
+
+</div>
+
+<IllusGps class="mt-3" />
+
+<style>
+.tight li { line-height: 1.45; margin: 0.2rem 0; }
+</style>
 
 <div class="cite">SNOMED GPS docs; BfArM affiliate licence; SNOMED/Regenstrief 2025; loinc.org; WHO ICD-11 deck (UZIS 2025); Wikipedia ICD-11 (secondary); OBO Foundry †.</div>
 
@@ -486,6 +490,8 @@ SIB's assistant is the "propose, constrain, check" pattern we will see again on 
 - ⚠ **Gains shrink with frontier models**: the value shifts to *provenance and auditability*
 - ⚠ Hallucination reduction is mostly **claimed, not measured**
 
+<IllusGrounding class="mt-5" />
+
 <div class="cite">MedRAG, arXiv 2402.13178; Soman et al., Bioinformatics 2024; KGARevion, arXiv 2410.04660; MedGraphRAG, ACL 2025; GraphRAG, arXiv 2404.16130 †.</div>
 
 <!--
@@ -500,19 +506,7 @@ Two cautions. First, the gains shrink as base models improve. Second, no head-to
 
 # Coding & mapping: LLMs should *select*, not *generate*
 
-```mermaid {scale: 0.5}
-flowchart LR
-  N[Clinical text] --> L[LLM extracts<br/>mention]
-  L --> T["Terminology server<br/>lookup · translate"]
-  T --> S[LLM selects code<br/>+ justifies]
-  S --> V{"KG / shape<br/>check"}
-  V -- pass --> O[Coded output<br/>+ provenance]
-  V -- uncertain --> A[Abstain:<br/>human review]
-  classDef ok fill:#e7f0fb,stroke:#1d4f8a;
-  classDef hold fill:#fff3cd,stroke:#b38b00;
-  class T,V ok;
-  class A hold;
-```
+<IllusSelectPipeline class="mt-1" />
 
 <div class="text-xs opacity-60 text-center -mt-2 pb-2">Pattern synthesised from the evidence, not a single published system</div>
 
@@ -621,6 +615,8 @@ Transition: what does this look like on the African continent?
 layout: section
 ---
 
+<div class="sec-icon"><ph-globe-hemisphere-east /></div>
+
 # Part II
 ## The African context
 
@@ -680,22 +676,7 @@ WHO extended its global digital health strategy to 2027; the 2028–2033 success
 </div>
 <div>
 
-```mermaid {scale: 0.62}
-flowchart LR
-  EMR["OpenMRS 3 /<br/>KenyaEMR"] --> HIM
-  CHW["Community<br/>apps"] --> HIM
-  HIM[["OpenHIM<br/>interoperability<br/>layer"]]
-  HIM --> REG["Registries<br/>client · facility ·<br/>health worker"]
-  HIM --> SHR[("Shared health<br/>record")]
-  HIM --> TS["Terminology service<br/>OCL + CIEL"]
-  HIM --> HMIS[("DHIS2 HMIS")]
-  SEM["Proposed semantic layer<br/>FHIR RDF · SSSOM · SKOS"] -.-> TS
-  SEM -.-> HMIS
-  classDef new fill:#fff3cd,stroke:#b38b00,stroke-dasharray:4 3;
-  classDef term fill:#e7f0fb,stroke:#1d4f8a,stroke-width:2px;
-  class SEM new;
-  class TS term;
-```
+<IllusOpenHie />
 
 <div class="text-xs opacity-60 text-center">OpenHIE pattern; dashed box = speaker's proposal</div>
 </div>
@@ -779,9 +760,8 @@ The DAK data dictionaries could serve as a shared vocabulary, which is item 3 of
 <div>
 
 ### Three layers to connect
-1. **WHO-FIC** (ICD-10 → ICD-11): aggregate and mortality reporting in DHIS2
-2. **CIEL** (+ SNOMED in South Africa): point of care
-3. **Explicit crosswalks** ICD-10 ↔ ICD-11 ↔ SNOMED ↔ CIEL, which need to be built
+
+<IllusCrosswalks class="mt-2" />
 
 </div>
 </div>
@@ -820,11 +800,7 @@ The missing LOINC evidence is notable, because the LOINC Ontology is now free.
 </div>
 </div>
 
-<div class="pt-4 text-center">
-
-**MoH-owned and MoH-hosted systems survived; partner-hosted ones did not.**
-
-</div>
+<IllusHosting class="mt-5" />
 
 <div class="cite">HISP UiO 2025; ICTworks; AllAfrica Jun 2025; TechCabal; Carnegie; The East African; JURIST; Africanews; HRW; CHR Pretoria; IAPP.</div>
 
@@ -846,6 +822,8 @@ Engineering consequence: control over hosting, credentials and datasets. That ar
 - **FAIR equivalency analyses** with national law (Uganda, Ethiopia)
 - Privacy architecture: "a reference implementation in development"
 - <span class="tag">Pilot</span> **Status in 2025–26 not found**; no independent evaluation
+
+<IllusDataVisiting class="mt-4" />
 
 <div class="cite">GO FAIR 2022; LUMC 2024; LUMC Global; Advanced Genetics 2021; Data Intelligence 4(4) 2022; Tilburg; SWAT4HCLS 2022; FAIR Connect.</div>
 
@@ -1025,12 +1003,14 @@ The closing box is my inference from the harvest: a health-semantics paper from 
 
 # African challenges: governance, sustainability, semantics
 
-- **Fragmentation & "pilotitis"** (more than 100 eMR solutions in Tanzania)
-- **Donor dependence**, exposed in 2025
-- **Infrastructure** gaps (Ethiopia, East Africa; Zambia exploring Starlink)
-- **Skills**: FHIR & terminology (Uganda), ICD-11 capacity, DAK localisation
-- **Coverage & language** gaps for African phenotypes and languages
-- **No published African health-KG roadmap** from Africa CDC, the AU or WHO AFRO
+<div class="grid grid-cols-3 gap-5 pt-8 text-[1.05rem]">
+<div class="ch"><ph-puzzle-piece class="ch-ic" /><div><b>Fragmentation &amp; "pilotitis"</b><br/>more than 100 eMR solutions in Tanzania</div></div>
+<div class="ch"><ph-hand-coins class="ch-ic" /><div><b>Donor dependence</b><br/>exposed in 2025</div></div>
+<div class="ch"><ph-wifi-slash class="ch-ic" /><div><b>Infrastructure gaps</b><br/>Ethiopia, East Africa; Zambia exploring Starlink</div></div>
+<div class="ch"><ph-graduation-cap class="ch-ic" /><div><b>Skills</b><br/>FHIR &amp; terminology (Uganda), ICD-11 capacity, DAK localisation</div></div>
+<div class="ch"><ph-translate class="ch-ic" /><div><b>Coverage &amp; language</b><br/>gaps for African phenotypes and languages</div></div>
+<div class="ch"><ph-map-trifold class="ch-ic" /><div><b>No published African health-KG roadmap</b><br/>from Africa CDC, the AU or WHO AFRO</div></div>
+</div>
 
 <div class="cite">Devex (Africa CDC chief digital adviser); AllAfrica Sep 2026; CIPESA Jun 2026; report synthesis.</div>
 
@@ -1050,12 +1030,12 @@ layout: center
 <div class="grid grid-cols-2 gap-x-10 gap-y-3 text-left text-[0.95rem]">
 <v-clicks>
 
-<div><b>1 · Compose, don't choose.</b> FHIR, openEHR, OMOP + terminologies; bridges are formal but lossy</div>
-<div><b>2 · Licences limit reasoning.</b> GPS has no hierarchy, so free ICD-11, LOINC Ontology and OBO are strategic</div>
-<div><b>3 · KG = mapping & provenance hub.</b> Cite KG versions; repurposing is the most validated use, bedside CDS is unproven</div>
-<div><b>4 · With LLMs, the graph checks.</b> Select via tools, verify with the KG, keep provenance</div>
-<div><b>5 · Africa: build on the stack.</b> DHIS2 · O3 · OpenHIE · OCL/CIEL · SMART; 2026 is a terminology turning point</div>
-<div><b>6 · Sovereignty & language</b> are design requirements: data visiting, virtual KGs, multilingual lexical layers</div>
+<div><ph-stack class="col-ic" /> <b>1 · Compose, don't choose.</b> FHIR, openEHR, OMOP + terminologies; bridges are formal but lossy</div>
+<div><ph-lock-key class="col-ic" /> <b>2 · Licences limit reasoning.</b> GPS has no hierarchy, so free ICD-11, LOINC Ontology and OBO are strategic</div>
+<div><ph-graph class="col-ic" /> <b>3 · KG = mapping & provenance hub.</b> Cite KG versions; repurposing is the most validated use, bedside CDS is unproven</div>
+<div><ph-robot class="col-ic" /> <b>4 · With LLMs, the graph checks.</b> Select via tools, verify with the KG, keep provenance</div>
+<div><ph-globe-hemisphere-east class="col-ic" /> <b>5 · Africa: build on the stack.</b> DHIS2 · O3 · OpenHIE · OCL/CIEL · SMART; 2026 is a terminology turning point</div>
+<div><ph-shield-check class="col-ic" /> <b>6 · Sovereignty & language</b> are design requirements: data visiting, virtual KGs, multilingual lexical layers</div>
 
 </v-clicks>
 </div>
@@ -1168,7 +1148,7 @@ Four of the report's open questions that would most change this agenda:
 
 </div>
 
-<div class="cite">Full annotated list with URLs and confidence tags: "Healthcare semantic interoperability and KGs" report, References section. † = not re-verified.</div>
+<div class="cite">Full annotated list with URLs and confidence tags: "Healthcare semantic interoperability and KGs" report, References section. † = not re-verified. Illustrations drawn for this deck; icons from Phosphor Icons (MIT licence).</div>
 
 <!--
 [no time allocated, show while moving to Q&A]
