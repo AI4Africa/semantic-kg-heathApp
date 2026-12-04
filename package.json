@@ -6,6 +6,7 @@
     "postinstall": "npm install --prefix slides && npm install --prefix site",
     "dev": "cd slides && npx slidev slides.md --open",
     "dev:ontology": "cd slides && npx slidev ontology-engineering.md --open",
+    "dev:welcome": "cd slides && npx slidev bisemweb-welcome.md --open",
     "build": "node site/build.mjs",
     "preview": "python3 -m http.server -d public 8000"
   }

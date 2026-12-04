@@ -1,6 +1,8 @@
-<!-- AI4Africa logo in the footer of every slide (applies to every deck in this folder). -->
+<!-- AI4Africa logo in the footer of every slide (applies to every deck in this folder).
+     A slide can opt out with `hideLogo: true` in its frontmatter (e.g. a slide that already shows the logo). -->
 <template>
   <a
+    v-if="!$nav.currentSlideRoute?.meta?.slide?.frontmatter?.hideLogo"
     class="ai4a-logo"
     href="https://github.com/AI4Africa"
     target="_blank"

@@ -4,6 +4,7 @@
 //     index.html                 landing page
 //     slides/                    Slidev deck of the talk (SPA, hash routing)
 //     ontology-engineering/      Slidev deck of the ontology engineering course
+//     bisemweb-2026/             Slidev welcome deck of the BI&SemWeb 2026 event
 //     quiz/                      interactive quiz on that course (static, copied as is)
 //     reports/…, research-notes/…, hands-on/…
 //                                Markdown rendered to HTML, plus the raw files
@@ -37,6 +38,7 @@ const SECTIONS = [
 const DECKS = [
   { entry: 'slides.md', out: 'slides' },
   { entry: 'ontology-engineering.md', out: 'ontology-engineering' },
+  { entry: 'bisemweb-welcome.md', out: 'bisemweb-2026' },
 ]
 // Static folders copied as they are.
 const STATIC_DIRS = ['quiz']
@@ -126,7 +128,7 @@ function firstHeading(md) {
 const NAV = (pageOut, hasHandsOn) => {
   const h = p => rel(pageOut, p)
   return `<nav class="top"><a class="brand" href="${h('index.html')}">Semantic KGs for Health</a>
-<a href="${h('slides/')}/">Talk</a><a href="${h('ontology-engineering/')}/">Course</a><a href="${h('quiz/')}/">Quiz</a><a href="${h('index.html')}#reports">Reports</a><a href="${h('index.html')}#research-notes">Notes</a>${hasHandsOn ? `<a href="${h('hands-on/index.html')}">Hands-on</a>` : ''}</nav>`
+<a href="${h('bisemweb-2026/')}/">BI&amp;SemWeb 2026</a><a href="${h('slides/')}/">Talk</a><a href="${h('ontology-engineering/')}/">Course</a><a href="${h('quiz/')}/">Quiz</a><a href="${h('index.html')}#reports">Reports</a><a href="${h('index.html')}#research-notes">Notes</a>${hasHandsOn ? `<a href="${h('hands-on/index.html')}">Hands-on</a>` : ''}</nav>`
 }
 
 function page({ title, pageOut, body, toc = '', hasHandsOn, footer = '' }) {
@@ -248,6 +250,7 @@ function landing(docs, hasHandsOn) {
     `<a class="card" href="${href}"><span class="kicker">${kicker}</span><span class="card-title">${title}</span><span class="card-text">${text}</span></a>`
 
   const cards = [
+    card('bisemweb-2026/', 'Event · 15–17 December 2026', 'Welcome to BI&amp;SemWeb 2026', 'Opening slides of the 8th edition at Bayelsa Medical University, Yenagoa: the journey from Yaoundé to Yenagoa on a map, past themes, and this year’s topics, speakers and programme.'),
     card('slides/', '30-minute talk', 'Slides', 'The talk in the browser. Use the arrow keys to move, <kbd>o</kbd> for the overview and <kbd>p</kbd> for presenter mode with speaker notes.'),
     card('ontology-engineering/', 'Course · 36 slides', 'Introduction to Ontology Engineering', 'From data to knowledge, the Web of Data, ontologies and knowledge graphs, and the methods to build them (NeOn, LOT, SAMOD, ACIMOV), with health examples throughout.'),
     card('quiz/', 'Interactive · 20 questions', 'Quiz: test yourself', 'Twenty questions on the ontology engineering course. Every answer is explained, with a link back to its slide.'),

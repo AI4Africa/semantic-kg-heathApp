@@ -12,7 +12,7 @@ State-of-the-art research on healthcare semantic interoperability and knowledge 
 |---|---|
 | [`reports/`](reports/) | The state-of-the-art report (October 2026, with a December 2026 addendum on ORKG and UniProt) and its extended edition covering the ARIMA and Episciences journals. |
 | [`research_notes/`](research_notes/) | The cited research notes behind both reports. Each note separates cited findings, inferences and gaps, and tags the confidence of each claim. |
-| [`slides/`](slides/) | Two Slidev decks: the 30-minute talk (`slides.md`, with speaker notes and timings) and *Introduction to Ontology Engineering* (`ontology-engineering.md`), an English course adapted from two French courses, with health examples. |
+| [`slides/`](slides/) | Three Slidev decks: the 30-minute talk (`slides.md`, with speaker notes and timings), *Introduction to Ontology Engineering* (`ontology-engineering.md`), an English course adapted from two French courses, with health examples, and the welcome deck of the BI&SemWeb 2026 event (`bisemweb-welcome.md`). |
 | [`quiz/`](quiz/) | A 20-question interactive quiz on the ontology engineering course, as a single HTML page. Every answer is explained, with a link to its slide. |
 | [`hands-on/`](hands-on/) | A half-day hands-on session: a Linked Data crash course, why it matters in eHealth, medical examples, and practical SPARQL on open endpoints. |
 | [`site/`](site/) | The script that builds the published website. |
@@ -24,6 +24,7 @@ The site is built by GitHub Actions ([`.github/workflows/pages.yml`](.github/wor
 - `/` — landing page with links to everything
 - `/slides/` — the talk (arrow keys to move, `o` for the overview, `p` for presenter mode)
 - `/ontology-engineering/` — the ontology engineering course
+- `/bisemweb-2026/` — the BI&SemWeb 2026 welcome deck (8th edition, Yenagoa, 15–17 December 2026)
 - `/quiz/` — the quiz on the course
 - `/reports/…`, `/research_notes/…`, `/hands-on/…` — the Markdown files rendered as web pages, with the raw files alongside
 

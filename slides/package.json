@@ -5,10 +5,13 @@
   "scripts": {
     "dev": "slidev slides.md --open",
     "dev:ontology": "slidev ontology-engineering.md --open",
+    "dev:welcome": "slidev bisemweb-welcome.md --open",
     "build": "slidev build slides.md",
     "build:ontology": "slidev build ontology-engineering.md",
+    "build:welcome": "slidev build bisemweb-welcome.md",
     "export": "slidev export slides.md",
-    "export:ontology": "slidev export ontology-engineering.md"
+    "export:ontology": "slidev export ontology-engineering.md",
+    "export:welcome": "slidev export bisemweb-welcome.md"
   },
   "dependencies": {
     "@slidev/cli": "52.20.1",
