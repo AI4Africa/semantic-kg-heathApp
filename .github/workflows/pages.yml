@@ -54,6 +54,7 @@ jobs:
           test -f public/ontology-engineering/index.html
           test -f public/bisemweb-2026/index.html
           test -f public/quiz/index.html
+          ls public/downloads/*.pptx
 
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'

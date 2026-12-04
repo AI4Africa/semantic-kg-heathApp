@@ -5,6 +5,7 @@
 #   https://<namespace>.gitlab.io/<project>/ontology-engineering/   course deck
 #   https://<namespace>.gitlab.io/<project>/bisemweb-2026/   BI&SemWeb 2026 welcome deck
 #   https://<namespace>.gitlab.io/<project>/quiz/     quiz on the course
+#   https://<namespace>.gitlab.io/<project>/downloads/…   PowerPoint versions of the decks
 #
 # The base path is read from $CI_PAGES_URL, so the same job works for project sites,
 # group sites and "unique domain" Pages URLs.
@@ -34,6 +35,7 @@ variables:
     - test -f public/index.html && test -f public/slides/index.html
     - test -f public/ontology-engineering/index.html && test -f public/quiz/index.html
     - test -f public/bisemweb-2026/index.html
+    - ls public/downloads/*.pptx
 
 # Deploy from the default branch.
 pages:

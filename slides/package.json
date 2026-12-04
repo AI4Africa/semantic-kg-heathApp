@@ -11,7 +11,8 @@
     "build:welcome": "slidev build bisemweb-welcome.md",
     "export": "slidev export slides.md",
     "export:ontology": "slidev export ontology-engineering.md",
-    "export:welcome": "slidev export bisemweb-welcome.md"
+    "export:welcome": "slidev export bisemweb-welcome.md",
+    "pptx": "node scripts/export-pptx.mjs"
   },
   "dependencies": {
     "@slidev/cli": "52.20.1",

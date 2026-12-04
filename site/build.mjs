@@ -6,6 +6,7 @@
 //     ontology-engineering/      Slidev deck of the ontology engineering course
 //     bisemweb-2026/             Slidev welcome deck of the BI&SemWeb 2026 event
 //     quiz/                      interactive quiz on that course (static, copied as is)
+//     downloads/                 PowerPoint versions of the decks (made by `npm run pptx` in slides/)
 //     reports/…, research-notes/…, hands-on/…
 //                                Markdown rendered to HTML, plus the raw files
 //
@@ -41,7 +42,16 @@ const DECKS = [
   { entry: 'bisemweb-welcome.md', out: 'bisemweb-2026' },
 ]
 // Static folders copied as they are.
-const STATIC_DIRS = ['quiz']
+const STATIC_DIRS = ['quiz', 'downloads']
+// Files of downloads/ listed on the landing page, in order. Missing files are left out.
+const DOWNLOADS = [
+  { file: 'bisemweb-2026-welcome.pptx', title: 'Welcome to BI&amp;SemWeb 2026',
+    text: 'The welcome deck; the map slide shows all eight editions at once.' },
+  { file: 'bisemweb-2026-welcome-map-steps.pptx', title: 'Welcome to BI&amp;SemWeb 2026, map step by step',
+    text: 'The same deck, with the map slide repeated for each click: the venues appear one edition at a time, as in the browser.' },
+  { file: 'ontology-engineering-course.pptx', title: 'Introduction to Ontology Engineering',
+    text: 'The four-part course, with health examples throughout.' },
+]
 const SKIP = new Set(['.DS_Store', 'node_modules', '__pycache__', '.venv', 'venv', '.ipynb_checkpoints'])
 const BOILERPLATE_HEADINGS = new Set(['Takeaway', 'Cited Findings', 'Inferences', 'Gaps'])
 
@@ -101,7 +111,7 @@ function mapLink(href, srcRel, pageOut, sources) {
   if (deck) return rel(pageOut, `${deck.out}/`) + '/'
   if (resolved === 'slides' || resolved.startsWith('slides/')) return rel(pageOut, 'slides/') + '/'
   const staticDir = STATIC_DIRS.find(d => resolved === d || resolved.startsWith(`${d}/`))
-  if (staticDir) return rel(pageOut, `${staticDir}/`) + '/'
+  if (staticDir) return /\.[a-z0-9]+$/i.test(resolved) ? rel(pageOut, resolved) + hash : rel(pageOut, `${staticDir}/`) + '/'
   if (/\.md$/i.test(resolved) && sources.has(resolved)) return rel(pageOut, outPath(resolved, { asHtml: true })) + hash
   const asDir = resolved.replace(/\/$/, '')
   if (sources.has(`${asDir}/README.md`)) return rel(pageOut, outPath(`${asDir}/README.md`, { asHtml: true })) + hash
@@ -211,7 +221,7 @@ async function main() {
     }
   }
 
-  await fs.writeFile(path.join(OUT, 'index.html'), landing(docs, hasHandsOn))
+  await fs.writeFile(path.join(OUT, 'index.html'), landing(docs, hasHandsOn, await downloads()))
   await fs.writeFile(path.join(OUT, '404.html'), page({
     title: 'Page not found', pageOut: '404.html', hasHandsOn, footer: buildInfo(),
     body: `<article class="doc"><h1>Page not found</h1><p>Go to the <a href="${BASE}">home page</a>.</p></article>`,
@@ -237,7 +247,21 @@ async function buildSlides() {
   }
 }
 
-function landing(docs, hasHandsOn) {
+// Size and slide count of each file in DOWNLOADS that exists. Slides are counted from the zip's
+// entry names (ppt/slides/slideN.xml), which are stored uncompressed.
+async function downloads() {
+  const out = []
+  for (const d of DOWNLOADS) {
+    const file = path.join(ROOT, 'downloads', d.file)
+    if (!await exists(file)) { console.warn(`downloads/${d.file} not found: left off the landing page`); continue }
+    const buf = await fs.readFile(file)
+    const slides = new Set(buf.toString('latin1').match(/ppt\/slides\/slide\d+\.xml/g)).size
+    out.push({ ...d, slides, mb: (buf.length / 1e6).toFixed(1) })
+  }
+  return out
+}
+
+function landing(docs, hasHandsOn, files) {
   const pageOut = 'index.html'
   const bySection = s => docs.filter(d => d.section === s)
   const reports = bySection('reports')
@@ -275,6 +299,11 @@ function landing(docs, hasHandsOn) {
       `<li><a href="${d.pageOut}">${esc(d.heading || d.title)}</a> <span class="muted">${esc(d.srcRel.replace(/^hands-on\//, ''))}</span></li>`).join('')}</ul></section>`
     : ''
 
+  const downloadList = files.length
+    ? `<section id="downloads"><h2>Downloads</h2><p>PowerPoint versions of the decks, to present offline. Each slide is a picture of the web slide, so its text cannot be edited; the speaker notes are included.</p><ul class="doclist">${files.map(d =>
+      `<li><a href="downloads/${d.file}" download>${d.title}</a> <span class="muted">PowerPoint · ${d.slides} slides · ${d.mb} MB</span><br>${d.text}</li>`).join('')}</ul></section>`
+    : ''
+
   const body = `<section class="hero">
 <p class="eyebrow">State of the art · Africa · 2026</p>
 <h1>Semantic Interoperability &amp; Knowledge Graphs for Healthcare</h1>
@@ -282,6 +311,7 @@ function landing(docs, hasHandsOn) {
 <p class="byline">Ghislain Atemezing</p>
 </section>
 <section class="cards">${cards}</section>
+${downloadList}
 <section id="reports"><h2>Reports</h2><ul class="doclist">${reports.map(d =>
     `<li><a href="${d.pageOut}">${esc(d.title)}</a> <span class="muted">${esc(d.heading || '')}</span> · <a class="muted" href="${outPath(d.srcRel)}">Markdown</a></li>`).join('')}</ul></section>
 <section id="research-notes"><h2>Research notes</h2><p>The cited notes behind the reports. Each one separates cited findings, the researchers' inferences and the gaps.</p>${groupNotes()}</section>

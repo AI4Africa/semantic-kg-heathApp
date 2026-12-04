@@ -31,6 +31,15 @@ npm run export:welcome    # bisemweb-welcome-export.pdf
 
 `npm install` or `npm ci` removes the unsaved Playwright package again; reinstall it before the next export.
 
+Export to PowerPoint, for the site's downloads (needs the same Playwright package):
+
+```sh
+npm run pptx              # writes ../downloads/*.pptx, published on the site
+npm run pptx -- bisemweb  # only the files whose name contains "bisemweb"
+```
+
+`scripts/export-pptx.mjs` lists the files it makes. In each file, every slide is a picture of the web slide, so the text cannot be edited in PowerPoint. Slidev leaves the speaker notes out of its PowerPoint export, so the script adds them afterwards. The `…-map-steps` version of the welcome deck has one slide for each click of the map. Its notes are repeated on each step, marked *[Step k of n]*. Regenerate the files after changing a deck, then commit them.
+
 ## Notes
 
 - **Content sources of the talk:** `../reports/Healthcare semantic interoperability and KGs.md` and its extended edition `../reports/Healthcare semantics ARIMA and Episciences.md`. The ORKG/UniProt slide comes from the December 2026 addendum (`../research_notes/Healthcare semantic interoperability and KGs/orkg_scholarly_kg.md` and `uniprot_life_science_kg.md`).
