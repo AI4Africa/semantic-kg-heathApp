@@ -6,12 +6,15 @@
     "dev": "slidev slides.md --open",
     "dev:ontology": "slidev ontology-engineering.md --open",
     "dev:welcome": "slidev bisemweb-welcome.md --open",
+    "dev:hands-on": "slidev hands-on.md --open",
     "build": "slidev build slides.md",
     "build:ontology": "slidev build ontology-engineering.md",
     "build:welcome": "slidev build bisemweb-welcome.md",
+    "build:hands-on": "slidev build hands-on.md",
     "export": "slidev export slides.md",
     "export:ontology": "slidev export ontology-engineering.md",
     "export:welcome": "slidev export bisemweb-welcome.md",
+    "export:hands-on": "slidev export hands-on.md",
     "pptx": "node scripts/export-pptx.mjs"
   },
   "dependencies": {

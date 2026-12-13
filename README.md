@@ -12,7 +12,7 @@ State-of-the-art research on healthcare semantic interoperability and knowledge 
 |---|---|
 | [`reports/`](reports/) | The state-of-the-art report (October 2026, with a December 2026 addendum on ORKG and UniProt) and its extended edition covering the ARIMA and Episciences journals. |
 | [`research_notes/`](research_notes/) | The cited research notes behind both reports. Each note separates cited findings, inferences and gaps, and tags the confidence of each claim. |
-| [`slides/`](slides/) | Three Slidev decks: the 30-minute talk (`slides.md`, with speaker notes and timings), *Introduction to Ontology Engineering* (`ontology-engineering.md`), an English course adapted from two French courses, with health examples, and the welcome deck of the BI&SemWeb 2026 event (`bisemweb-welcome.md`). |
+| [`slides/`](slides/) | Four Slidev decks: the 30-minute talk (`slides.md`, with speaker notes and timings), *Introduction to Ontology Engineering* (`ontology-engineering.md`), an English course adapted from two French courses, with health examples, the welcome deck of the BI&SemWeb 2026 event (`bisemweb-welcome.md`), and the slides of the hands-on session (`hands-on.md`). |
 | [`downloads/`](downloads/) | PowerPoint versions of the welcome deck and the course, with speaker notes, generated from the decks with `npm run pptx` (see [`slides/README.md`](slides/README.md)). |
 | [`quiz/`](quiz/) | A 20-question interactive quiz on the ontology engineering course, as a single HTML page. Every answer is explained, with a link to its slide. |
 | [`hands-on/`](hands-on/) | A half-day hands-on session: a Linked Data crash course, why it matters in eHealth, medical examples, and practical SPARQL on open endpoints. |
@@ -26,6 +26,7 @@ The site is built by GitHub Actions ([`.github/workflows/pages.yml`](.github/wor
 - `/slides/` — the talk (arrow keys to move, `o` for the overview, `p` for presenter mode)
 - `/ontology-engineering/` — the ontology engineering course
 - `/bisemweb-2026/` — the BI&SemWeb 2026 welcome deck (8th edition, Yenagoa, 15–17 December 2026)
+- `/hands-on-slides/` — the slides of the hands-on session, with the 15 SPARQL exercises
 - `/quiz/` — the quiz on the course
 - `/downloads/…` — the PowerPoint files, listed under **Downloads** on the landing page
 - `/reports/…`, `/research_notes/…`, `/hands-on/…` — the Markdown files rendered as web pages, with the raw files alongside
@@ -53,6 +54,7 @@ From the repository root:
 ```sh
 npm run dev            # the talk: http://localhost:3030, press p for presenter mode
 npm run dev:ontology   # the ontology engineering course
+npm run dev:hands-on   # the hands-on session
 ```
 
 The quiz needs no build: open [`quiz/index.html`](quiz/index.html) in a browser. Its links to the slides point to the published course (`../ontology-engineering/`), so they work on the built site.

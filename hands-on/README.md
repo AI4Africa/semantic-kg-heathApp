@@ -5,7 +5,8 @@ A half-day session (about 3 hours) on Linked Data, health terminologies and SPAR
 Context: this material accompanies the state-of-the-art report and the talk in this repository.
 - Report: [`../reports/Healthcare semantic interoperability and KGs.md`](../reports/Healthcare%20semantic%20interoperability%20and%20KGs.md)
 - Research notes: [`../research_notes/`](../research_notes/)
-- Slides (Slidev): [`../slides/`](../slides/) · see [`../slides/README.md`](../slides/README.md) for how to run them
+- Slides to present this session: [`../slides/hands-on.md`](../slides/hands-on.md), published at `/hands-on-slides/` on the site · see [`../slides/README.md`](../slides/README.md) for how to run them
+- The talk and the course: [`../slides/`](../slides/)
 
 ## Audience
 

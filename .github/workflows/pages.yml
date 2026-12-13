@@ -53,6 +53,7 @@ jobs:
           test -f public/slides/index.html
           test -f public/ontology-engineering/index.html
           test -f public/bisemweb-2026/index.html
+          test -f public/hands-on-slides/index.html
           test -f public/quiz/index.html
           ls public/downloads/*.pptx
 

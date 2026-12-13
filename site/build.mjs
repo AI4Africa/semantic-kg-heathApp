@@ -5,6 +5,7 @@
 //     slides/                    Slidev deck of the talk (SPA, hash routing)
 //     ontology-engineering/      Slidev deck of the ontology engineering course
 //     bisemweb-2026/             Slidev welcome deck of the BI&SemWeb 2026 event
+//     hands-on-slides/           Slidev deck of the hands-on session
 //     quiz/                      interactive quiz on that course (static, copied as is)
 //     downloads/                 PowerPoint versions of the decks (made by `npm run pptx` in slides/)
 //     reports/…, research-notes/…, hands-on/…
@@ -40,6 +41,7 @@ const DECKS = [
   { entry: 'slides.md', out: 'slides' },
   { entry: 'ontology-engineering.md', out: 'ontology-engineering' },
   { entry: 'bisemweb-welcome.md', out: 'bisemweb-2026' },
+  { entry: 'hands-on.md', out: 'hands-on-slides' },
 ]
 // Static folders copied as they are.
 const STATIC_DIRS = ['quiz', 'downloads']
@@ -281,6 +283,7 @@ function landing(docs, hasHandsOn, files) {
     r1 && card(r1.pageOut, 'Report · October 2026, addendum December 2026', 'Healthcare semantic interoperability and knowledge graphs', 'The global state of the art and the African context: standards, terminologies, biomedical and scholarly KGs, LLMs, policy, and a research agenda for Africa.'),
     r2 && card(r2.pageOut, 'Extended edition', 'With the ARIMA and Episciences journals', 'The same report plus a full harvest of ARIMA (281 papers) and the Episciences library (8,328 records): where African semantic-health work is, and is not, published.'),
     hasHandsOn && card('hands-on/index.html', 'Half-day session', 'Hands-on: Linked Data for eHealth', 'A crash course on RDF and SPARQL with medical examples, then practical queries on open SPARQL endpoints such as Wikidata and UniProt.'),
+    hasHandsOn && card('hands-on-slides/', 'Slides · 3-hour session', 'Hands-on slides', 'The slides to present the session: the crash course, the eHealth context, the patient-record examples and the 15 SPARQL exercises, each with its query, a Run link and the expected result.'),
   ].filter(Boolean).join('\n')
 
   const groupNotes = () => {
