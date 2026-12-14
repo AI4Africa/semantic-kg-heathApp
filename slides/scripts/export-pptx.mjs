@@ -24,6 +24,7 @@ const FILES = [
   { deck: 'bisemweb-welcome.md', file: 'bisemweb-2026-welcome.pptx', clicks: false },
   { deck: 'bisemweb-welcome.md', file: 'bisemweb-2026-welcome-map-steps.pptx', clicks: true },
   { deck: 'ontology-engineering.md', file: 'ontology-engineering-course.pptx', clicks: false },
+  { deck: 'hands-on.md', file: 'hands-on-linked-data-sparql.pptx', clicks: false },
 ]
 
 const filter = process.argv[2]

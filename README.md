@@ -13,7 +13,7 @@ State-of-the-art research on healthcare semantic interoperability and knowledge 
 | [`reports/`](reports/) | The state-of-the-art report (October 2026, with a December 2026 addendum on ORKG and UniProt) and its extended edition covering the ARIMA and Episciences journals. |
 | [`research_notes/`](research_notes/) | The cited research notes behind both reports. Each note separates cited findings, inferences and gaps, and tags the confidence of each claim. |
 | [`slides/`](slides/) | Four Slidev decks: the 30-minute talk (`slides.md`, with speaker notes and timings), *Introduction to Ontology Engineering* (`ontology-engineering.md`), an English course adapted from two French courses, with health examples, the welcome deck of the BI&SemWeb 2026 event (`bisemweb-welcome.md`), and the slides of the hands-on session (`hands-on.md`). |
-| [`downloads/`](downloads/) | PowerPoint versions of the welcome deck and the course, with speaker notes, generated from the decks with `npm run pptx` (see [`slides/README.md`](slides/README.md)). |
+| [`downloads/`](downloads/) | PowerPoint versions of the welcome deck, the course and the hands-on slides, with speaker notes, generated from the decks with `npm run pptx` (see [`slides/README.md`](slides/README.md)). |
 | [`quiz/`](quiz/) | A 20-question interactive quiz on the ontology engineering course, as a single HTML page. Every answer is explained, with a link to its slide. |
 | [`hands-on/`](hands-on/) | A half-day hands-on session: a Linked Data crash course, why it matters in eHealth, medical examples, and practical SPARQL on open endpoints. |
 | [`site/`](site/) | The script that builds the published website. |

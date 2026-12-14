@@ -53,6 +53,8 @@ const DOWNLOADS = [
     text: 'The same deck, with the map slide repeated for each click: the venues appear one edition at a time, as in the browser.' },
   { file: 'ontology-engineering-course.pptx', title: 'Introduction to Ontology Engineering',
     text: 'The four-part course, with health examples throughout.' },
+  { file: 'hands-on-linked-data-sparql.pptx', title: 'Hands-on: Linked Data and SPARQL for health data',
+    text: 'The slides of the 3-hour session, with the 15 SPARQL exercises; the speaker notes give the answers. The Run links work in the browser version only.' },
 ]
 const SKIP = new Set(['.DS_Store', 'node_modules', '__pycache__', '.venv', 'venv', '.ipynb_checkpoints'])
 const BOILERPLATE_HEADINGS = new Set(['Takeaway', 'Cited Findings', 'Inferences', 'Gaps'])
