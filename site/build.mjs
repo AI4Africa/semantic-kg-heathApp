@@ -7,6 +7,7 @@
 //     bisemweb-2026/             Slidev welcome deck of the BI&SemWeb 2026 event
 //     hands-on-slides/           Slidev deck of the hands-on session
 //     quiz/                      interactive quiz on that course (static, copied as is)
+//     spatial-epi-quiz/          interactive quiz on the BI&SemWeb 2026 spatial epidemiology workshop (static)
 //     downloads/                 PowerPoint versions of the decks (made by `npm run pptx` in slides/)
 //     reports/…, research-notes/…, hands-on/…
 //                                Markdown rendered to HTML, plus the raw files
@@ -44,7 +45,7 @@ const DECKS = [
   { entry: 'hands-on.md', out: 'hands-on-slides' },
 ]
 // Static folders copied as they are.
-const STATIC_DIRS = ['quiz', 'downloads']
+const STATIC_DIRS = ['quiz', 'spatial-epi-quiz', 'downloads']
 // Files of downloads/ listed on the landing page, in order. Missing files are left out.
 const DOWNLOADS = [
   { file: 'healthcare-semantic-interoperability-talk.pptx', title: 'Semantic Interoperability &amp; Knowledge Graphs for Healthcare',
@@ -318,6 +319,7 @@ function landing(docs, hasHandsOn, files) {
     card('slides/', '30-minute talk', 'Slides', 'The talk in the browser. Use the arrow keys to move, <kbd>o</kbd> for the overview and <kbd>p</kbd> for presenter mode with speaker notes.'),
     card('ontology-engineering/', 'Course · 36 slides', 'Introduction to Ontology Engineering', 'From data to knowledge, the Web of Data, ontologies and knowledge graphs, and the methods to build them (NeOn, LOT, SAMOD, ACIMOV), with health examples throughout.'),
     card('quiz/', 'Interactive · 20 questions', 'Quiz: test yourself', 'Twenty questions on the ontology engineering course. Every answer is explained, with a link back to its slide.'),
+    card('spatial-epi-quiz/', 'BI&amp;SemWeb 2026 · 15 questions', 'Quiz: spatial epidemiology in R', 'Fifteen questions on the workshop by Anwar Musah (UCL): RStudio, mapping malaria prevalence in Nigeria with sf and tmap, and clusters with Moran’s I. Scan its QR code to take it on a phone.'),
     r1 && card(r1.pageOut, 'Report · October 2026, addendum December 2026', 'Healthcare semantic interoperability and knowledge graphs', 'The global state of the art and the African context: standards, terminologies, biomedical and scholarly KGs, LLMs, policy, and a research agenda for Africa.'),
     r2 && card(r2.pageOut, 'Extended edition', 'With the ARIMA and Episciences journals', 'The same report plus a full harvest of ARIMA (281 papers) and the Episciences library (8,328 records): where African semantic-health work is, and is not, published.'),
     hasHandsOn && card('hands-on/index.html', 'Half-day session', 'Hands-on: Linked Data for eHealth', 'A crash course on RDF and SPARQL with medical examples, then practical queries on open SPARQL endpoints such as Wikidata and UniProt.'),

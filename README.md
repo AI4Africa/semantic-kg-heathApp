@@ -15,6 +15,7 @@ State-of-the-art research on healthcare semantic interoperability and knowledge 
 | [`slides/`](slides/) | Four Slidev decks: the 30-minute talk (`slides.md`, with speaker notes and timings), *Introduction to Ontology Engineering* (`ontology-engineering.md`), an English course adapted from two French courses, with health examples, the welcome deck of the BI&SemWeb 2026 event (`bisemweb-welcome.md`), and the slides of the hands-on session (`hands-on.md`). |
 | [`downloads/`](downloads/) | PowerPoint versions of the talk, the welcome deck, the course and the hands-on slides, with speaker notes, generated from the decks with `npm run pptx` (see [`slides/README.md`](slides/README.md)). |
 | [`quiz/`](quiz/) | A 20-question interactive quiz on the ontology engineering course, as a single HTML page. Every answer is explained, with a link to its slide. |
+| [`spatial-epi-quiz/`](spatial-epi-quiz/) | A 15-question interactive quiz on the BI&SemWeb 2026 workshop *Introduction to Spatial Epidemiology in R* (Anwar Musah, UCL), with a QR code (`qr.svg`) that opens it on a phone. Every answer links back to the workshop materials. |
 | [`hands-on/`](hands-on/) | A half-day hands-on session: a Linked Data crash course, why it matters in eHealth, medical examples, and practical SPARQL on open endpoints. |
 | [`site/`](site/) | The script that builds the published website. |
 
@@ -28,6 +29,7 @@ The site is built by GitHub Actions ([`.github/workflows/pages.yml`](.github/wor
 - `/bisemweb-2026/` — the BI&SemWeb 2026 welcome deck (8th edition, Yenagoa, 15–17 December 2026)
 - `/hands-on-slides/` — the slides of the hands-on session, with the 15 SPARQL exercises
 - `/quiz/` — the quiz on the course
+- `/spatial-epi-quiz/` — the quiz on the spatial epidemiology workshop, with its QR code
 - `/downloads/…` — the PowerPoint files, listed under **Downloads** on the landing page
 - `/reports/…`, `/research_notes/…`, `/hands-on/…` — the Markdown files rendered as web pages, with the raw files alongside
 
@@ -58,5 +60,6 @@ npm run dev:hands-on   # the hands-on session
 ```
 
 The quiz needs no build: open [`quiz/index.html`](quiz/index.html) in a browser. Its links to the slides point to the published course (`../ontology-engineering/`), so they work on the built site.
+The same goes for [`spatial-epi-quiz/index.html`](spatial-epi-quiz/index.html). Its QR code encodes the published address, https://ai4africa.github.io/semantic-kg-heathApp/spatial-epi-quiz/; to regenerate it, run `renderSVG(url, { ecc: 'M', border: 2 })` from the `uqr` package (in `slides/node_modules`) and save the result as `qr.svg`.
 
 See [`slides/README.md`](slides/README.md) for PDF and PowerPoint export and the shared footer logo.
