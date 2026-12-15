@@ -101,7 +101,11 @@ Next steps: pick one mapping in your own system and write it as a SKOS or SSSOM 
 - [ ] Tell participants in advance that all patient data is fictitious, and that they must not paste real patient data into public query services.
 - [ ] Keep the exercises in pairs. Ask early finishers to try the "Try next" line.
 
-**Known issues at the time of writing (2 December 2026)**
-- The OCL API (home of CIEL) refused anonymous requests, so there is no live CIEL query and no CIEL code in the mapping files.
-- Wikidata has gaps and at least one malformed value (HIV/AIDS ICD-10). This is useful to discuss, not a bug in the exercises.
-- The "Run" links for Wikidata and UniProt open the right web page; we could only check HTTP 200 from the command line, not that the query appears in the editor. Test one in a browser first.
+**Known issues (written 2 December 2026, re-checked 15 December 2026)**
+- **Wikidata is moving to a new query service.** [query-next.wikidata.org](https://query-next.wikidata.org/), based on QLever, opened on 23 November 2026, and query.wikidata.org now shows a banner about the move. The banner says the old address "will soon redirect" to the new one, and that queries will need updating; the queries in this session do not. Tell participants about the banner before they open the first Run link.
+  - The exercises still use the old service. The [migration guide](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate) keeps it available until 30 June 2027, with possible slowdowns from February 2027.
+  - The six Wikidata queries and exercise 13 (federated, to UniProt) also run on the new service, unchanged, and faster. On 15 December six of these seven gave the same rows on both services; Rwanda gave 58 rows on the new one instead of 59.
+  - **Fallback** if query.wikidata.org is slow or down: in a Run link, replace `query.wikidata.org` with `query-next.wikidata.org`; the query opens the same way. For `run_queries.py`, change the `# endpoint:` line of the query to `https://query-next.wikidata.org/sparql` (`make_run_links.py` only knows the old address, so do not regenerate the links after that change).
+- The OCL API (home of CIEL) refuses anonymous requests (HTTP 403 on 15 December), so there is no live CIEL query and no CIEL code in the mapping files.
+- Wikidata has gaps and at least one malformed value (HIV/AIDS ICD-10, `B2424.`). This is useful to discuss, not a bug in the exercises.
+- The "Run" links work in a browser (checked on 15 December). Wikidata opens the query in its editor: press the blue Run button. UniProt and ORKG show a table of results, and MeSH returns the results as JSON.
