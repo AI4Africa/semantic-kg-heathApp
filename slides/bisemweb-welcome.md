@@ -165,7 +165,7 @@ The four key topics, as on the flyer.
 </BswFrame>
 
 <!--
-Seven featured speakers, as on the speaker page of www.bisemweb.fr (read 15 December 2026). Photos from the 2026 flyer; Renato Fabbri, added online after the flyer, is shown with his initials. Talks, days and modes (onsite, online) from the online programme, updated 13 December 2026.
+Seven featured speakers, as on the speaker page of www.bisemweb.fr (read 15 December 2026), with the photos from that page. Talks, days and modes (onsite, online) from the online programme, updated 13 December 2026.
 -->
 
 ---
