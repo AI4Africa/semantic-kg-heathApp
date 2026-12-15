@@ -35,7 +35,7 @@ The "Run" links are generated from the `.rq` files by [`make_run_links.py`](make
 
 - **Goal.** Count how many Wikidata items carry an ICD-11 (MMS) code.
 - **Hints.** `COUNT` is an aggregate: it turns many rows into one number. `wdt:P7329` is the property "ICD-11 ID (MMS)".
-- **Expected result.** One row, one column `withIcd11`, a number in the thousands (8195 on 2 Dec 2026).
+- **Expected result.** One row, one column `withIcd11`, a number in the thousands (8197 on 15 Dec 2026).
 - **Run.** <!-- RUN wikidata/01-count-icd11-diseases -->[▶ Run](https://query.wikidata.org/#SELECT%20%28COUNT%28%3Fdisease%29%20AS%20%3FwithIcd11%29%20WHERE%20%7B%0A%20%20%3Fdisease%20wdt%3AP7329%20%3Ficd11mms%20.%20%20%20%23%20P7329%20%3D%20ICD-11%20ID%20%28MMS%29%0A%7D%0A)<!-- /RUN --> · solution: [`queries/wikidata/01-count-icd11-diseases.rq`](queries/wikidata/01-count-icd11-diseases.rq)
 - **Try next.** Change `P7329` to `P494` (ICD-10). Which count is larger? Why might that be?
 
@@ -74,9 +74,9 @@ The "Run" links are generated from the `.rq` files by [`make_run_links.py`](make
 ### Exercise 6 · Hospitals in Rwanda on a map (Medium)
 
 - **Goal.** Plot Rwandan hospitals that have coordinates.
-- **Hints.** `wdt:P31/wdt:P279*` is a property path: "instance of hospital or any subclass of hospital". The line `#defaultView:Map` tells Wikidata to draw a map. Click the Map view after the query runs.
+- **Hints.** `wdt:P31/wdt:P279*` is a property path: "instance of hospital or any subclass of hospital". The line `#defaultView:Map` tells Wikidata to draw a map. Click the Map view after the query runs. `DISTINCT` removes duplicate rows: a hospital typed both "hospital" and "district hospital" matches the path twice.
 - **Expected result.** About 59 rows with a `coord` column (a `Point(longitude latitude)` value). The map shows markers across Rwanda.
-- **Run.** <!-- RUN wikidata/06-hospitals-rwanda-map -->[▶ Run](https://query.wikidata.org/#%23defaultView%3AMap%0ASELECT%20%3Fhospital%20%3FhospitalLabel%20%3Fcoord%20WHERE%20%7B%0A%20%20%3Fhospital%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ16917%20%3B%20%20%20%23%20instance%20of%20hospital%20%28or%20a%20subclass%29%0A%20%20%20%20%20%20%20%20%20%20%20%20wdt%3AP17%20wd%3AQ1037%20%3B%20%20%20%20%20%20%20%20%20%20%20%20%20%20%23%20country%3A%20Rwanda%0A%20%20%20%20%20%20%20%20%20%20%20%20wdt%3AP625%20%3Fcoord%20.%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%23%20coordinates%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Cfr%22.%20%7D%0A%7D%0ALIMIT%20200%0A)<!-- /RUN --> · solution: [`queries/wikidata/06-hospitals-rwanda-map.rq`](queries/wikidata/06-hospitals-rwanda-map.rq)
+- **Run.** <!-- RUN wikidata/06-hospitals-rwanda-map -->[▶ Run](https://query.wikidata.org/#%23defaultView%3AMap%0ASELECT%20DISTINCT%20%3Fhospital%20%3FhospitalLabel%20%3Fcoord%20WHERE%20%7B%0A%20%20%3Fhospital%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ16917%20%3B%20%20%20%23%20instance%20of%20hospital%20%28or%20a%20subclass%29%0A%20%20%20%20%20%20%20%20%20%20%20%20wdt%3AP17%20wd%3AQ1037%20%3B%20%20%20%20%20%20%20%20%20%20%20%20%20%20%23%20country%3A%20Rwanda%0A%20%20%20%20%20%20%20%20%20%20%20%20wdt%3AP625%20%3Fcoord%20.%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%23%20coordinates%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Cfr%22.%20%7D%0A%7D%0ALIMIT%20200%0A)<!-- /RUN --> · solution: [`queries/wikidata/06-hospitals-rwanda-map.rq`](queries/wikidata/06-hospitals-rwanda-map.rq)
 - **Try next.** Change `wd:Q1037` to another country: `wd:Q117` (Ghana), `wd:Q114` (Kenya). Compare how many hospitals each has.
 
 ### Exercise 7 · The HBB protein and its diseases (Easy)
@@ -146,9 +146,9 @@ The "Run" links are generated from the `.rq` files by [`make_run_links.py`](make
 ### Exercise 15 · ORKG: papers on malaria (Easy)
 
 - **Goal.** Find research papers in the Open Research Knowledge Graph whose title contains "malaria".
-- **Hints.** ORKG stores papers as RDF resources of class `orkgc:Paper`. This is a text match, so some results will be loosely related.
-- **Expected result.** 10 rows with a paper IRI and a title.
-- **Run.** <!-- RUN orkg/01-malaria-papers -->[▶ Run](https://orkg.org/triplestore/sparql?query=PREFIX%20orkgc%3A%20%3Chttp%3A%2F%2Forkg.org%2Forkg%2Fclass%2F%3E%0APREFIX%20rdfs%3A%20%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT%20%3Fpaper%20%3Ftitle%20WHERE%20%7B%0A%20%20%3Fpaper%20a%20orkgc%3APaper%20%3B%0A%20%20%20%20%20%20%20%20%20rdfs%3Alabel%20%3Ftitle%20.%0A%20%20FILTER%28CONTAINS%28LCASE%28%3Ftitle%29%2C%20%22malaria%22%29%29%0A%7D%0ALIMIT%2010%0A&format=text%2Fhtml)<!-- /RUN --> · solution: [`queries/orkg/01-malaria-papers.rq`](queries/orkg/01-malaria-papers.rq)
+- **Hints.** ORKG stores papers as RDF resources of class `orkgc:Paper`. This is a text match, so some results will be loosely related. `ORDER BY ?title` keeps the list stable: without it, `LIMIT 10` returns any 10 matches, which change as papers are added.
+- **Expected result.** 10 rows with a paper IRI and a title, sorted by title. The first title starts with a space, so it sorts before "A…": a small data-quality problem.
+- **Run.** <!-- RUN orkg/01-malaria-papers -->[▶ Run](https://orkg.org/triplestore/sparql?query=PREFIX%20orkgc%3A%20%3Chttp%3A%2F%2Forkg.org%2Forkg%2Fclass%2F%3E%0APREFIX%20rdfs%3A%20%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT%20%3Fpaper%20%3Ftitle%20WHERE%20%7B%0A%20%20%3Fpaper%20a%20orkgc%3APaper%20%3B%0A%20%20%20%20%20%20%20%20%20rdfs%3Alabel%20%3Ftitle%20.%0A%20%20FILTER%28CONTAINS%28LCASE%28%3Ftitle%29%2C%20%22malaria%22%29%29%0A%7D%0AORDER%20BY%20%3Ftitle%0ALIMIT%2010%0A&format=text%2Fhtml)<!-- /RUN --> · solution: [`queries/orkg/01-malaria-papers.rq`](queries/orkg/01-malaria-papers.rq)
 - **Try next.** Try "sickle" or "tuberculosis". Open a paper IRI in the browser to see its page.
 
 ## 4. Run everything from Python (optional)

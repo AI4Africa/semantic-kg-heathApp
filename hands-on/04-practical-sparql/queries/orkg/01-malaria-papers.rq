@@ -2,8 +2,9 @@
 # endpoint: https://orkg.org/triplestore/sparql
 # shows: The Open Research Knowledge Graph stores papers as RDF. A simple title search with CONTAINS.
 #        This is a text match, not a semantic search, so expect some noise.
+#        ORDER BY keeps the list stable: without it, LIMIT returns any 10 matches.
 # expected rows: 10
-# date tested: 2026-12-02
+# date tested: 2026-12-15
 PREFIX orkgc: <http://orkg.org/orkg/class/>
 PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?paper ?title WHERE {
@@ -11,4 +12,5 @@ SELECT ?paper ?title WHERE {
          rdfs:label ?title .
   FILTER(CONTAINS(LCASE(?title), "malaria"))
 }
+ORDER BY ?title
 LIMIT 10

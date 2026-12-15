@@ -106,8 +106,19 @@ async function walk(dir) {
 
 async function exists(p) { try { await fs.access(p); return true } catch { return false } }
 
+// Folders with files but no README.md (and not a section's top folder). GitHub Pages shows no
+// folder contents, so each gets a generated index.html listing its files, and links such as
+// [results/](results/) point there.
+function listingDirs(files) {
+  const dirs = new Set()
+  for (const f of files) {
+    for (let d = path.posix.dirname(f); d !== '.' && !SECTIONS.some(s => s.dir === d); d = path.posix.dirname(d)) dirs.add(d)
+  }
+  return new Set([...dirs].filter(d => !files.includes(`${d}/README.md`)))
+}
+
 // Map a relative link found in srcRel to its location in the built site.
-function mapLink(href, srcRel, pageOut, sources) {
+function mapLink(href, srcRel, pageOut, sources, listings) {
   if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(href)) return href
   const [target, frag] = href.split('#')
   if (!target) return href
@@ -123,6 +134,7 @@ function mapLink(href, srcRel, pageOut, sources) {
   if (sources.has(`${asDir}/README.md`)) return rel(pageOut, outPath(`${asDir}/README.md`, { asHtml: true })) + hash
   const section = SECTIONS.find(s => asDir === s.dir)
   if (section) return rel(pageOut, 'index.html') + `#${section.id}`
+  if (listings.has(asDir)) return rel(pageOut, `${outPath(asDir)}/index.html`) + hash
   if (sources.has(resolved)) return rel(pageOut, outPath(resolved)) + hash
   return href
 }
@@ -189,6 +201,7 @@ async function main() {
 
   const files = (await Promise.all(SECTIONS.map(s => walk(s.dir)))).flat()
   const sources = new Set(files)
+  const listings = listingDirs(files)
   const hasHandsOn = sources.has('hands-on/README.md')
   const docs = []
 
@@ -204,7 +217,7 @@ async function main() {
     const marked = new Marked({ gfm: true })
     marked.use(gfmHeadingId(), {
       walkTokens(tok) {
-        if ((tok.type === 'link' || tok.type === 'image') && tok.href) tok.href = mapLink(tok.href, srcRel, pageOut, sources)
+        if ((tok.type === 'link' || tok.type === 'image') && tok.href) tok.href = mapLink(tok.href, srcRel, pageOut, sources, listings)
       },
     })
     const html = badges(marked.parse(md))
@@ -217,6 +230,27 @@ async function main() {
     const footer = `Source: <code>${esc(srcRel)}</code> · <a href="${srcLink}">Markdown</a> · ${buildInfo()}`
     await fs.writeFile(path.join(OUT, pageOut), page({ title, pageOut, body: `<article class="doc">${html}</article>`, toc, hasHandsOn, footer }))
     docs.push({ srcRel, pageOut, title, heading, section: srcRel.split('/')[0] })
+  }
+
+  // File lists for the folders without a README (see listingDirs).
+  const pageOfDir = d => sources.has(`${d}/README.md`) ? outPath(`${d}/README.md`, { asHtml: true }) : `${outPath(d)}/index.html`
+  for (const dir of [...listings].sort()) {
+    const pageOut = `${outPath(dir)}/index.html`
+    const subdirs = [...listings, ...files.filter(f => /\/README\.md$/i.test(f)).map(f => path.posix.dirname(f))]
+      .filter(d => path.posix.dirname(d) === dir)
+    const own = files.filter(f => path.posix.dirname(f) === dir)
+    const item = (href, label) => `<li><a href="${esc(href)}"><code>${esc(label)}</code></a></li>`
+    const items = [
+      ...[...new Set(subdirs)].sort().map(d => item(rel(pageOut, pageOfDir(d)), `${path.posix.basename(d)}/`)),
+      ...own.map(f => item(rel(pageOut, /\.md$/i.test(f) ? outPath(f, { asHtml: true }) : outPath(f)), path.posix.basename(f))),
+    ]
+    const parent = path.posix.dirname(dir)
+    const up = SECTIONS.some(s => s.dir === parent) && !sources.has(`${parent}/README.md`)
+      ? rel(pageOut, 'index.html') + `#${SECTIONS.find(s => s.dir === parent).id}` : rel(pageOut, pageOfDir(parent))
+    await fs.writeFile(path.join(OUT, pageOut), page({
+      title: `${dir}/`, pageOut, hasHandsOn, footer: `Folder: <code>${esc(dir)}/</code> · ${buildInfo()}`,
+      body: `<article class="doc"><h1><code>${esc(dir)}/</code></h1><p>${items.length} item${items.length === 1 ? '' : 's'} in this folder. <a href="${esc(up)}">Up one level</a>.</p><ul>${items.join('')}</ul></article>`,
+    }))
   }
 
   for (const dir of STATIC_DIRS) {

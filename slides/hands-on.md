@@ -1384,15 +1384,15 @@ SELECT (COUNT(?disease) AS ?withIcd11) WHERE {
 <div class="col-span-5 ho-side">
 <p><b>Goal.</b> Count how many Wikidata items carry an ICD-11 (MMS) code.</p>
 <p><b>Hints.</b> <code>COUNT</code> is an aggregate: it turns many rows into one number. <code>wdt:P7329</code> is the property "ICD-11 ID (MMS)".</p>
-<p><b>Expected.</b> One row, one column <code>withIcd11</code>, a number in the thousands (8195 on 2 Dec 2026).</p>
-<table class="ho-res"><thead><tr><th>withIcd11</th></tr></thead><tbody><tr><td>8195</td></tr></tbody></table><div class="ho-more">Saved result, 2 December 2026</div>
+<p><b>Expected.</b> One row, one column <code>withIcd11</code>, a number in the thousands (8197 on 15 Dec 2026).</p>
+<table class="ho-res"><thead><tr><th>withIcd11</th></tr></thead><tbody><tr><td>8197</td></tr></tbody></table><div class="ho-more">Saved result, 15 December 2026</div>
 <p><b>Try next.</b> Change <code>P7329</code> to <code>P494</code> (ICD-10). Which count is larger? Why might that be?</p>
 </div>
 </div>
 
 <!--
 Count the diseases that have an ICD-11 code (Easy). Endpoint: https://query.wikidata.org/sparql
-Expected on 2 December 2026: One row, one column `withIcd11`, a number in the thousands (8195 on 2 Dec 2026).
+Expected on 15 December 2026: One row, one column `withIcd11`, a number in the thousands (8197 on 15 Dec 2026).
 If the endpoint is down, open results/wikidata-01-count-icd11-diseases.csv (1 row) and discuss it instead.
 -->
 
@@ -1579,7 +1579,7 @@ title: "Exercise 6 · Hospitals in Rwanda on a map"
 
 ```sparql
 #defaultView:Map
-SELECT ?hospital ?hospitalLabel ?coord WHERE {
+SELECT DISTINCT ?hospital ?hospitalLabel ?coord WHERE {
   ?hospital wdt:P31/wdt:P279* wd:Q16917 ;   # instance of hospital (or a subclass)
             wdt:P17 wd:Q1037 ;              # country: Rwanda
             wdt:P625 ?coord .               # coordinates
@@ -1592,20 +1592,20 @@ LIMIT 200
 <div class="grid grid-cols-2 gap-6 mt-2 ho-side">
 <div>
 <p><b>Goal.</b> Plot Rwandan hospitals that have coordinates.</p>
-<p><b>Hints.</b> <code>wdt:P31/wdt:P279*</code> is a property path: "instance of hospital or any subclass of hospital". The line <code>#defaultView:Map</code> tells Wikidata to draw a map. Click the Map view after the query runs.</p>
-<a class="ho-run" href="https://query.wikidata.org/#%23defaultView%3AMap%0ASELECT%20%3Fhospital%20%3FhospitalLabel%20%3Fcoord%20WHERE%20%7B%0A%20%20%3Fhospital%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ16917%20%3B%20%20%20%23%20instance%20of%20hospital%20%28or%20a%20subclass%29%0A%20%20%20%20%20%20%20%20%20%20%20%20wdt%3AP17%20wd%3AQ1037%20%3B%20%20%20%20%20%20%20%20%20%20%20%20%20%20%23%20country%3A%20Rwanda%0A%20%20%20%20%20%20%20%20%20%20%20%20wdt%3AP625%20%3Fcoord%20.%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%23%20coordinates%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Cfr%22.%20%7D%0A%7D%0ALIMIT%20200%0A" target="_blank" rel="noopener">▶ Run on Wikidata</a>
+<p><b>Hints.</b> <code>wdt:P31/wdt:P279*</code> is a property path: "instance of hospital or any subclass of hospital". The line <code>#defaultView:Map</code> tells Wikidata to draw a map. Click the Map view after the query runs. <code>DISTINCT</code> removes duplicate rows: a hospital typed both "hospital" and "district hospital" matches the path twice.</p>
+<a class="ho-run" href="https://query.wikidata.org/#%23defaultView%3AMap%0ASELECT%20DISTINCT%20%3Fhospital%20%3FhospitalLabel%20%3Fcoord%20WHERE%20%7B%0A%20%20%3Fhospital%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ16917%20%3B%20%20%20%23%20instance%20of%20hospital%20%28or%20a%20subclass%29%0A%20%20%20%20%20%20%20%20%20%20%20%20wdt%3AP17%20wd%3AQ1037%20%3B%20%20%20%20%20%20%20%20%20%20%20%20%20%20%23%20country%3A%20Rwanda%0A%20%20%20%20%20%20%20%20%20%20%20%20wdt%3AP625%20%3Fcoord%20.%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%23%20coordinates%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Cfr%22.%20%7D%0A%7D%0ALIMIT%20200%0A" target="_blank" rel="noopener">▶ Run on Wikidata</a>
 <div class="ho-sol">solution: <code>queries/wikidata/06-hospitals-rwanda-map.rq</code></div>
 </div>
 <div>
 <p><b>Expected.</b> About 59 rows with a <code>coord</code> column (a <code>Point(longitude latitude)</code> value). The map shows markers across Rwanda.</p>
-<table class="ho-res"><thead><tr><th>hospitalLabel</th><th>coord</th></tr></thead><tbody><tr><td>Mibilizi district hospital</td><td>Point(28.9537978 -2.5682911)</td></tr><tr><td>Rwanda Military Hospital</td><td>Point(30.169013 -1.976485)</td></tr><tr><td>University Teaching Hospital of Kigali (CHUK)</td><td>Point(30.06053 -1.955594)</td></tr></tbody></table><div class="ho-more">Saved result, 2 December 2026: first 3 of 59 rows</div>
+<table class="ho-res"><thead><tr><th>hospitalLabel</th><th>coord</th></tr></thead><tbody><tr><td>BAHO International hospital.</td><td>Point(30.0534183 -1.9524793)</td></tr><tr><td>University Teaching Hospital of Kigali (CHUK)</td><td>Point(30.06053 -1.955594)</td></tr><tr><td>Kibagabaga District Hospital</td><td>Point(30.1105959 -1.930651)</td></tr></tbody></table><div class="ho-more">Saved result, 15 December 2026: first 3 of 59 rows</div>
 <p><b>Try next.</b> Change <code>wd:Q1037</code> to another country: <code>wd:Q117</code> (Ghana), <code>wd:Q114</code> (Kenya). Compare how many hospitals each has.</p>
 </div>
 </div>
 
 <!--
 Hospitals in Rwanda on a map (Medium). Endpoint: https://query.wikidata.org/sparql
-Expected on 2 December 2026: About 59 rows with a `coord` column (a `Point(longitude latitude)` value). The map shows markers across Rwanda.
+Expected on 15 December 2026: About 59 rows with a `coord` column (a `Point(longitude latitude)` value). The map shows markers across Rwanda.
 If the endpoint is down, open results/wikidata-06-hospitals-rwanda-map.csv (59 rows) and discuss it instead.
 -->
 
@@ -1985,25 +1985,26 @@ SELECT ?paper ?title WHERE {
          rdfs:label ?title .
   FILTER(CONTAINS(LCASE(?title), "malaria"))
 }
+ORDER BY ?title
 LIMIT 10
 ```
 
-<a class="ho-run" href="https://orkg.org/triplestore/sparql?query=PREFIX%20orkgc%3A%20%3Chttp%3A%2F%2Forkg.org%2Forkg%2Fclass%2F%3E%0APREFIX%20rdfs%3A%20%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT%20%3Fpaper%20%3Ftitle%20WHERE%20%7B%0A%20%20%3Fpaper%20a%20orkgc%3APaper%20%3B%0A%20%20%20%20%20%20%20%20%20rdfs%3Alabel%20%3Ftitle%20.%0A%20%20FILTER%28CONTAINS%28LCASE%28%3Ftitle%29%2C%20%22malaria%22%29%29%0A%7D%0ALIMIT%2010%0A&format=text%2Fhtml" target="_blank" rel="noopener">▶ Run on ORKG</a>
+<a class="ho-run" href="https://orkg.org/triplestore/sparql?query=PREFIX%20orkgc%3A%20%3Chttp%3A%2F%2Forkg.org%2Forkg%2Fclass%2F%3E%0APREFIX%20rdfs%3A%20%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT%20%3Fpaper%20%3Ftitle%20WHERE%20%7B%0A%20%20%3Fpaper%20a%20orkgc%3APaper%20%3B%0A%20%20%20%20%20%20%20%20%20rdfs%3Alabel%20%3Ftitle%20.%0A%20%20FILTER%28CONTAINS%28LCASE%28%3Ftitle%29%2C%20%22malaria%22%29%29%0A%7D%0AORDER%20BY%20%3Ftitle%0ALIMIT%2010%0A&format=text%2Fhtml" target="_blank" rel="noopener">▶ Run on ORKG</a>
 <div class="ho-sol">solution: <code>queries/orkg/01-malaria-papers.rq</code></div>
 
 </div>
 <div class="col-span-5 ho-side">
 <p><b>Goal.</b> Find research papers in the Open Research Knowledge Graph whose title contains "malaria".</p>
-<p><b>Hints.</b> ORKG stores papers as RDF resources of class <code>orkgc:Paper</code>. This is a text match, so some results will be loosely related.</p>
-<p><b>Expected.</b> 10 rows with a paper IRI and a title.</p>
-<table class="ho-res"><thead><tr><th>title</th></tr></thead><tbody><tr><td>On the Delayed Ross–Macdonald Model for Malaria Transmission</td></tr><tr><td>Modelling the impact of drug resistance in malaria transmission and its optimal control analysis</td></tr><tr><td>Optimal control strategies and cost-effectiveness analysis of a malaria model</td></tr></tbody></table><div class="ho-more">Saved result, 2 December 2026: first 3 of 10 rows</div>
+<p><b>Hints.</b> ORKG stores papers as RDF resources of class <code>orkgc:Paper</code>. This is a text match, so some results will be loosely related. <code>ORDER BY</code> keeps the list stable: without it, <code>LIMIT 10</code> returns any 10 matches.</p>
+<p><b>Expected.</b> 10 rows, sorted by title. The first title starts with a space, so it sorts before "A…".</p>
+<table class="ho-res"><thead><tr><th>title</th></tr></thead><tbody><tr><td>Single-cell RNA-seq and computational analysis using temporal mixture modelling resolves Th1/Tfh fate bifurcation in malaria</td></tr><tr><td>A deep architecture based on attention mechanisms for effective end-to-end detection of early and mature malaria parasites in a realistic scenario</td></tr><tr><td>A mathematical model for the dynamics and control of malaria in Nigeria</td></tr></tbody></table><div class="ho-more">Saved result, 15 December 2026: first 3 of 10 rows</div>
 <p><b>Try next.</b> Try "sickle" or "tuberculosis". Open a paper IRI in the browser to see its page.</p>
 </div>
 </div>
 
 <!--
 ORKG: papers on malaria (Easy). Endpoint: https://orkg.org/triplestore/sparql
-Expected on 2 December 2026: 10 rows with a paper IRI and a title.
+Expected on 15 December 2026: 10 rows with a paper IRI and a title, sorted by title (the first title starts with a space, a small data-quality problem).
 If the endpoint is down, open results/orkg-01-malaria-papers.csv (10 rows) and discuss it instead.
 -->
 
