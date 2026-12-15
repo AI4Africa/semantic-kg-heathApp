@@ -1,8 +1,9 @@
 // Facts shown in the BI&SemWeb 2026 welcome deck (bisemweb-welcome.md).
 // Edit here to update the timeline, map labels, speaker cards and programme.
 //
-// Sources (read 3 December 2026):
-//   www.bisemweb.fr: home, /prog, /speaker (2026 edition, list of previous editions);
+// Sources (read 3 December 2026, except where noted):
+//   www.bisemweb.fr: home, /speaker (2026 edition, list of previous editions);
+//   www.bisemweb.fr/prog and /speaker re-read 15 December 2026 ("Tentative programme", last updated 13 December 2026);
 //   past-edition sites: sites.google.com/view/bisemwebcri19, bisemweb20 … bisemweb25;
 //   the 2026 flyer (topics, speakers, venue).
 // Edition themes are short English renderings of the original (mostly French) titles.
@@ -29,12 +30,14 @@ export const editions = [
 
 // Photos: assets/bisemweb/speakers/<photo>.jpg (from the 2026 flyer).
 export const speakers = [
-  { name: 'Gayo Diallo', aff: 'Univ. Bordeaux, France', photo: 'diallo', day: 3, talk: 'Topic to be announced' },
+  { name: 'Gayo Diallo', aff: 'Univ. Bordeaux, France', photo: 'diallo', day: 1,
+    talk: 'Digital Health: Challenges, Opportunities and Implementation' },
   { name: 'Catherine Roussey', aff: 'INRAE, France', photo: 'roussey', day: 2, mode: 'online',
     talk: 'Introduction to semantic resources, ontologies and good practices' },
   { name: 'Ghislain Atemezing', aff: 'ERA, France', photo: 'atemezing', day: 2, mode: 'online',
-    talk: 'Ontology engineering and reasoning for healthcare' },
-  { name: 'Anwar Musah', aff: 'UCL, UK', photo: 'musah', day: 1, talk: 'Theory and hands-on session (topic to be announced)' },
+    talk: 'Building medical knowledge graphs: practical demonstration' },
+  { name: 'Anwar Musah', aff: 'UCL, UK', photo: 'musah', day: 1, mode: 'hands-on',
+    talk: 'Introduction to Spatial Epidemiology' },
   { name: 'Horace Degnonvi', aff: 'Brussels, Belgium', photo: 'degnonvi', day: 1, mode: 'onsite',
     talk: 'AI-assisted diagnosis for neglected tropical diseases and Buruli ulcer' },
   { name: 'Maruf Adewole', aff: 'Univ. Pennsylvania, USA', photo: 'adewole', day: 3, mode: 'online keynote',
@@ -43,24 +46,27 @@ export const speakers = [
     talk: 'AI tool for a health research question' },
 ]
 
-// Programme at a glance (www.bisemweb.fr/prog). Sessions run 09:00–17:00 WAT; each day ends
-// with questions and wrap-up. Times are left out on purpose: the online programme still changes.
+// Programme at a glance, from www.bisemweb.fr/prog ("Tentative programme", last updated
+// 13 December 2026; read 15 December 2026). Times are West Africa Time (WAT, UTC+1), as on the page.
+// Left out to keep three columns readable: the breaks, lunch (12:30–14:00), the short Q&A slots
+// (Day 1 10:30–11:00 discussion and break, Day 3 10:30–11:00 Q&A) and each day's 16:30–17:00
+// questions and wrap-up (on Day 3, an online Q&A with Maruf Adewole).
 export const programme = [
   { label: 'Day 1', date: 'Tuesday 15 December', sessions: [
-    { t: 'Opening and welcome', who: 'Organising committee' },
-    { t: 'AI-assisted diagnosis for neglected tropical diseases and Buruli ulcer', who: 'Horace Degnonvi', tag: 'onsite' },
-    { t: 'Theory session (topic to be announced)', who: 'Anwar Musah · UCL' },
-    { t: 'Hands-on session', who: 'Anwar Musah · UCL', tag: 'hands-on' },
+    { time: '09:00–09:10', t: 'Opening and welcome', who: 'Local organising committee' },
+    { time: '09:30–10:30', t: 'SSTIM: Building an Open Knowledge Graph for Sensory Stimulation Research and Applications', who: 'Renato Fabbri · BioSynCare / Junto Innovation Hub' },
+    { time: '11:00–12:30', t: 'Digital Health: Challenges, Opportunities and Implementation', who: 'Gayo Diallo · Univ. Bordeaux' },
+    { time: '14:00–16:30', t: 'Introduction to Spatial Epidemiology', who: 'Anwar Musah · UCL', tag: 'hands-on' },
   ] },
   { label: 'Day 2', date: 'Wednesday 16 December', sessions: [
-    { t: 'Introduction to semantic resources, ontologies and good practices', who: 'Catherine Roussey · INRAE', tag: 'online' },
-    { t: 'Ontology engineering and reasoning for healthcare', who: 'Ghislain Atemezing · ERA', tag: 'online' },
-    { t: 'Building health knowledge graphs: practical demonstration', who: 'Ghislain Atemezing · ERA', tag: 'proposed' },
-    { t: 'AI tool for a health research question', who: 'Anthony Ogundipe · Africoders', tag: 'online' },
+    { time: '09:00–10:30', t: 'Introduction to semantic resources, ontologies and good practices', who: 'Catherine Roussey · INRAE', tag: 'online' },
+    { time: '10:30–12:00', t: 'Building medical knowledge graphs: practical demonstration', who: 'Ghislain Atemezing · ERA', tag: 'online' },
+    { time: '12:00–12:30', t: 'Questions and discussion on semantic healthcare', who: 'Participant discussion', tag: 'format to be confirmed' },
+    { time: '14:00–16:30', t: 'AI tool for a health research question', who: 'Anthony Ogundipe · Africoders', tag: 'online' },
   ] },
   { label: 'Day 3', date: 'Thursday 17 December', sessions: [
-    { t: 'Session (topic to be announced)', who: 'Gayo Diallo · Univ. Bordeaux' },
-    { t: 'Session to be confirmed', who: 'Organisers' },
-    { t: 'Keynote: Building Medical AI Solutions for African Healthcare', who: 'Maruf Adewole · Univ. Pennsylvania', tag: 'online keynote' },
+    { time: '09:00–10:30', t: 'Building a Knowledge Catalog with Neo4j', who: 'Steve Jasen Zapfack · Artefact, Côte d’Ivoire' },
+    { time: '11:00–12:30', t: 'Ebola mapping response in the Democratic Republic of the Congo: Q&A', who: 'Sam Colchester', tag: 'online' },
+    { time: '14:00–16:30', t: 'Keynote: Building Medical AI Solutions for African Healthcare', who: 'Maruf Adewole · Univ. Pennsylvania', tag: 'online keynote' },
   ] },
 ]

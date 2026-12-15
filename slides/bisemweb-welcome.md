@@ -5,7 +5,7 @@ info: |
   ## BI&SemWeb 2026: welcome deck
   8th edition · 15–17 December 2026 · Bayelsa Medical University, Yenagoa, Nigeria (hybrid).
 
-  Sources: www.bisemweb.fr (home, programme and speaker pages, read 3 December 2026),
+  Sources: www.bisemweb.fr (home, programme and speaker pages, read 3 December 2026; programme re-read 15 December 2026),
   the websites of the 2019–2025 editions, and the 2026 flyer. Facts shown on the slides live in data/bisemweb.js.
 author: BI&SemWeb 2026 organisers
 keywords: BI&SemWeb, business intelligence, AI, Semantic Web, healthcare, Africa
@@ -165,7 +165,7 @@ The four key topics, as on the flyer.
 </BswFrame>
 
 <!--
-Seven featured speakers. Sessions and modes (onsite, online) from the online programme; topics marked "to be announced" were still open on 3 December 2026.
+Seven featured speakers, from the 2026 flyer. Talks, days and modes (onsite, online) from the online programme, updated 13 December 2026 and read on 15 December 2026. Horace Degnonvi's talk is from the programme of 3 December: he is no longer listed on the programme or speaker pages.
 -->
 
 ---
@@ -173,7 +173,7 @@ Seven featured speakers. Sessions and modes (onsite, online) from the online pro
 <BswFrame kicker="Programme at a glance" title="Three days of <em>talks and hands-on</em> sessions">
 <div class="pg">
   <div class="cols"><BswProgramme /></div>
-  <div class="note"><ph-clock /> 09:00–17:00 West Africa Time · each day ends with questions and wrap-up · programme subject to change: <b>www.bisemweb.fr/prog</b></div>
+  <div class="note"><ph-clock /> West Africa Time (UTC+1) · lunch 12:30–14:00 · questions and wrap-up 16:30–17:00 · tentative, updated 13 Dec 2026: <b>www.bisemweb.fr/prog</b></div>
 </div>
 </BswFrame>
 
@@ -184,7 +184,7 @@ Seven featured speakers. Sessions and modes (onsite, online) from the online pro
 </style>
 
 <!--
-Times are left out on purpose: the online programme is the reference and still changes.
+From www.bisemweb.fr/prog, "Tentative programme", last updated 13 December 2026 (read 15 December 2026). Breaks, lunch, the short Q&A slots and the daily 16:30–17:00 questions and wrap-up are left out; on Day 3 the wrap-up is an online Q&A with Maruf Adewole. The online programme stays the reference.
 -->
 
 ---

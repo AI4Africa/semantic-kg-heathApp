@@ -8,7 +8,7 @@
       </div>
       <ol>
         <li v-for="s in d.sessions" :key="s.t + s.who">
-          <div class="t">{{ s.t }}</div>
+          <div class="t"><span v-if="s.time" class="tm">{{ s.time }}</span>{{ s.t }}</div>
           <div class="w">
             {{ s.who }}
             <span v-if="s.tag" class="pill" :class="tagClass(s.tag)">{{ s.tag }}</span>
@@ -22,7 +22,7 @@
 <script setup>
 import { programme } from '../data/bisemweb.js'
 const heads = ['#2fd0c6', '#3f6fe0', '#d2426f']
-const tagClass = t => t.includes('keynote') ? 'key' : t === 'proposed' ? 'prop' : t === 'hands-on' ? 'hands' : ''
+const tagClass = t => t.includes('keynote') ? 'key' : t === 'proposed' || t.includes('to be confirmed') ? 'prop' : t === 'hands-on' ? 'hands' : ''
 </script>
 
 <style scoped>
@@ -32,8 +32,9 @@ const tagClass = t => t.includes('keynote') ? 'key' : t === 'proposed' ? 'prop' 
 .lb { font-size: 0.95rem; font-weight: 800; }
 .dt { font-size: 0.66rem; font-weight: 600; opacity: 0.92; }
 ol { list-style: none; margin: 0; padding: 0.35rem 0.85rem 0.6rem; }
-li { padding: 0.42rem 0; border-bottom: 1px dashed #dfe6f2; margin: 0; }
+li { padding: 0.34rem 0; border-bottom: 1px dashed #dfe6f2; margin: 0; }
 li:last-child { border-bottom: 0; }
+.tm { margin-right: 0.35rem; font-size: 0.56rem; font-weight: 800; letter-spacing: 0.02em; color: #3f6fe0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .t { font-size: 0.7rem; font-weight: 700; line-height: 1.3; color: #0d1b4c; }
 .w { font-size: 0.6rem; color: #5a6788; margin-top: 0.12rem; }
 .pill {
