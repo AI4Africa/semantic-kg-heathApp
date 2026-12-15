@@ -47,6 +47,8 @@ const DECKS = [
 const STATIC_DIRS = ['quiz', 'downloads']
 // Files of downloads/ listed on the landing page, in order. Missing files are left out.
 const DOWNLOADS = [
+  { file: 'healthcare-semantic-interoperability-talk.pptx', title: 'Semantic Interoperability &amp; Knowledge Graphs for Healthcare',
+    text: 'The 30-minute talk: the state of the art and the African context. The speaker notes give the timings.' },
   { file: 'bisemweb-2026-welcome.pptx', title: 'Welcome to BI&amp;SemWeb 2026',
     text: 'The welcome deck; the map slide shows all eight editions at once.' },
   { file: 'bisemweb-2026-welcome-map-steps.pptx', title: 'Welcome to BI&amp;SemWeb 2026, map step by step',

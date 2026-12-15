@@ -21,6 +21,7 @@ const OUT = path.resolve(SLIDES, '../downloads')
 
 // clicks: true exports one slide per click step (the welcome map then builds up edition by edition).
 const FILES = [
+  { deck: 'slides.md', file: 'healthcare-semantic-interoperability-talk.pptx', clicks: false },
   { deck: 'bisemweb-welcome.md', file: 'bisemweb-2026-welcome.pptx', clicks: false },
   { deck: 'bisemweb-welcome.md', file: 'bisemweb-2026-welcome-map-steps.pptx', clicks: true },
   { deck: 'ontology-engineering.md', file: 'ontology-engineering-course.pptx', clicks: false },
