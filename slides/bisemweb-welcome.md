@@ -165,7 +165,7 @@ The four key topics, as on the flyer.
 </BswFrame>
 
 <!--
-Seven featured speakers, from the 2026 flyer. Talks, days and modes (onsite, online) from the online programme, updated 13 December 2026 and read on 15 December 2026. Horace Degnonvi's talk is from the programme of 3 December: he is no longer listed on the programme or speaker pages.
+Seven featured speakers, as on the speaker page of www.bisemweb.fr (read 15 December 2026). Photos from the 2026 flyer; Renato Fabbri, added online after the flyer, is shown with his initials. Talks, days and modes (onsite, online) from the online programme, updated 13 December 2026.
 -->
 
 ---

@@ -2,7 +2,8 @@
 <template>
   <div class="grid">
     <div v-for="(s, i) in speakers" :key="s.name" class="sp">
-      <img :src="photo(s.photo)" :alt="s.name" class="ph" :style="{ borderColor: rings[i % rings.length] }" />
+      <img v-if="s.photo" :src="photo(s.photo)" :alt="s.name" class="ph" :style="{ borderColor: rings[i % rings.length] }" />
+      <div v-else class="ph ini" :style="{ borderColor: rings[i % rings.length] }" role="img" :aria-label="s.name">{{ initials(s.name) }}</div>
       <div class="txt">
         <div class="nm">{{ s.name }}</div>
         <div class="af">{{ s.aff }}</div>
@@ -21,6 +22,7 @@ import { speakers } from '../data/bisemweb.js'
 const files = import.meta.glob('../assets/bisemweb/speakers/*.jpg', { eager: true, import: 'default' })
 const photo = name => files[`../assets/bisemweb/speakers/${name}.jpg`]
 const rings = ['#2fd0c6', '#f2a33a', '#d2426f', '#3f6fe0']
+const initials = name => name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase()
 </script>
 
 <style scoped>
@@ -31,6 +33,7 @@ const rings = ['#2fd0c6', '#f2a33a', '#d2426f', '#3f6fe0']
   box-shadow: 0 4px 14px rgba(13, 27, 76, 0.07);
 }
 .ph { flex: none; width: 3.6rem; height: 3.6rem; border-radius: 50%; object-fit: cover; border: 3px solid; }
+.ini { display: flex; align-items: center; justify-content: center; background: #eef3fb; color: #0d1b4c; font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; }
 .txt { min-width: 0; }
 .nm { font-size: 0.8rem; font-weight: 800; line-height: 1.15; }
 .af { font-size: 0.62rem; color: #5a6788; margin-top: 0.1rem; }

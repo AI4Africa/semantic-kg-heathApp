@@ -28,7 +28,8 @@ export const editions = [
     theme: 'Healthcare with Applications', format: 'Hybrid', current: true },
 ]
 
-// Photos: assets/bisemweb/speakers/<photo>.jpg (from the 2026 flyer).
+// Photos: assets/bisemweb/speakers/<photo>.jpg (from the 2026 flyer). A speaker without `photo`
+// (not on the flyer) is shown with the initials of their name.
 export const speakers = [
   { name: 'Gayo Diallo', aff: 'Univ. Bordeaux, France', photo: 'diallo', day: 1,
     talk: 'Digital Health: Challenges, Opportunities and Implementation' },
@@ -38,8 +39,8 @@ export const speakers = [
     talk: 'Building medical knowledge graphs: practical demonstration' },
   { name: 'Anwar Musah', aff: 'UCL, UK', photo: 'musah', day: 1, mode: 'hands-on',
     talk: 'Introduction to Spatial Epidemiology' },
-  { name: 'Horace Degnonvi', aff: 'Brussels, Belgium', photo: 'degnonvi', day: 1, mode: 'onsite',
-    talk: 'AI-assisted diagnosis for neglected tropical diseases and Buruli ulcer' },
+  { name: 'Renato Fabbri', aff: 'BioSynCare / Junto Innovation Hub', day: 1,
+    talk: 'SSTIM: Building an Open Knowledge Graph for Sensory Stimulation Research and Applications' },
   { name: 'Maruf Adewole', aff: 'Univ. Pennsylvania, USA', photo: 'adewole', day: 3, mode: 'online keynote',
     talk: 'Building Medical AI Solutions for African Healthcare' },
   { name: 'Anthony Ogundipe', aff: 'Africoders, Nigeria', photo: 'ogundipe', day: 2, mode: 'online',
