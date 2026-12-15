@@ -40,7 +40,7 @@ hideLogo: true
     <div class="fact"><ph-map-pin class="ic" /><div><b>Bayelsa Medical University</b><span>Yenagoa, Nigeria · hybrid event</span></div></div>
   </div>
   <div class="logos">
-    <div><small>Organised by</small><img src="./assets/ai4africa-logo.png" alt="AI4Africa" class="tile dark" /></div>
+    <div><small>Organised by</small><img src="./assets/bisemweb/ai4africa-logo.png" alt="AI4Africa" class="tile dark" /></div>
     <div><small>Host &amp; academic partners</small><span class="pair"><img src="./assets/bisemweb/bmu-logo.png" alt="Bayelsa Medical University" class="tile" /><img src="./assets/bisemweb/ubordeaux-logo.png" alt="Université de Bordeaux" class="tile wide" /></span></div>
   </div>
 </div>
@@ -204,7 +204,7 @@ hideLogo: true
   <div class="side">
     <div class="bsw-card blk">
       <small>Organised by</small>
-      <div class="lg"><img src="./assets/ai4africa-logo.png" alt="AI4Africa" class="ai4a" /><span>AI4Africa Association</span></div>
+      <div class="lg"><img src="./assets/bisemweb/ai4africa-logo.png" alt="AI4Africa" class="ai4a" /><span>AI4Africa Association</span></div>
     </div>
     <div class="bsw-card blk">
       <small>Academic partner</small>
