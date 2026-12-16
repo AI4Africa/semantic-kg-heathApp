@@ -70,6 +70,7 @@ Facilitator checklist, the day before:
 - open Wikidata, UniProt, MeSH and ORKG from the venue network (some networks block them);
 - run 03-medical-examples/run_local.py and check the SHACL step (needs pyshacl);
 - print or share the results/*.csv files and screenshots as a fallback.
+On the day: query.wikidata.org shows a banner about the move to query-next.wikidata.org. Tell participants before the first Run link (see the "How to run a query" slide for the fallback).
 -->
 
 ---
@@ -836,7 +837,7 @@ Keep the match type when you map: do not flatten a closeMatch into an exactMatch
 </div>
 </div>
 
-<div class="cite">Report, Part II "The African context" · OCL API tested on 2 December 2026: anonymous requests refused, so this session does not query CIEL live</div>
+<div class="cite">Report, Part II "The African context" · OCL API tested on 2 and 15 December 2026: anonymous requests refused, so this session does not query CIEL live</div>
 
 <!--
 OpenMRS's own figures (80+ countries, 8,100+ facilities) are self-reported.
@@ -1324,10 +1325,13 @@ Real queries on Wikidata, UniProt, MeSH and ORKG, in your browser · 75 minutes
 <div class="ch ho-tight !bg-[#fff6e6] !border-[#e9d38a]"><ph-prohibit class="ch-ic" /><div><b>Not used: OCL / CIEL.</b> The Open Concept Lab API refuses anonymous requests (HTTP 403), so there is no live CIEL query.</div></div>
 </div>
 
-<div class="text-sm mt-4">All five endpoints answered on <b>2 December 2026</b>, and both federated queries ran.</div>
+<div class="ch ho-tight mt-3 text-[0.78rem] !bg-[#eef4fb] !border-[#b9cfe6]"><ph-signpost class="ch-ic" /><div><b>Wikidata is moving to a new query service.</b> query-next.wikidata.org (based on QLever) opened on 23 November 2026, and query.wikidata.org now shows a banner about it. This session uses the old service, which stays until 30 June 2027. Our Wikidata queries also run on the new one, unchanged.</div></div>
+
+<div class="text-sm mt-3">All five endpoints answered on <b>15 December 2026</b>, and both federated queries ran.</div>
 
 <!--
-Rhea is only reached through UniProt (exercise 14). The OCL refusal was tested on 2 December 2026.
+Rhea is only reached through UniProt (exercise 14). The OCL refusal was tested on 2 and 15 December 2026.
+Wikidata migration: the guide (wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate) keeps the old service until 30 June 2027, with possible slowdowns from February 2027. On 15 December the six Wikidata queries and exercise 13 ran on both services; six of the seven gave the same rows, and Rwanda (exercise 6) gave 58 rows on the new one instead of 59.
 -->
 
 ---
@@ -1337,7 +1341,7 @@ Rhea is only reached through UniProt (exercise 14). The OCL refusal was tested o
 <div class="grid grid-cols-12 gap-6">
 <div class="col-span-8 text-[0.82rem]">
 
-- **Wikidata.** Click **▶ Run**: the query opens in the editor. Press the blue play button (bottom left). Use **Display** (bottom right) for the Map or Graph view.
+- **Wikidata.** Click **▶ Run**: the query opens in the editor. Press the blue play button (bottom left). Use **Display** (bottom right) for the Map or Graph view. A banner announces the new query service: the queries still work here.
 - **UniProt.** The link opens the SPARQL page with the query in the editor and shows the results. Edit the box and press **Execute**.
 - **MeSH.** The link opens the raw result as JSON. To edit, paste the query at id.nlm.nih.gov/mesh/query and press **Run Query**.
 - **ORKG.** The link opens an HTML table. To edit, paste the query at orkg.org/triplestore.
@@ -1345,6 +1349,7 @@ Rhea is only reached through UniProt (exercise 14). The OCL refusal was tested o
 <div class="grid grid-cols-2 gap-3 mt-4">
 <div class="ch ho-tight"><ph-hourglass-medium class="ch-ic" /><div>"429 Too Many Requests" or a timeout: wait a minute and retry. Keep the <code>LIMIT</code> lines.</div></div>
 <div class="ch ho-tight"><ph-lifebuoy class="ch-ic" /><div>Endpoint down? Open the saved CSV in <code>results/</code>: one per exercise, same name.</div></div>
+<div class="ch ho-tight col-span-2"><ph-signpost class="ch-ic" /><div>Wikidata slow or down? After clicking Run, change <code>query.wikidata.org</code> to <code class="whitespace-nowrap">query-next.wikidata.org</code> in the address bar: the same query opens on the new service.</div></div>
 </div>
 
 </div>
@@ -1357,7 +1362,8 @@ Rhea is only reached through UniProt (exercise 14). The OCL refusal was tested o
 
 <!--
 Plan for the 75 minutes: 10 min to explain the web pages (now), 50 min of exercises 1–12 in pairs, 10 min for the federated queries 13 and 14 as a demo, 5 min to compare answers.
-The Run links for Wikidata and UniProt open the right page; from the command line we could only check HTTP 200, not that the query appears in the editor. Test one in a browser first.
+The Run links were checked in a browser on 15 December 2026: Wikidata opens the query in its editor, UniProt and ORKG show a table of results, MeSH returns JSON. Test one from the venue network first.
+The query-next fallback works for the Wikidata links and for exercise 13 (federated, starts on Wikidata).
 Early finishers: the "Try next" line on each exercise.
 -->
 
@@ -2087,7 +2093,7 @@ class: text-center
 <div class="refs">
 
 #### Session material
-Hands-on folder: <code>hands-on/</code> (README, parts 01–04, queries, saved results of 2 December 2026)
+Hands-on folder: <code>hands-on/</code> (README, parts 01–04, queries, saved results of 2 and 15 December 2026)
 
 Healthcare semantic interoperability and knowledge graphs (October 2026, addendum December 2026). Report in this repository: <code>reports/</code>
 
@@ -2111,7 +2117,7 @@ HIMSS (2019) Definition of interoperability: four levels
 Soroush et al. (2024) NEJM AI: GPT-4 and clinical coding, as cited in the report
 
 #### Endpoints
-Wikidata Query Service, query.wikidata.org · UniProt SPARQL, sparql.uniprot.org · NLM MeSH RDF, id.nlm.nih.gov/mesh · ORKG triplestore, orkg.org/triplestore · Rhea SPARQL, sparql.rhea-db.org
+Wikidata Query Service, query.wikidata.org (new service: <span class="whitespace-nowrap">query-next.wikidata.org</span>) · UniProt SPARQL, sparql.uniprot.org · NLM MeSH RDF, id.nlm.nih.gov/mesh · ORKG triplestore, orkg.org/triplestore · Rhea SPARQL, sparql.rhea-db.org
 
 #### Codes
 ICD-10 and ICD-11 (WHO) · SNOMED CT identifiers only (SNOMED International; content licensed) · LOINC 718-7 · ATC P01BF01 · MeSH descriptors. Codes read from Wikidata and checked in the MeSH endpoint on 2 December 2026
